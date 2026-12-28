@@ -88,6 +88,19 @@ class RecognitionTests(unittest.TestCase):
             "Write Python solve(x) returning x+4. Also calculate 15+9.",
         ])
 
+    def test_distinguishes_output_requests_from_subject_mentions(self):
+        self.check("math", [
+            "A JSON export had 150 rows. We removed 10. How many rows are left?",
+            "The Python club made 21 badges and 32 pins. How many items in total?",
+            "Please simplify (12 + 9) * 3 for me.",
+        ])
+        self.check("json", ["Return JSON for 7 chairs for our Python course."])
+        self.check("python", ["Write a def named solve(x) that returns 9 minus 3 times x."])
+        self.check("unknown", [
+            "Write an email about my order of 3 chairs.",
+            "I ordered 10 cups. How do I get a refund?",
+        ])
+
     def test_decline_invalid_and_long_input(self):
         self.check("unknown", [None, 3, "\x00", "   ", "", "3+2" + " " * 1600])
 

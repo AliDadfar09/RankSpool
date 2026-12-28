@@ -5,12 +5,12 @@ import json
 import sys
 from pathlib import Path
 
-from rankspool.arithmetic import solve_checked
+from rankspool.math_phrasing import solve_request
 from rankspool.math_policy import choose
 from rankspool.package import verify
 from rankspool.plan import select
 from rankspool.resolver import from_validation
-from rankspool.routing import recognize
+from rankspool.routing import Route, recognize
 from rankspool.store import label
 from .measure_skills import LIMIT
 from .skills_data import SKILLS
@@ -59,7 +59,7 @@ def load_session(runtime, run):
 
 def check_answer(task, text, answer):
     """Return the user-facing answer and the independent check, if one is available."""
-    exact = solve_checked(text) if task == "math" else None
+    exact = solve_request(text) if task == "math" else None
     return (answer if exact is None else (str(exact), False)), exact
 
 
@@ -91,7 +91,6 @@ def play(model, run):
             continue
         first, _, rest = text.partition(" ")
         if first in ("/math", "/python", "/json", "/base"):
-            from rankspool.routing import Route
             if not rest.strip():
                 print("Add your question after the override.")
                 continue
@@ -104,7 +103,7 @@ def play(model, run):
         (answer, capped), exact = check_answer(route.task, text, raw)
         if exact is not None:
             print("  Model     ", repr(raw[0]), "(cut short)" if raw[1] else "")
-            print("  Verified  ", answer, " (exact calculation)")
+            print("  Calculator", answer, " (exact calculation for the recognized expression)")
         else:
             print("  Model     ", repr(answer), "(cut short)" if capped else "")
             if route.task == "math":

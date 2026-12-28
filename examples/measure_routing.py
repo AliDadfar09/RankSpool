@@ -11,16 +11,15 @@ from rankspool.routing import recognize
 from .automatic import LIMITS, check_answer, load_session
 from .measure_skills import write
 from .route_scores import summary
-from .routing_holdout import cases
 from .skills_runtime import Runtime
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def fingerprints():
-    paths = ("rankspool/routing.py", "rankspool/arithmetic.py", "rankspool/math_policy.py",
+def fingerprints(dataset):
+    paths = ("rankspool/routing.py", "rankspool/arithmetic.py", "rankspool/math_phrasing.py", "rankspool/math_policy.py",
              "examples/automatic.py", "examples/math_practice.py", "examples/upgrade_math.py",
-             "examples/skills_runtime.py", "examples/routing_holdout.py", "examples/skills_eval.py",
+             "examples/skills_runtime.py", f"examples/routing_{dataset}.py", "examples/skills_eval.py",
              "examples/measure_routing.py", "examples/route_scores.py")
     return {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in paths}
 
@@ -69,17 +68,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("model", "run", "output"):
         parser.add_argument("--" + arg, type=Path, required=True)
+    parser.add_argument("--dataset", choices=("holdout", "replication"), default="replication")
     args = parser.parse_args()
+    if args.dataset == "replication":
+        from .routing_replication import cases
+    else:
+        from .routing_holdout import cases
     rt = Runtime(args.model)
     previous, upgraded, keys = load_session(rt, args.run)
     args.output.mkdir(parents=True, exist_ok=False)
     inputs = cases()
-    frozen = {"model_id": rt.fingerprint, "tasks": keys, "files": fingerprints(),
+    frozen = {"model_id": rt.fingerprint, "tasks": keys, "dataset": args.dataset, "files": fingerprints(args.dataset),
               "limits": LIMITS, "split": "test", "cases": len(inputs)}
     write(args.output / "frozen.json", frozen)
     started = time.monotonic()
     records = compare(rt, inputs, previous, upgraded)
-    if fingerprints() != frozen["files"]:
+    if fingerprints(args.dataset) != frozen["files"]:
         raise ValueError("A benchmark component changed during testing")
     write(args.output / "answers.json", records)
     result = summary(records)

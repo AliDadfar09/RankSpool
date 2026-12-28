@@ -4,7 +4,11 @@
 
 RankSpool packages small learned changes to a local AI model. It tests whether those changes work together and switches packages without rewriting the original model.
 
-**Earlier three-skill result** — The checked plan answered **161/192** math, Python and JSON questions correctly (83.9%). The original model scored 54/192, enabling all three scored 151/192 and the first blend scored 146/192 on the same fresh questions. All 24 unrelated outputs matched the original. The application supplies a task label. Math remains the weakest skill.
+**Latest result** — RankSpool chose the correct route on **120 of 128** unseen questions (93.8%). Automatic selection answered **50 of 96** skill questions correctly with the model alone and **66 of 96** with exact math checks. The earlier manual system got 42 of those same 96 correct. The other 32 prompts tested when to leave the base model active.
+
+[See the new comparison](#automatic-selection-on-a-second-blind-set) · [Replay the 128 questions](Routing.html) · [Try it live](Skills.command)
+
+**Earlier three-skill result** — The checked plan answered **161/192** math, Python and JSON questions correctly (83.9%). The original model scored 54/192, enabling all three scored 151/192 and the first blend scored 146/192 on the same fresh questions. All 24 unrelated outputs matched the original. In this earlier run the application supplied the task label. Math was the weakest skill.
 
 [Read the comparison](#three-skill-experiment) · [Open the offline replay after cloning](Compare.html) · [Try a question on your Mac](Skills.command) · [Run instructions](README.md#try-three-skills)
 
@@ -42,7 +46,11 @@ The target window runs from 28 to 30 December 2026, Dubai time. This is an engin
 - [x] Add a second validation check after the first blend failed to generalize. Freeze and compare both plans on 216 fresh prompts.
 - [x] Install the chosen packages in isolation, reproduce the decision through the CLI and check rollback for each package.
 - [x] Add the offline walkthrough, a live Mac launcher and a clone helper for the standard GitHub folder.
-- [ ] Test independently authored requests, stronger unrelated controls, an automatic task classifier and additional model families.
+- [x] Train math-core 0.3.0 on 2,048 examples. Select strength using 192 validation prompts only.
+- [x] Infer the task from text, fall back to base Qwen on uncertain requests and offer explicit overrides.
+- [x] Compare against the previous labelled and automatic systems on two disjoint sets of 256 and 128 prompts. Score the calculator separately.
+- [x] Exercise live questions and verify the recorded outputs, route counts and corrections in an offline replay.
+- [ ] Expand testing to real requests, stronger unrelated controls and additional model families.
 
 **Exit test** — A second person can run one example, verify the package against a pinned local model, inspect the score changes and return to the baseline. If Metal remains unavailable, report the CPU result and keep native MLX items open.
 
@@ -57,7 +65,7 @@ The time estimates are rough working ranges per phase. Some work can overlap. Th
 | 3 | Adapter training and inference | In progress | 3–5 days | CPU adapter reproduced. Verify MLX loading and train an independent 4B adapter |
 | 4 | Benchmarking and regression detection | In progress | 4–7 days | Record held-out scores, controls and regressions across base, prompted model, installed skill and rollback |
 | 5 | Multiple adapter composition | In progress | 1–2 weeks | All eight configurations tested twice on CPU. Verify a second model and native MLX |
-| 6 | Automatic conflict handling | In progress | 2–4 weeks | Two validation passes and task-specific fallback tested. Measure performance on real prompts and inferred task labels |
+| 6 | Automatic conflict handling | In progress | 2–4 weeks | Inference from text and fallback tested on two blind sets. Validate on real prompts and additional languages |
 | 7 | Documentation and open-source release | In progress | 4–7 days | Clean install, reproducible benchmarks, license decision, review of data rights and explicit approval to publish |
 | 8 | Online package registry | Planned | 2–4 weeks | Versioned upload and retrieval, publisher verification, licensing metadata, withdrawal and offline caching |
 | 9 | Desktop interface | Planned | 2–3 weeks | Browse, install, compare and restore a package through the same tested core |
@@ -162,7 +170,7 @@ The checked plan gained 15 answers over the first blend and 10 over using all th
 - **Reproduction** used 81.2 seconds for initial validation, 39.4 seconds for the additional check and 91.7 seconds for the fresh test, excluding setup and calibration. The first test took 154 seconds while other checks were running. Times depend on CPU load. A fresh launch should take about 7–12 minutes with the model and dependencies in place.
 - **Verification** covered 89 tests under Python 3.11 with the trained packages. Each solo activation reproduced the source package and each rollback restored the same three baseline generations and cutoff flags in a reopened store. The live launcher answered all three examples. A simulated browser checked 117 example states per replay. Visual rendering in a browser remains unverified.
 
-**Limits.** Prompts and targets are disjoint by split, but all come from a small synthetic generator. Fresh math uses larger numbers to avoid reusing answers. Compare configurations within a table. The tests do not establish general coding, reasoning, or math ability. The control sample cannot establish a two-point guarantee. Task recognition from unrestricted chat and native MLX execution remain open.
+**Limits.** Prompts and targets are disjoint by split, but all come from a small synthetic generator. Fresh math uses larger numbers to avoid reusing answers. Compare configurations within a table. The tests do not establish general coding, reasoning, or math ability. The control sample cannot establish a two-point guarantee. These older scores assume manual task selection. Native MLX execution remains open.
 
 **Next experiment.** Lock the current plans and compare them on independently written, multi-step requests, additional JSON schemas and a larger unrelated test set. Measure tagging mistakes separately from adapter mistakes before considering automatic use in a chat app.
 
@@ -182,6 +190,48 @@ A rule-based recognizer reads the request text, chooses math, Python, JSON or ba
 | Total | 46/192 | 110/192 | 129/192 | 101/192 | 118/192 | 148/192 |
 
 The first recognizer routed 233/256 requests correctly. It missed 18 math, three Python and one JSON request, and mistook a complaint for an order. All 40 unrelated controls stayed on base Qwen. Only 2/40 met the strict one-word control grading rule. The general prompt often produced sentences, so the control score measures format as well as knowledge. The other 24 prompts tested abstention only. The parser checked 43 answers and corrected 30 without breaking a previously correct one. Compared with the previous labelled system, the final answers fixed 50 cases and broke 12.
+
+### Automatic selection on a second blind set
+
+**28 December 2026 · Qwen3 0.6B · M2 Max CPU** · [Offline replay](Routing.html) · [Previous routing rules](results/automatic/before/summary.json) · [Revised routing rules](results/automatic/final/summary.json) · [Frozen inputs](results/automatic/final/frozen.json)
+
+**What changed.** The first run exposed confusion between the topic of a question and its requested output. The revised rules give more weight to the requested action, distinguish complaints from orders and recognize arithmetic embedded in conversational phrasing. The calculator accepts only expressions and word problems it can parse completely. It uses exact fractions and declines unsupported or non-integer answers. The first test became a development set after we examined its errors. The figures below use a separate 128-prompt test.
+
+**Procedure.** We froze the recognizer, the math checker and the second set before scoring. The two sets contain 384 distinct prompts. Tests check normalized prompts against the prior training and evaluation sets. Integer answers can recur. The recognizer sees only the question. We grouped questions by predicted task, generated answers, then used labels for the separate manual comparisons and scoring. The revised automatic run took 43.3 seconds after setup. We replayed the same prompts with the [first implementation](https://github.com/AliDadfar09/RankSpool/commit/e105bd1424b84c1454fd8cf3931d86250f0a4fc0), changing only the evaluation dataset import. All 128 prompts, gold labels and outputs of the three labelled conditions matched between runs.
+
+| Which skill did RankSpool choose? | First rules | Revised rules |
+| --- | ---: | ---: |
+| Math | 39/48 | 43/48 |
+| Python | 20/24 | 21/24 |
+| JSON | 23/24 | 24/24 |
+| Base for unrelated controls | 16/16 | 16/16 |
+| Base for unclear or unsupported requests | 16/16 | 16/16 |
+| **Correct routes** | **114/128 (89.1%)** | **120/128 (93.8%)** |
+
+The eight remaining mistakes were missed activations. The base model answered five math and three Python requests. There were no wrong specialist choices on this set. The base responses for all 16 control questions were identical across conditions. None matched the strict one-word references, which often reject explanatory sentences. Abstaining correctly does not imply a correct answer.
+
+| Answer quality on the same 96 skill prompts | Math | Python | JSON | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Unmodified Qwen with task supplied | 4/48 | 14/24 | 0/24 | 18/96 (18.8%) |
+| Previous packages with task supplied | 9/48 | 18/24 | 15/24 | 42/96 (43.8%) |
+| Upgraded packages with task supplied | 22/48 | 18/24 | 15/24 | 55/96 (57.3%) |
+| Previous packages with revised automatic selection | 8/48 | 16/24 | 15/24 | 39/96 (40.6%) |
+| Upgraded packages with first automatic selection | 17/48 | 16/24 | 14/24 | 47/96 (49.0%) |
+| Upgraded packages with revised automatic selection | 19/48 | 16/24 | 15/24 | 50/96 (52.1%) |
+| First automatic selection and first checker | 31/48 | 16/24 | 14/24 | 61/96 (63.5%) |
+| **Revised automatic selection and checker** | **35/48** | **16/24** | **15/24** | **66/96 (68.8%)** |
+
+- **Model improvement.** Holding the explicit math label fixed, the new adapter gained 13 answers over v0.2. With the same automatic router it gained 11. Python and JSON weights were unchanged. All skill results use the existing strict graders. JSON must be directly parseable.
+- **Cost of automatic selection.** Using the predicted route cost five correct answers compared with supplying the correct label to the upgraded model. This is separate from the eight misclassifications.
+- **Exact verification.** The checker handled 25 of 48 math prompts. It got all 25 right, fixing 16 model errors without changing a correct answer to an incorrect one. For example, Qwen answered 4 for `52 - 3 * (7 + 8)`. The checker returned 7. The other 23 math prompts used the model alone. The 35/48 score belongs to the combined system.
+- **Breakdown.** Automatic math improved from 8/12 to 9/12 for arithmetic, 4/12 to 9/12 for equations and 0/12 to 10/12 for multi-step expressions with verification. Word problems remained 7/12. Relative to the prior manually labelled system, the final system fixed 27 answers and lost three.
+- **Limits.** These are small, independently authored English examples. The recognizer uses rules and can decline valid requests. The checker covers limited phrasing, affine equations in one variable and integer results. It cannot verify general mathematics. Python covers short numeric functions. JSON covers item and quantity extraction. The task mix differs from earlier experiments, so percentages across different tables do not measure a trend.
+
+**Try it.** Launch [Skills.command](Skills.command) and enter a question without a menu choice. The selected package and reason appear above the answer. If a check is possible, the original model response and separate calculation both appear. Use [Routing.html](Routing.html) locally to filter every example by task, missed route, correction or final error. The replay includes synthetic data only.
+
+**Checks on the Mac.** All 125 Python 3.11 tests passed with the local model and trained packages. Python 3.12 passed 115 offline checks and skipped 10 dependency or model tests. The live launcher ran math, Python, JSON, a general question and a manual override. Regrading the replay reproduced the report. A Node simulation verified 402 navigation states and 11 empty filter combinations. Chrome headless exited before producing a screenshot, so the layout has not been visually inspected.
+
+**Next work.** Improve unassisted multi-step reasoning, handle more implicit requests and test against independently collected real prompts with permission. Keep measuring routing, unassisted answers and exact checks separately.
 
 ## How to maintain this document
 

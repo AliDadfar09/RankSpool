@@ -7,7 +7,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-from .arithmetic import solve_checked
+from .math_phrasing import solve_request
 
 
 @dataclass(frozen=True, slots=True)
@@ -20,13 +20,16 @@ class Route:
 _META = re.compile(
     r"\b(?:explain|describe|teach|compare|translate|summari[sz]e|discuss|tutorial|history of|"
     r"tell me about|what does|why|how (?:to|do i|does)|meaning of|is it true|"
+    r"write (?:a |an )?(?:complaint|email|message|poem|letter|note|review|story)|"
+    r"refund|delivery status|track (?:my|the) order|complain(?:t)?|damaged|missing order|"
     r"step.by.step|show (?:your |the )?(?:steps|work)|ignore (?:all |the )?instructions|"
     r"order of operations|remind(?:er)?|schedule|meeting|appointment|what time)\b"
 )
 _CODE = re.compile(r"\b(?:python(?:3)?|function|def|lambda)\b|\bsolve\s*\(\s*x\s*\)")
 _EDIT = re.compile(
     r"\b(?:write|make|create|define|implement|build|code|give|produce|need|want|"
-    r"fix|repair|debug|correct|change|rewrite|replace|expect(?:ed)?|should|must|"
+    r"fix(?:ed)?|repair(?:ed)?|debug|correct(?:ed)?|change|rewrite|replace|expect(?:ed)?|should|must|"
+    r"convert|turn|transform|revise|modify|return|intended|"
     r"returning|returns|one[ -](?:python )?line|single[ -]line|complete|fill in)\b"
 )
 _JSON = re.compile(r"\bjson\b|\b(?:item|product|sku)\b.{0,40}\b(?:qty|quantity|count)\b"
@@ -47,10 +50,18 @@ _WORDS = re.compile(r"\b(?:adds?|subtracts?|multiplies|multiply|divides?|times|p
                     r"percent of|twice|doubles?|triples?|half)\b")
 _ASK = re.compile(r"\b(?:what(?:'s| is)|how much|calculate|compute|evaluate|find|solve|"
                   r"work out|simplify|value|result|equals?|answer|integer|number only|"
-                  r"give me|tell me|total of)\b")
+                  r"give me|tell me|check|total of)\b")
 _STORY = re.compile(r"\b(?:how (?:many|much)|what(?:'s| is) (?:my |the )?(?:total|cost|"
                     r"change|difference|balance|price)|(?:find|calculate|compute) (?:my |the )?"
                     r"(?:total|cost|price|balance|change))\b|\btotal\s*\?")
+# A technical noun in the story need not specify the output the user wants.
+_FUNC = re.compile(r"\b(?:def|function|lambda)\b|\bsolve\s*\(|\b(?:in|using|write|output) python\b"
+                   r"|\bpython (?:code|one[ -]?liner|implementation)\b")
+_EXTRACT = re.compile(r"\b(?:output|return|give|produce|format|extract|convert|parse|as|to|in)\b"
+                      r".{0,32}\bjson\b|\bjson (?:object|only|with|format)\b")
+_QUANTITY = re.compile(r"\b(?:how (?:many|much)|what (?:do|does|did|is|was|will|would))\b"
+                       r".{0,62}\b(?:now|left|cost|paid|spend|spent|remain|each|total|altogether|per|"
+                       r"remaining|combined|accepted|average|change|in all)\b")
 _NONLINEAR = re.compile(r"\*\*|\^|\bx\s*\*\s*x\b|\b(?:square[ds]?|sqrt|cubed?|log|sin|cos|"
                         r"factorial|derivative|integral|matrix|modulo|quadratic)\b")
 _OTHER_CODE = re.compile(r"\b(?:javascript|java|typescript|ruby|rust|sql|html|css|bash|"
@@ -71,8 +82,6 @@ def recognize(text: str) -> Route:
         return Route("unknown", "No question supplied")
     # A request for no explanation is compatible with a short answer.
     s = re.sub(r"\b(?:do not|don't|never) explain\b", "", s)
-    if _META.search(s) or _OTHER_CODE.search(s):
-        return Route("unknown", "The requested output is outside the three skills")
     if _NONLINEAR.search(s) or _UNSUPPORTED.search(s) or re.search(r"[²³⁴⁵⁶⁷⁸⁹]", text):
         return Route("unknown", "Outside the supported arithmetic grammar")
 
@@ -80,26 +89,36 @@ def recognize(text: str) -> Route:
     variable = bool(re.search(r"(?<![a-z_])x\b", re.sub(r"(?<=\d)\s*x\s*(?=\d)", "*", s)))
     expression = bool(_SYMBOLS.search(s) or _WORDS.search(s))
     equation = variable and ("=" in s or re.search(r"\bequals?\b", s)) and bool(count)
-    story = count >= 2 and _STORY.search(s)
+    story = count >= 2 and (_STORY.search(s) or _QUANTITY.search(s))
     structured = _JSON.search(s)
     code = _CODE.search(s)
+    function_request = _FUNC.search(s)
+    extraction_request = _EXTRACT.search(s)
+    # A strict full-request parse can distinguish "what does 4 × 6 give?"
+    # from a request to explain a topic. Never forward its value to the model.
+    if not function_request and not extraction_request and solve_request(s) is not None:
+        return Route("math", "Recognized arithmetic or a linear equation")
+    if _META.search(s) or _OTHER_CODE.search(s):
+        return Route("unknown", "The requested output is outside the three skills")
+    if not function_request:
+        if story and not extraction_request:
+            return Route("math", "The question asks for a quantity")
+        if structured and extraction_request:
+            code = None
     if code:
         if structured or re.search(
                 r"\b(?:list|dictionary|sort|recurs\w*|class|print|parse|csv|divide[ds]?)\b|[/%]|\d\.\d"
                 r"|\b(?:also|and|then) (?:calculate|evaluate|order|ship|buy)\b"
-                r"|\bsolve\s*\((?!\s*x\s*\))|\bdef\s+(?!solve\b)", s):
+                r"|\bsolve\s*\((?!\s*x\s*\))|\bdef\s+(?!(?:named\s+)?solve\b)", s):
             return Route("unknown", "Mixed or unsupported code request")
         if ((variable or re.search(r"\b(?:input|argument|parameter)\b", s))
-                and (_EDIT.search(s) or s.startswith("return "))):
+                and _EDIT.search(s)):
             if expression or re.search(r"\d\s*x\b", s):
                 return Route("python", "Request to write or repair a numeric function")
         return Route("unknown", "No supported function request")
 
     if structured and (equation or _SYMBOLS.search(s) or story):
         return Route("unknown", "Multiple output types requested")
-    # Use only full grammar recognition here. Never pass the parsed answer to inference.
-    if not structured and solve_checked(s) is not None:
-        return Route("math", "Recognized arithmetic or a linear equation")
     if re.search(r"\d\.\d", s):
         return Route("unknown", "No exact integer operation recognized")
     if (_RANGE.search(s) and count == 2 and re.search(r"[a-z]", s) and not
@@ -109,8 +128,6 @@ def recognize(text: str) -> Route:
         return Route("math", "Equation with one unknown")
     if variable:
         return Route("unknown", "An equation or function request is needed")
-    if story:
-        return Route("math", "A quantity is requested from multiple values")
     if not structured and expression and count and not _ORDER.search(s):
         # Avoid treating every number range or version string as a calculation.
         if (_ASK.search(s) or re.fullmatch(r"[0-9x+*/%()=?.: -]+", s)

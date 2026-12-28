@@ -2,7 +2,7 @@
 
 Package a local LoRA adapter, check its exact base model and roll back to a previous version. The name comes from the low-rank matrices in LoRA and a spool of interchangeable material.
 
-[Progress and ten-phase roadmap](PROGRESS.md) · [Three-skill comparison](PROGRESS.md#three-skill-experiment) · [First benchmark](results/cpu-calendar.json)
+[Progress and ten-phase roadmap](PROGRESS.md) · [Automatic selection results](PROGRESS.md#automatic-selection-on-a-second-blind-set) · [Three-skill comparison](PROGRESS.md#three-skill-experiment) · [First benchmark](results/cpu-calendar.json)
 
 **Private prototype · macOS · Python 3.11+**
 
@@ -14,6 +14,7 @@ The local package manager runs with the Python standard library. It supports mul
 
 | What you want to do | Open on your Mac |
 | --- | --- |
+| Inspect all 128 automatic choices offline | [Routing.html](Routing.html) compares the old and new packages and separates model answers from calculator corrections |
 | Compare math, Python and JSON offline | [Compare.html](Compare.html) lets you inspect recorded answers on any laptop |
 | Try math, Python and JSON live | [Skills.command](Skills.command) selects the task from your question and shows the result |
 | Replay calendar and support without a model | [Learn.html](Learn.html) replays 144 fictional cases with filters for fixed answers and new mistakes |
@@ -32,7 +33,7 @@ git clone https://github.com/AliDadfar09/RankSpool.git "$HOME/Documents/GitHub/R
 
 If you already have a synced working copy somewhere else on the Mac, double-click [Clone.command](Clone.command) there. It clones the committed main branch locally when it matches the last known GitHub revision and configures GitHub as the remote. Otherwise it clones from GitHub. It refuses an existing destination. Models, local runs and uncommitted edits stay in the original folder.
 
-Open [Compare.html](Compare.html) from the downloaded folder to inspect real successes and failures without a model or server. On GitHub, read the [score table and experiment notes](PROGRESS.md#three-skill-experiment). This experiment uses generated text. The calendar and support examples further down demonstrate the older three-choice classifier.
+Open [Routing.html](Routing.html) from your downloaded folder to inspect the automatic run. No model or server is needed. [Compare.html](Compare.html) shows the earlier manual selection experiment. On GitHub, read the [score table and experiment notes](PROGRESS.md#automatic-selection-on-a-second-blind-set). This experiment uses generated text. The calendar and support examples further down demonstrate the older three-choice classifier.
 
 **For new questions**, run [Skills.command](Skills.command) on a Mac with the [CPU environment and model](#run-the-cpu-demo). Type your question directly. RankSpool uses local English-language rules to choose the task. It explains its choice and falls back to base Qwen3 on unclear requests. Use `/math`, `/python`, `/json` or `/base` before a question to override the choice. Enter Q to quit.
 
@@ -54,7 +55,7 @@ A fresh clone trains the three original packages, checks combinations, then trai
 
 ### Reproduce the comparison
 
-The launcher handles this sequence automatically. Use a fresh name to start a separate run. For command-line experiments, activate the CPU environment first and run from the project root.
+The launcher prepares the packages and starts the live demo. The commands below also run the second blind benchmark and generate local replays. Use a fresh name to start a separate run. For command-line experiments, activate the CPU environment first and run from the project root.
 
 ```sh
 export MODEL="$HOME/.lmstudio/models/lmstudio-community/Qwen3-0.6B-MLX-bf16"
@@ -67,11 +68,14 @@ python -m examples.measure_skills test --model "$MODEL" --run "$RUN" --output "$
 python -m examples.compare_skills "$RUN/checked"
 python -m examples.skills_replay --eval "$RUN/checked" --output "$RUN/Compare.html"
 python -m examples.upgrade_math --model "$MODEL" --run "$RUN" --output "$RUN/auto"
-python -m examples.measure_routing --model "$MODEL" --run "$RUN" --output "$RUN/routing"
+python -m examples.measure_routing --model "$MODEL" --run "$RUN" --dataset replication --output "$RUN/routing"
+python -m examples.route_replay "$RUN/routing" --output "$RUN/Routing.html"
 RANKSPOOL_TRIO="$RUN" ./Skills.command
 ```
 
 Validation measures 19 configurations on 174 prompts. For each skill, the engine protects 95% of any positive improvement over the original and rejects scores below the original. It permits up to two percentage points of loss on an unrelated control. If the full combination fails, the engine searches measured alternatives. If none qualify, it uses helpful individual packages by supplied task, or the original model. Unrecognized tasks default to the original model. A second set of 112 prompts can veto a proposed combination. It cannot select another blend. A fallback skill must improve on one validation set without losing ground on either. The follow-up test evaluates the eight on/off configurations, the first proposal and the checked plan on 216 fresh prompts. Even a passing plan can fail on new wording.
+
+The automatic benchmark keeps generated logs in the chosen output folder. Its first 256 questions are available with `--dataset holdout`. They were used to improve the rules, so use the 128-question replication results when evaluating the revised implementation. All examples are synthetic and English-only. The checker declines requests beyond its grammar. Unchecked model outputs can be wrong.
 
 The [first run](results/three-skills/FirstRun.html) also evaluated the original proposal on 318 earlier prompts. To reproduce that comparison separately, run the test command with the output directory set to `"$RUN/eval"`. Each evaluation accepts one test run.
 
