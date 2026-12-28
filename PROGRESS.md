@@ -4,7 +4,7 @@
 
 RankSpool packages small learned changes to a local AI model. It tests whether those changes work together and switches packages without rewriting the original model.
 
-**Latest result** — The checked plan answered **161/192** math, Python and JSON questions correctly (83.9%). The original model scored 54/192, enabling all three scored 151/192 and the first blend scored 146/192 on the same fresh questions. All 24 unrelated outputs matched the original. The application supplies a task label. Math remains the weakest skill.
+**Earlier three-skill result** — The checked plan answered **161/192** math, Python and JSON questions correctly (83.9%). The original model scored 54/192, enabling all three scored 151/192 and the first blend scored 146/192 on the same fresh questions. All 24 unrelated outputs matched the original. The application supplies a task label. Math remains the weakest skill.
 
 [Read the comparison](#three-skill-experiment) · [Open the offline replay after cloning](Compare.html) · [Try a question on your Mac](Skills.command) · [Run instructions](README.md#try-three-skills)
 
@@ -165,6 +165,23 @@ The checked plan gained 15 answers over the first blend and 10 over using all th
 **Limits.** Prompts and targets are disjoint by split, but all come from a small synthetic generator. Fresh math uses larger numbers to avoid reusing answers. Compare configurations within a table. The tests do not establish general coding, reasoning, or math ability. The control sample cannot establish a two-point guarantee. Task recognition from unrestricted chat and native MLX execution remain open.
 
 **Next experiment.** Lock the current plans and compare them on independently written, multi-step requests, additional JSON schemas and a larger unrelated test set. Measure tagging mistakes separately from adapter mistakes before considering automatic use in a chat app.
+
+### Automatic task recognition and math v0.3
+
+**28 December 2026 · First blind test** · [Frozen inputs](results/automatic/first/frozen.json) · [Measured counts](results/automatic/first/summary.json) · [Math validation](results/automatic/math-validation.json)
+
+The Mac trained a new rank-16 math adapter on 2,048 practice examples in 57.5 seconds. Training now includes the same answer prefix as inference. The curriculum includes negative values, equations, multiple operations and word problems. At 360 optimizer steps, 65,536 parameters changed. Validation compared 11 strengths on 192 other prompts. Scale 1.0 led with 119 correct, versus 76 with v0.2 and 66 with the base. The new version only replaces its measured predecessor after a strict validation win. The old plan remains available.
+
+A rule-based recognizer reads the request text, chooses math, Python, JSON or base Qwen, and gives a reason. A separate exact parser can check supported integer results. Only the checked column below includes any calculator corrections. The automatic runs receive no task labels. The labelled comparisons use the expected task and matching format instructions for every example.
+
+| First set | Base with label | Prior with label | New with label | Prior auto | New auto | Auto with checks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Math | 19/96 | 25/96 | 44/96 | 18/96 | 35/96 | 65/96 |
+| Python | 27/48 | 44/48 | 44/48 | 43/48 | 43/48 | 43/48 |
+| JSON | 0/48 | 41/48 | 41/48 | 40/48 | 40/48 | 40/48 |
+| Total | 46/192 | 110/192 | 129/192 | 101/192 | 118/192 | 148/192 |
+
+The first recognizer routed 233/256 requests correctly. It missed 18 math, three Python and one JSON request, and mistook a complaint for an order. All 40 unrelated controls stayed on base Qwen. Only 2/40 met the strict one-word control grading rule. The general prompt often produced sentences, so the control score measures format as well as knowledge. The other 24 prompts tested abstention only. The parser checked 43 answers and corrected 30 without breaking a previously correct one. Compared with the previous labelled system, the final answers fixed 50 cases and broke 12.
 
 ## How to maintain this document
 

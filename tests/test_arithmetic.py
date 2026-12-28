@@ -1,7 +1,7 @@
 import unittest
 
 from examples.skills_data import cases
-from rankspool.arithmetic import solve
+from rankspool.arithmetic import solve, solve_checked
 
 
 class ArithmeticTests(unittest.TestCase):
@@ -53,3 +53,70 @@ class ArithmeticTests(unittest.TestCase):
             for skill in ("python", "json"):
                 for row in cases(skill, split):
                     self.assertIsNone(solve(row["prompt"]), row["prompt"])
+
+
+class CheckedArithmeticTests(unittest.TestCase):
+    def test_precedence_exact_fractions_and_signs(self):
+        for text, n in (
+            ("(8 - 11) × (3 + 7)", -30), ("5 + 2*3 - 4/2", 9),
+            ("Calculate 2(-4 + 6) ÷ -2.", -2), ("3 / 7 * 28", 12),
+            ("-(-4 - 5)", 9), ("0.1 + 0.2 + 0.7", 1), ("-9--8", -1),
+            ("9007199254740993 + 2", 9007199254740995), ("6 x 9", 54),
+        ):
+            with self.subTest(text=text):
+                self.assertIs(type(solve_checked(text)), int)
+                self.assertEqual(solve_checked(text), n)
+
+    def test_linear_equations_on_both_sides(self):
+        for text, n in (
+            ("Please solve for x in 2(x - 5) = x + 7.", 17), ("4-3x=10", -2),
+            ("3 * (x+6) = 4x + 18", 0), ("x/3 + 2x = 14", 6),
+            ("What is the value of x if -2x - 6 = 12?", -9),
+            ("Which x satisfies (x + 6) / -2 = 4?", -14),
+            ("2x + 3 = 17. Find x.", 7), ("X + X = -16", -8),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(solve_checked(text), n)
+
+    def test_wording_and_percentages(self):
+        for text, n in (
+            ("What's 12.5% of 240?", 30), ("25 percent of 60", 15),
+            ("Decrease 500 by 18%.", 410), ("Increase 320 by 10 percent.", 352),
+            ("Can you compute the product of 8 and 7?", 56),
+            ("Subtract six from nineteen.", 13), ("How much is ten times two?", 20),
+            ("What is negative four plus three?", -1), ("Add 30 to -5.", 25),
+            ("There are 4 boxes with 12 balls each. How many balls in total?", 48),
+            ("I had 18 apples and give away 5. How many are left?", 13),
+            ("I have 7 pens. I get 3 more. How many pens do I have now?", 10),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(solve_checked(text), n)
+
+    def test_ambiguous_invalid_or_unbounded(self):
+        for text in (
+            None, 5, "", "2", "-3", "1 / 2", "0 / 0", "6/2(3 + 1)", "4+3!",
+            "3 * (2 + 5", "4+3)", "2.3.4 + 1", "1+1=2", "x+2=0=0", "x - x",
+            "x+x=3", "x/0=0", "4/x=2", "0x=2", "x*0=0", "x^2=9", "x*x=9",
+            "x/(x-x+1)=3", "x=3x = ?", "2+3 what is x?", "12%4", "15% of 7",
+            "Can I buy 4+3 eggs?", "Compute 2 + 3 and write Python code.",
+            "I have 8 pens and buy 4 books. How many pens do I have?",
+            "2026-12-27", "3+5 or 7", "3 + 4 and 6 + 7", "1 + 2; import os",
+            "12345678901234567+1", "2+" * 33 + "1", "1+" + " " * 401 + "1",
+            "("*35+"3+4"+")"*35, "*".join(["9"*16]*6),
+        ):
+            with self.subTest(text=text):
+                self.assertIsNone(solve_checked(text))
+
+    def test_previous_runs_and_legacy_replay(self):
+        from examples.skills_extra import cases as previous
+        for split in ("train", "valid", "test", "check", "fresh"):
+            data = previous if split in ("check", "fresh") else cases
+            for row in data("math", split):
+                self.assertEqual(solve_checked(row["prompt"]), int(row["target"]), row["prompt"])
+                if split == "fresh":
+                    self.assertIsNone(solve(row["prompt"]))
+            for task in ("python", "json", "control"):
+                if task == "control" and split == "train":
+                    continue
+                for row in data(task, split):
+                    self.assertIsNone(solve_checked(row["prompt"]), row["prompt"])

@@ -19,4 +19,15 @@ if [[ ! -f "$run/checked/test.json" || ! -f "$run/checked/resolved/plan.json" ]]
   print -u2 "Incomplete experiment. Choose a fresh directory with RANKSPOOL_TRIO to retry."
   exit 1
 fi
-"$runtime" -m examples.try_trio --model "$MODEL" --run "$run"
+if [[ "${1:-}" == "--manual" ]]; then
+  exec "$runtime" -m examples.try_trio --model "$MODEL" --run "$run"
+fi
+if [[ ! -e "$run/auto" ]]; then
+  print "Training the new math skill and checking its accuracy against the installed version."
+  "$runtime" -u -m examples.upgrade_math --model "$MODEL" --run "$run" --output "$run/auto"
+fi
+if [[ ! -f "$run/auto/validation.json" ]]; then
+  print -u2 "Incomplete math upgrade. Use ./Skills.command --manual for the previous plan."
+  exit 1
+fi
+exec "$runtime" -m examples.automatic --model "$MODEL" --run "$run"

@@ -23,6 +23,7 @@ INSTRUCTIONS = {
     "python": "Output only the complete Python function def solve(x) on one line. No markdown.",
     "json": 'Return only a compact JSON object with keys "item" and "qty".',
     "control": "Answer with just one word.",
+    "unknown": "Answer briefly. For a single fact, give just the answer.",
 }
 
 
@@ -85,11 +86,11 @@ class Runtime:
             yield data
 
     @torch.no_grad()
-    def training_features(self, skill, items, batch_size=24):
+    def training_features(self, skill, items, batch_size=24, *, match_inference=False):
         """Teacher forcing, supervised positions only. Include the stop token."""
         sequences = []
         for row in items:
-            prompt = self.prompt(skill, row["prompt"])
+            prompt = (self.answer_prompt if match_inference else self.prompt)(skill, row["prompt"])
             reply = self.tok.encode(row["target"], add_special_tokens=False) + [self.eos]
             sequences.append((prompt + reply[:-1], reply))
         sequences.sort(key=lambda pair: len(pair[0]))

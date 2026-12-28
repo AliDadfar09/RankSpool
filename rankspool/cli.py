@@ -32,6 +32,7 @@ def parser():
                       help="store directory (default ~/.rankspool)")
     actions = root.add_subparsers(dest="action", required=True)
     for action, help_text in (
+        ("route", "recognize the task in a prompt without a model"),
         ("model-id", "hash local weights, config and tokenizer"),
         ("pack", "build a skill directory from native MLX adapter files"),
         ("resolve", "build an isolated skill plan from measured validation scores"),
@@ -46,8 +47,10 @@ def parser():
         ("run", "generate from a fresh local MLX model with the active adapter"),
     ):
         cmd = actions.add_parser(action, help=help_text)
-        if action not in ("list", "remove"):
+        if action not in ("list", "remove", "route"):
             cmd.add_argument("--model", type=Path, required=action != "verify")
+        if action == "route":
+            cmd.add_argument("prompt")
         if action == "pack":
             cmd.add_argument("adapter", type=Path)
         if action == "resolve":
@@ -75,6 +78,10 @@ def parser():
 def execute(args):
     store = Store(args.home)
     match args.action:
+        case "route":
+            from .routing import recognize
+            route = recognize(args.prompt)
+            return json.dumps({"task": route.task, "reason": route.reason}, ensure_ascii=False)
         case "model-id":
             return model_id(args.model)
         case "pack":

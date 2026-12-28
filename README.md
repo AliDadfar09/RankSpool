@@ -10,12 +10,12 @@ The local package manager runs with the Python standard library. It supports mul
 
 ## Start here
 
-**Qwen is the AI. RankSpool manages the small files that change how Qwen answers.** Each skill learns a pair of small matrices inside the final layer. The new math, Python and JSON packages each use 1,008 examples. The rest of Qwen stays fixed.
+**Qwen is the AI. RankSpool manages the small files that change how Qwen answers.** Each skill learns a pair of small matrices inside the final layer. The original three packages each used 1,008 examples. The upgraded math package uses 2,048. The rest of Qwen stays fixed.
 
 | What you want to do | Open on your Mac |
 | --- | --- |
 | Compare math, Python and JSON offline | [Compare.html](Compare.html) lets you inspect recorded answers on any laptop |
-| Try math, Python and JSON live | [Skills.command](Skills.command) runs Qwen3 on the Mac and compares three answers |
+| Try math, Python and JSON live | [Skills.command](Skills.command) selects the task from your question and shows the result |
 | Replay calendar and support without a model | [Learn.html](Learn.html) replays 144 fictional cases with filters for fixed answers and new mistakes |
 | Type a message and see five predictions | [Try.command](Try.command) uses the local Qwen3 0.6B snapshot and the CPU dependencies below |
 | Watch one skill train, install and roll back | [Demo.command](Demo.command) runs the original calendar experiment in an isolated store |
@@ -34,15 +34,23 @@ If you already have a synced working copy somewhere else on the Mac, double-clic
 
 Open [Compare.html](Compare.html) from the downloaded folder to inspect real successes and failures without a model or server. On GitHub, read the [score table and experiment notes](PROGRESS.md#three-skill-experiment). This experiment uses generated text. The calendar and support examples further down demonstrate the older three-choice classifier.
 
-**For new questions**, run [Skills.command](Skills.command) on a Mac with the [CPU environment and model](#run-the-cpu-demo). A fresh clone trains the packages from 3,024 synthetic examples, calibrates math and tests the selected plan. Allow several minutes. Subsequent launches reuse the local results. Choose a task and press Return to try its example or type a short request.
+**For new questions**, run [Skills.command](Skills.command) on a Mac with the [CPU environment and model](#run-the-cpu-demo). Type your question directly. RankSpool uses local English-language rules to choose the task. It explains its choice and falls back to base Qwen3 on unclear requests. Use `/math`, `/python`, `/json` or `/base` before a question to override the choice. Enter Q to quit.
 
-| Choice | Try this | What to check |
-| --- | --- | --- |
-| 1 · Math | Find x: x + 7 = 19 | Look for 12. The separate calculator can check simple integer arithmetic and one-step equations. |
-| 2 · Python | Write Python solve(x) for x times 3 plus 5. One line only. | The function should return 11 for x = 2. Generated code is displayed as text. |
-| 3 · JSON | Update mugs from 8 to 4. JSON item,qty only. | The object should contain `"item":"mugs"` and `"qty":4`, with no surrounding commentary. |
+| Try this | What happens |
+| --- | --- |
+| Solve 3x + 7 = 31 | The math adapter answers. A separate exact checker can independently verify 8. |
+| Write Python solve(x) for x times 3 plus 5. | Qwen writes a short function. Generated code is displayed as text. |
+| Change my order from 8 mugs to 4. Return item and qty as JSON. | The JSON skill should return `{"item":"mugs","qty":4}`. No order is placed. |
+| Explain how to learn Python. | General requests stay on the original model. |
 
-Each request shows the original model, the three calibrated packages together, and the resolver's choice. The task sets the prompt and output limit. All three packages change the same final layer of Qwen, so one can interfere with the others. The first plan halved the strength of every package. On new examples it sometimes copied broken Python. RankSpool now checks the proposed blend on a second set of questions before installing it. If it fails, the engine can keep the skills separate and load the appropriate package for the task you select. This experiment leaves your usual RankSpool store and LM Studio alone.
+You can inspect the route with just Python 3.11+ installed. These commands do not load a model.
+
+```sh
+python3 -m rankspool route 'Solve 3x + 7 = 31'
+python3 -m rankspool route 'Write Python solve(x) for x times 3 plus 5.'
+```
+
+A fresh clone trains the three original packages, checks combinations, then trains and validates the math upgrade. Plan for several minutes on the first run. Later launches reuse local packages. Use `./Skills.command --manual` for the original labelled comparison. Local experiments leave the normal RankSpool store and LM Studio alone.
 
 ### Reproduce the comparison
 
@@ -58,6 +66,8 @@ python -m examples.measure_skills confirm --model "$MODEL" --run "$RUN" --output
 python -m examples.measure_skills test --model "$MODEL" --run "$RUN" --output "$RUN/checked"
 python -m examples.compare_skills "$RUN/checked"
 python -m examples.skills_replay --eval "$RUN/checked" --output "$RUN/Compare.html"
+python -m examples.upgrade_math --model "$MODEL" --run "$RUN" --output "$RUN/auto"
+python -m examples.measure_routing --model "$MODEL" --run "$RUN" --output "$RUN/routing"
 RANKSPOOL_TRIO="$RUN" ./Skills.command
 ```
 
