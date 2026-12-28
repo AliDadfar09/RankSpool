@@ -25,11 +25,23 @@ import torch
 from safetensors.torch import load_file, save_file
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from calendar_demo import ACTIONS, prepare
+if __package__:
+    from .calendar_demo import ACTIONS, prepare
+else:
+    from calendar_demo import ACTIONS, prepare
 
 RANK = 4
 CONFIG = {"fine_tune_type": "lora", "num_layers": 1,
           "lora_parameters": {"keys": ["mlp.down_proj"], "rank": RANK, "scale": 1.0, "dropout": 0.0}}
+
+
+def encode_requests(tokenizer, messages):
+    prompts = [tokenizer.apply_chat_template(
+        [{"role": "user", "content": message}], tokenize=False,
+        add_generation_prompt=True, enable_thinking=False
+    ) for message in messages]
+    return [tokenizer(prompts[i:i+12], padding=True, add_special_tokens=False, return_tensors="pt")
+            for i in range(0, len(prompts), 12)]
 
 
 def dataset(directory, split, tokenizer, *, examples=False):
@@ -45,13 +57,9 @@ def dataset(directory, split, tokenizer, *, examples=False):
         if context:
             message += "\n".join(context) + "\n"
         message += request["content"]
-        prompts.append(tokenizer.apply_chat_template(
-            [{"role": "user", "content": message}], tokenize=False,
-            add_generation_prompt=True, enable_thinking=False))
+        prompts.append(message)
         labels.append(ACTIONS.index(json.loads(answer["content"])["action"]))
-    batches = [tokenizer(prompts[i:i+12], padding=True, add_special_tokens=False, return_tensors="pt")
-               for i in range(0, len(prompts), 12)]
-    return batches, torch.tensor(labels)
+    return encode_requests(tokenizer, prompts), torch.tensor(labels)
 
 
 @torch.no_grad()
@@ -143,6 +151,17 @@ def main():
         report[name] = {"correct": int((predicted == targets).sum()),
                         "correct_by_action": {k: int(((predicted == i) & (targets == i)).sum())
                                               for i, k in enumerate(ACTIONS)}}
+    examples = {}
+    requests = (args.data / "test.jsonl").read_text(encoding="utf-8").splitlines()
+    for i, line in enumerate(requests):
+        before, after, restored = [ACTIONS[int(scores[i].argmax())]
+                                   for scores in (base, adapted, rollback)]
+        truth = ACTIONS[int(targets[i])]
+        changed = before != after
+        kind = ("corrected" if changed else "already correct") if after == truth else "missed"
+        examples.setdefault(kind, dict(request=json.loads(line)["messages"][1]["content"],
+                                       expected=truth, base=before, adapter=after, rollback=restored))
+    report["examples"] = examples
     report["seconds"] = round(time.monotonic() - start, 2)
     print(json.dumps(report, indent=2))
 

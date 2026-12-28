@@ -33,6 +33,7 @@ def parser():
     for action, help_text in (
         ("model-id", "hash local weights, config and tokenizer"),
         ("pack", "build a skill directory from native MLX adapter files"),
+        ("compose", "combine two compatible local LoRA packages into a new candidate"),
         ("verify", "validate a package and optionally check its base model"),
         ("install", "copy a checked package into the local store"),
         ("list", "show installed versions (* marks active versions)"),
@@ -47,6 +48,11 @@ def parser():
             cmd.add_argument("--model", type=Path, required=action != "verify")
         if action == "pack":
             cmd.add_argument("adapter", type=Path)
+        if action == "compose":
+            cmd.add_argument("first", type=Path)
+            cmd.add_argument("second", type=Path)
+            cmd.add_argument("--weights", nargs=2, type=float, default=(1.0, 1.0), metavar=("A", "B"))
+        if action in ("pack", "compose"):
             cmd.add_argument("--output", required=True, type=Path)
             cmd.add_argument("--name", required=True)
             cmd.add_argument("--version", required=True)
@@ -67,6 +73,11 @@ def execute(args):
             return model_id(args.model)
         case "pack":
             return label(pack(args.adapter, args.model, args.output, args.name, args.version))
+        case "compose":
+            from .compose import compose
+            info = compose(args.first, args.second, args.model, args.output, args.name,
+                           args.version, tuple(args.weights))
+            return f"Created {label(info)}. Check both tasks before activating this package."
         case "verify":
             return "Verified " + label(verify(args.package, args.model))
         case "install":
