@@ -1,0 +1,100 @@
+{
+  "split": "valid",
+  "prefill": {
+    "math": "Result: "
+  },
+  "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+  "original": {
+    "files": {
+      "adapter_config.json": "ffdae7fbccdc944dbb520b56e44750d9560e5b764cc4aee0728c02c4d2cbdc01",
+      "adapters.safetensors": "6ff57001384649bad869f6c7f9ff8296600859ab1493c71b15140c921083e9d6"
+    },
+    "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+    "name": "math-core",
+    "schema": 1,
+    "version": "0.1.0"
+  },
+  "scores": {
+    "0": {
+      "cases": 48,
+      "correct": 27,
+      "valid": 34,
+      "capped": 1,
+      "kinds": {
+        "arithmetic": {
+          "cases": 24,
+          "correct": 14
+        },
+        "algebra": {
+          "cases": 24,
+          "correct": 13
+        }
+      }
+    },
+    "0.05": {
+      "cases": 48,
+      "correct": 38,
+      "valid": 47,
+      "capped": 0,
+      "kinds": {
+        "arithmetic": {
+          "cases": 24,
+          "correct": 21
+        },
+        "algebra": {
+          "cases": 24,
+          "correct": 17
+        }
+      }
+    },
+    "0.1": {
+      "cases": 48,
+      "correct": 39,
+      "valid": 48,
+      "capped": 0,
+      "kinds": {
+        "arithmetic": {
+          "cases": 24,
+          "correct": 22
+        },
+        "algebra": {
+          "cases": 24,
+          "correct": 17
+        }
+      }
+    },
+    "0.2": {
+      "cases": 48,
+      "correct": 39,
+      "valid": 48,
+      "capped": 0,
+      "kinds": {
+        "arithmetic": {
+          "cases": 24,
+          "correct": 22
+        },
+        "algebra": {
+          "cases": 24,
+          "correct": 17
+        }
+      }
+    },
+    "1": {
+      "cases": 48,
+      "correct": 37,
+      "valid": 48,
+      "capped": 0,
+      "kinds": {
+        "arithmetic": {
+          "cases": 24,
+          "correct": 22
+        },
+        "algebra": {
+          "cases": 24,
+          "correct": 15
+        }
+      }
+    }
+  },
+  "scale": 0.1
+}

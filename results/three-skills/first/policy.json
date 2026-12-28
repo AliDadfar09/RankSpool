@@ -1,0 +1,236 @@
+{
+  "skills": [
+    "math",
+    "python",
+    "json"
+  ],
+  "decision": "reweight",
+  "weights": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "routes": {
+    "math": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "python": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "json": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "control": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "retention": 0.95,
+  "max_control_loss": 0.02,
+  "solo_gains": {
+    "math": 0.25,
+    "python": 0.02083333333333326,
+    "json": 0.9375
+  },
+  "thresholds": {
+    "math": 0.8,
+    "python": 0.9781249999999999,
+    "json": 0.890625,
+    "control": 0.21333333333333335
+  },
+  "conflicts": [
+    "math kept less than 95.00% of its solo gain"
+  ],
+  "diagnostics": [
+    {
+      "weights": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "conflicts": [
+        "math kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "conflicts": [
+        "json kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        0.25,
+        1.0,
+        1.0
+      ],
+      "conflicts": [
+        "math kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "conflicts": []
+    },
+    {
+      "weights": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "conflicts": [
+        "math kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "conflicts": [
+        "math kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        0.5,
+        1.0,
+        1.0
+      ],
+      "conflicts": [
+        "math kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "conflicts": [
+        "math kept less than 95.00% of its solo gain",
+        "python fell below the base score",
+        "json kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        1.0,
+        0.25,
+        1.0
+      ],
+      "conflicts": [
+        "math kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        1.0,
+        0.5,
+        0.5
+      ],
+      "conflicts": [
+        "json kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        1.0,
+        0.5,
+        1.0
+      ],
+      "conflicts": [
+        "math kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "conflicts": [
+        "json kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        1.0,
+        1.0,
+        0.25
+      ],
+      "conflicts": [
+        "json kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "conflicts": [
+        "json kept less than 95.00% of its solo gain"
+      ]
+    },
+    {
+      "weights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "conflicts": [
+        "math kept less than 95.00% of its solo gain"
+      ]
+    }
+  ],
+  "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+  "packages": {
+    "math": {
+      "files": {
+        "adapter_config.json": "b785841c9b36b358df455e79018545202edada94df76c3a9e6995a9b384ef250",
+        "adapters.safetensors": "6ff57001384649bad869f6c7f9ff8296600859ab1493c71b15140c921083e9d6"
+      },
+      "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+      "name": "math-core",
+      "schema": 1,
+      "version": "0.2.0"
+    },
+    "python": {
+      "files": {
+        "adapter_config.json": "ffdae7fbccdc944dbb520b56e44750d9560e5b764cc4aee0728c02c4d2cbdc01",
+        "adapters.safetensors": "0f1a38a529cdc1143451212d492067794191dfb1790a1febfa66e8c05a6bc37b"
+      },
+      "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+      "name": "python-core",
+      "schema": 1,
+      "version": "0.1.0"
+    },
+    "json": {
+      "files": {
+        "adapter_config.json": "ffdae7fbccdc944dbb520b56e44750d9560e5b764cc4aee0728c02c4d2cbdc01",
+        "adapters.safetensors": "90cf395c2383ad3b0405dc951319b5cad3ea8adc99ab4236666c6e8dc35d73a6"
+      },
+      "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+      "name": "json-core",
+      "schema": 1,
+      "version": "0.1.0"
+    }
+  }
+}

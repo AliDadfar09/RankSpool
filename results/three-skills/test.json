@@ -1,0 +1,702 @@
+{
+  "split": "test",
+  "cohort": "fresh",
+  "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+  "skills": [
+    "math",
+    "python",
+    "json"
+  ],
+  "packages": {
+    "math": {
+      "files": {
+        "adapter_config.json": "b785841c9b36b358df455e79018545202edada94df76c3a9e6995a9b384ef250",
+        "adapters.safetensors": "6ff57001384649bad869f6c7f9ff8296600859ab1493c71b15140c921083e9d6"
+      },
+      "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+      "name": "math-core",
+      "schema": 1,
+      "version": "0.2.0"
+    },
+    "python": {
+      "files": {
+        "adapter_config.json": "ffdae7fbccdc944dbb520b56e44750d9560e5b764cc4aee0728c02c4d2cbdc01",
+        "adapters.safetensors": "0f1a38a529cdc1143451212d492067794191dfb1790a1febfa66e8c05a6bc37b"
+      },
+      "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+      "name": "python-core",
+      "schema": 1,
+      "version": "0.1.0"
+    },
+    "json": {
+      "files": {
+        "adapter_config.json": "ffdae7fbccdc944dbb520b56e44750d9560e5b764cc4aee0728c02c4d2cbdc01",
+        "adapters.safetensors": "90cf395c2383ad3b0405dc951319b5cad3ea8adc99ab4236666c6e8dc35d73a6"
+      },
+      "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+      "name": "json-core",
+      "schema": 1,
+      "version": "0.1.0"
+    }
+  },
+  "prefill": {
+    "math": "Result: "
+  },
+  "limits": {
+    "math": 12,
+    "python": 32,
+    "json": 28,
+    "control": 12
+  },
+  "tasks": {
+    "math": {
+      "0,0,0": {
+        "cases": 64,
+        "correct": 22,
+        "valid": 38,
+        "capped": 3,
+        "kinds": {
+          "arithmetic": {
+            "cases": 32,
+            "correct": 22
+          },
+          "algebra": {
+            "cases": 32,
+            "correct": 0
+          }
+        }
+      },
+      "0,0,1": {
+        "cases": 64,
+        "correct": 33,
+        "valid": 58,
+        "capped": 1,
+        "kinds": {
+          "arithmetic": {
+            "cases": 32,
+            "correct": 22
+          },
+          "algebra": {
+            "cases": 32,
+            "correct": 11
+          }
+        }
+      },
+      "0,1,0": {
+        "cases": 64,
+        "correct": 34,
+        "valid": 56,
+        "capped": 2,
+        "kinds": {
+          "arithmetic": {
+            "cases": 32,
+            "correct": 23
+          },
+          "algebra": {
+            "cases": 32,
+            "correct": 11
+          }
+        }
+      },
+      "0,1,1": {
+        "cases": 64,
+        "correct": 32,
+        "valid": 61,
+        "capped": 2,
+        "kinds": {
+          "arithmetic": {
+            "cases": 32,
+            "correct": 22
+          },
+          "algebra": {
+            "cases": 32,
+            "correct": 10
+          }
+        }
+      },
+      "1,0,0": {
+        "cases": 64,
+        "correct": 36,
+        "valid": 58,
+        "capped": 2,
+        "kinds": {
+          "arithmetic": {
+            "cases": 32,
+            "correct": 23
+          },
+          "algebra": {
+            "cases": 32,
+            "correct": 13
+          }
+        }
+      },
+      "1,0,1": {
+        "cases": 64,
+        "correct": 33,
+        "valid": 63,
+        "capped": 1,
+        "kinds": {
+          "arithmetic": {
+            "cases": 32,
+            "correct": 22
+          },
+          "algebra": {
+            "cases": 32,
+            "correct": 11
+          }
+        }
+      },
+      "1,1,0": {
+        "cases": 64,
+        "correct": 36,
+        "valid": 62,
+        "capped": 1,
+        "kinds": {
+          "arithmetic": {
+            "cases": 32,
+            "correct": 23
+          },
+          "algebra": {
+            "cases": 32,
+            "correct": 13
+          }
+        }
+      },
+      "1,1,1": {
+        "cases": 64,
+        "correct": 32,
+        "valid": 62,
+        "capped": 2,
+        "kinds": {
+          "arithmetic": {
+            "cases": 32,
+            "correct": 22
+          },
+          "algebra": {
+            "cases": 32,
+            "correct": 10
+          }
+        }
+      },
+      "proposal": {
+        "cases": 64,
+        "correct": 35,
+        "valid": 61,
+        "capped": 1,
+        "kinds": {
+          "arithmetic": {
+            "cases": 32,
+            "correct": 23
+          },
+          "algebra": {
+            "cases": 32,
+            "correct": 12
+          }
+        }
+      },
+      "resolved": {
+        "cases": 64,
+        "correct": 36,
+        "valid": 58,
+        "capped": 2,
+        "kinds": {
+          "arithmetic": {
+            "cases": 32,
+            "correct": 23
+          },
+          "algebra": {
+            "cases": 32,
+            "correct": 13
+          }
+        }
+      }
+    },
+    "python": {
+      "0,0,0": {
+        "cases": 64,
+        "correct": 32,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "write": {
+            "cases": 32,
+            "correct": 32
+          },
+          "repair": {
+            "cases": 32,
+            "correct": 0
+          }
+        }
+      },
+      "0,0,1": {
+        "cases": 64,
+        "correct": 32,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "write": {
+            "cases": 32,
+            "correct": 32
+          },
+          "repair": {
+            "cases": 32,
+            "correct": 0
+          }
+        }
+      },
+      "0,1,0": {
+        "cases": 64,
+        "correct": 64,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "write": {
+            "cases": 32,
+            "correct": 32
+          },
+          "repair": {
+            "cases": 32,
+            "correct": 32
+          }
+        }
+      },
+      "0,1,1": {
+        "cases": 64,
+        "correct": 64,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "write": {
+            "cases": 32,
+            "correct": 32
+          },
+          "repair": {
+            "cases": 32,
+            "correct": 32
+          }
+        }
+      },
+      "1,0,0": {
+        "cases": 64,
+        "correct": 32,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "write": {
+            "cases": 32,
+            "correct": 32
+          },
+          "repair": {
+            "cases": 32,
+            "correct": 0
+          }
+        }
+      },
+      "1,0,1": {
+        "cases": 64,
+        "correct": 32,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "write": {
+            "cases": 32,
+            "correct": 32
+          },
+          "repair": {
+            "cases": 32,
+            "correct": 0
+          }
+        }
+      },
+      "1,1,0": {
+        "cases": 64,
+        "correct": 64,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "write": {
+            "cases": 32,
+            "correct": 32
+          },
+          "repair": {
+            "cases": 32,
+            "correct": 32
+          }
+        }
+      },
+      "1,1,1": {
+        "cases": 64,
+        "correct": 64,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "write": {
+            "cases": 32,
+            "correct": 32
+          },
+          "repair": {
+            "cases": 32,
+            "correct": 32
+          }
+        }
+      },
+      "proposal": {
+        "cases": 64,
+        "correct": 57,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "write": {
+            "cases": 32,
+            "correct": 32
+          },
+          "repair": {
+            "cases": 32,
+            "correct": 25
+          }
+        }
+      },
+      "resolved": {
+        "cases": 64,
+        "correct": 64,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "write": {
+            "cases": 32,
+            "correct": 32
+          },
+          "repair": {
+            "cases": 32,
+            "correct": 32
+          }
+        }
+      }
+    },
+    "json": {
+      "0,0,0": {
+        "cases": 64,
+        "correct": 0,
+        "valid": 0,
+        "capped": 1,
+        "kinds": {
+          "order": {
+            "cases": 32,
+            "correct": 0
+          },
+          "change": {
+            "cases": 32,
+            "correct": 0
+          }
+        }
+      },
+      "0,0,1": {
+        "cases": 64,
+        "correct": 61,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "order": {
+            "cases": 32,
+            "correct": 31
+          },
+          "change": {
+            "cases": 32,
+            "correct": 30
+          }
+        }
+      },
+      "0,1,0": {
+        "cases": 64,
+        "correct": 49,
+        "valid": 63,
+        "capped": 1,
+        "kinds": {
+          "order": {
+            "cases": 32,
+            "correct": 24
+          },
+          "change": {
+            "cases": 32,
+            "correct": 25
+          }
+        }
+      },
+      "0,1,1": {
+        "cases": 64,
+        "correct": 60,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "order": {
+            "cases": 32,
+            "correct": 30
+          },
+          "change": {
+            "cases": 32,
+            "correct": 30
+          }
+        }
+      },
+      "1,0,0": {
+        "cases": 64,
+        "correct": 0,
+        "valid": 0,
+        "capped": 2,
+        "kinds": {
+          "order": {
+            "cases": 32,
+            "correct": 0
+          },
+          "change": {
+            "cases": 32,
+            "correct": 0
+          }
+        }
+      },
+      "1,0,1": {
+        "cases": 64,
+        "correct": 55,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "order": {
+            "cases": 32,
+            "correct": 30
+          },
+          "change": {
+            "cases": 32,
+            "correct": 25
+          }
+        }
+      },
+      "1,1,0": {
+        "cases": 64,
+        "correct": 21,
+        "valid": 30,
+        "capped": 2,
+        "kinds": {
+          "order": {
+            "cases": 32,
+            "correct": 21
+          },
+          "change": {
+            "cases": 32,
+            "correct": 0
+          }
+        }
+      },
+      "1,1,1": {
+        "cases": 64,
+        "correct": 55,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "order": {
+            "cases": 32,
+            "correct": 29
+          },
+          "change": {
+            "cases": 32,
+            "correct": 26
+          }
+        }
+      },
+      "proposal": {
+        "cases": 64,
+        "correct": 54,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "order": {
+            "cases": 32,
+            "correct": 29
+          },
+          "change": {
+            "cases": 32,
+            "correct": 25
+          }
+        }
+      },
+      "resolved": {
+        "cases": 64,
+        "correct": 61,
+        "valid": 64,
+        "capped": 0,
+        "kinds": {
+          "order": {
+            "cases": 32,
+            "correct": 31
+          },
+          "change": {
+            "cases": 32,
+            "correct": 30
+          }
+        }
+      }
+    },
+    "control": {
+      "0,0,0": {
+        "cases": 24,
+        "correct": 13,
+        "valid": 24,
+        "capped": 0,
+        "kinds": {
+          "capital": {
+            "cases": 12,
+            "correct": 4
+          },
+          "opposite": {
+            "cases": 12,
+            "correct": 9
+          }
+        }
+      },
+      "0,0,1": {
+        "cases": 24,
+        "correct": 10,
+        "valid": 24,
+        "capped": 0,
+        "kinds": {
+          "capital": {
+            "cases": 12,
+            "correct": 2
+          },
+          "opposite": {
+            "cases": 12,
+            "correct": 8
+          }
+        }
+      },
+      "0,1,0": {
+        "cases": 24,
+        "correct": 14,
+        "valid": 24,
+        "capped": 0,
+        "kinds": {
+          "capital": {
+            "cases": 12,
+            "correct": 5
+          },
+          "opposite": {
+            "cases": 12,
+            "correct": 9
+          }
+        }
+      },
+      "0,1,1": {
+        "cases": 24,
+        "correct": 10,
+        "valid": 24,
+        "capped": 0,
+        "kinds": {
+          "capital": {
+            "cases": 12,
+            "correct": 1
+          },
+          "opposite": {
+            "cases": 12,
+            "correct": 9
+          }
+        }
+      },
+      "1,0,0": {
+        "cases": 24,
+        "correct": 16,
+        "valid": 24,
+        "capped": 0,
+        "kinds": {
+          "capital": {
+            "cases": 12,
+            "correct": 8
+          },
+          "opposite": {
+            "cases": 12,
+            "correct": 8
+          }
+        }
+      },
+      "1,0,1": {
+        "cases": 24,
+        "correct": 10,
+        "valid": 23,
+        "capped": 0,
+        "kinds": {
+          "capital": {
+            "cases": 12,
+            "correct": 2
+          },
+          "opposite": {
+            "cases": 12,
+            "correct": 8
+          }
+        }
+      },
+      "1,1,0": {
+        "cases": 24,
+        "correct": 17,
+        "valid": 23,
+        "capped": 0,
+        "kinds": {
+          "capital": {
+            "cases": 12,
+            "correct": 7
+          },
+          "opposite": {
+            "cases": 12,
+            "correct": 10
+          }
+        }
+      },
+      "1,1,1": {
+        "cases": 24,
+        "correct": 14,
+        "valid": 24,
+        "capped": 0,
+        "kinds": {
+          "capital": {
+            "cases": 12,
+            "correct": 5
+          },
+          "opposite": {
+            "cases": 12,
+            "correct": 9
+          }
+        }
+      },
+      "proposal": {
+        "cases": 24,
+        "correct": 14,
+        "valid": 24,
+        "capped": 0,
+        "kinds": {
+          "capital": {
+            "cases": 12,
+            "correct": 6
+          },
+          "opposite": {
+            "cases": 12,
+            "correct": 8
+          }
+        }
+      },
+      "resolved": {
+        "cases": 24,
+        "correct": 13,
+        "valid": 24,
+        "capped": 0,
+        "kinds": {
+          "capital": {
+            "cases": 12,
+            "correct": 4
+          },
+          "opposite": {
+            "cases": 12,
+            "correct": 9
+          }
+        }
+      }
+    }
+  },
+  "seconds": 91.7
+}

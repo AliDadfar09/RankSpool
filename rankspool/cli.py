@@ -1,6 +1,7 @@
 """RankSpool's command line. No model runtime is imported until inference."""
 
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
@@ -33,6 +34,7 @@ def parser():
     for action, help_text in (
         ("model-id", "hash local weights, config and tokenizer"),
         ("pack", "build a skill directory from native MLX adapter files"),
+        ("resolve", "build an isolated skill plan from measured validation scores"),
         ("compose", "combine two compatible local LoRA packages into a new candidate"),
         ("verify", "validate a package and optionally check its base model"),
         ("install", "copy a checked package into the local store"),
@@ -48,6 +50,10 @@ def parser():
             cmd.add_argument("--model", type=Path, required=action != "verify")
         if action == "pack":
             cmd.add_argument("adapter", type=Path)
+        if action == "resolve":
+            cmd.add_argument("validation", type=Path)
+            cmd.add_argument("--packages", type=Path, required=True)
+            cmd.add_argument("--output", type=Path, required=True)
         if action == "compose":
             cmd.add_argument("first", type=Path)
             cmd.add_argument("second", type=Path)
@@ -73,6 +79,12 @@ def execute(args):
             return model_id(args.model)
         case "pack":
             return label(pack(args.adapter, args.model, args.output, args.name, args.version))
+        case "resolve":
+            from .plan import build
+            report = json.loads(args.validation.read_text())
+            plan = build(report, args.model, args.packages, args.output)
+            return json.dumps({k: plan[k] for k in ("decision", "conflicts", "confirmation",
+                                                    "installed") if k in plan}, indent=2)
         case "compose":
             from .compose import compose
             info = compose(args.first, args.second, args.model, args.output, args.name,

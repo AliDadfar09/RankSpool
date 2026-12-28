@@ -1,0 +1,68 @@
+{
+  "decision": "reweight",
+  "test": {
+    "math": {
+      "fixed": 24,
+      "broken": 1,
+      "same_output": 66,
+      "reasons": {
+        "ok": 68,
+        "wrong_value": 28
+      }
+    },
+    "python": {
+      "fixed": 22,
+      "broken": 1,
+      "same_output": 29,
+      "reasons": {
+        "ok": 72,
+        "wrong_value": 24
+      }
+    },
+    "json": {
+      "fixed": 80,
+      "broken": 0,
+      "same_output": 0,
+      "reasons": {
+        "ok": 80,
+        "wrong_value": 16
+      }
+    },
+    "control": {
+      "fixed": 2,
+      "broken": 2,
+      "same_output": 25,
+      "reasons": {
+        "ok": 15,
+        "wrong_value": 15
+      }
+    }
+  },
+  "totals": {
+    "0,0,0": 96,
+    "0,0,1": 196,
+    "0,1,0": 229,
+    "0,1,1": 247,
+    "1,0,0": 125,
+    "1,0,1": 186,
+    "1,1,0": 214,
+    "1,1,1": 240,
+    "resolved": 220
+  },
+  "separate_calculator": {
+    "cases": 96,
+    "answered": 96,
+    "correct": 96
+  },
+  "json_ignoring_code_fences": {
+    "0,0,0": 68,
+    "0,0,1": 88,
+    "0,1,0": 66,
+    "0,1,1": 88,
+    "1,0,0": 40,
+    "1,0,1": 75,
+    "1,1,0": 50,
+    "1,1,1": 82,
+    "resolved": 80
+  }
+}

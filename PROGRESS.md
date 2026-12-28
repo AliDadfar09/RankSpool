@@ -2,9 +2,11 @@
 
 **Updated 28 December 2026 · Private prototype · Apple silicon**
 
-RankSpool packages a learned LoRA adapter, checks which model it belongs to, and restores the previous selection when a change fails. The first test is whether a second process can use an installed package and recover the original behavior on removal.
+RankSpool packages small learned changes to a local AI model. It tests whether those changes work together and switches packages without rewriting the original model.
 
-**Current result** — Two CPU-trained Qwen3 0.6B adapters now run alone and in combination. The combined package scored 47/48 on calendar and 38/48 on support. [Replay the experiment](Learn.html) or [type a new request](Try.command). Native MLX still needs Metal access. [Reproduce the CPU run](README.md#run-the-cpu-demo) · [Raw scores](results/cpu-calendar.json)
+**Latest result** — The checked plan answered **161/192** math, Python and JSON questions correctly (83.9%). The original model scored 54/192, enabling all three scored 151/192 and the first blend scored 146/192 on the same fresh questions. All 24 unrelated outputs matched the original. The application supplies a task label. Math remains the weakest skill.
+
+[Read the comparison](#three-skill-experiment) · [Open the offline replay after cloning](Compare.html) · [Try a question on your Mac](Skills.command) · [Run instructions](README.md#try-three-skills)
 
 ## Two-day sprint
 
@@ -32,6 +34,16 @@ The target window runs from 28 to 30 December 2026, Dubai time. This is an engin
 - [ ] Repeat in a fresh environment with newly installed dependencies.
 - [x] Compare two independently trained packages and a third that combines their updates. Test the standalone replay data, CLI composition, live prompts and rollback.
 
+### Three additional skills and automatic conflict resolution
+
+- [x] Train and package math, Python and JSON on the same verified model with 1,008 examples per skill.
+- [x] Grade generated answers and compare all eight on/off configurations, with independent control questions.
+- [x] Calibrate math and evaluate 19 configurations. Freeze the first decision before the 318-prompt test.
+- [x] Add a second validation check after the first blend failed to generalize. Freeze and compare both plans on 216 fresh prompts.
+- [x] Install the chosen packages in isolation, reproduce the decision through the CLI and check rollback for each package.
+- [x] Add the offline walkthrough, a live Mac launcher and a clone helper for the standard GitHub folder.
+- [ ] Test independently authored requests, stronger unrelated controls, an automatic task classifier and additional model families.
+
 **Exit test** — A second person can run one example, verify the package against a pinned local model, inspect the score changes and return to the baseline. If Metal remains unavailable, report the CPU result and keep native MLX items open.
 
 ## Full roadmap
@@ -44,8 +56,8 @@ The time estimates are rough working ranges per phase. Some work can overlap. Th
 | 2 | Package format and installation | Done for local v1 | 2–3 days | Versioned installation, malformed package rejection, exact model check and rollback tests |
 | 3 | Adapter training and inference | In progress | 3–5 days | CPU adapter reproduced. Verify MLX loading and train an independent 4B adapter |
 | 4 | Benchmarking and regression detection | In progress | 4–7 days | Record held-out scores, controls and regressions across base, prompted model, installed skill and rollback |
-| 5 | Multiple adapter composition | In progress | 1–2 weeks | Two compatible adapters combined on CPU. Complete the three-skill matrix with all eight configurations |
-| 6 | Automatic conflict handling | In progress | 2–4 weeks | Initial regression screen in the lab. Add validation-based weight selection and retest on untouched tasks |
+| 5 | Multiple adapter composition | In progress | 1–2 weeks | All eight configurations tested twice on CPU. Verify a second model and native MLX |
+| 6 | Automatic conflict handling | In progress | 2–4 weeks | Two validation passes and task-specific fallback tested. Measure performance on real prompts and inferred task labels |
 | 7 | Documentation and open-source release | In progress | 4–7 days | Clean install, reproducible benchmarks, license decision, review of data rights and explicit approval to publish |
 | 8 | Online package registry | Planned | 2–4 weeks | Versioned upload and retrieval, publisher verification, licensing metadata, withdrawal and offline caching |
 | 9 | Desktop interface | Planned | 2–3 weeks | Browse, install, compare and restore a package through the same tested core |
@@ -90,11 +102,69 @@ Both adapters used the same CPU setup, seed and last-layer configuration as the 
 - **Decision** — The preselected equal weights cleared the two-task gain and arithmetic thresholds for further testing. The experiment does not select a deployment default. After rollback, all 432 candidate scores were identical to the original. The private test store ended on the base model.
 - **Verification** — 32 tests passed under Python 3.11 with CPU dependencies. The launcher was exercised with three live requests. The saved walkthrough data matches the measured report and the script passed syntax checks. Local browser preview was restricted, so the visual layout is unverified.
 
-### Next composition experiment for phases 5 and 6
+### Three-skill experiment
 
-Start with `math-core`, `code-python` and `structured-output` on a single pinned base. Target 1,000 training examples per skill. Keep examples, templates and test items separated. Score all eight configurations and verify rollback. Evaluate code in an isolated runner before using generated programs.
+**28 December · Qwen3 0.6B BF16 on an M2 Max** · [Run it](README.md#try-three-skills) · [Replay the first test](results/three-skills/FirstRun.html) · [Replay the follow-up](Compare.html) · [Aggregate results](results/three-skills)
 
-For each task with a positive solo gain, the provisional target is to preserve at least 95% of that gain after composition. Report raw scores where the solo gain is zero or negative. Limit loss on unrelated tasks to two percentage points and report uncertainty on an adequately sized test set. The 48-case smoke test is too small to establish that limit.
+Qwen generates each answer one token at a time. A skill is a small pair of trained matrices that changes the model's final feed-forward layer. RankSpool checks the model and packages, applies a measured combination, or loads just the individual skill for the task. Each task is supplied by the caller. The engine chooses weights from validation results before it sees test answers.
+
+- **Training.** The local CPU run used four threads, Python 3.11, PyTorch 2.14.0, Transformers 5.17.0, seed 2026 and 240 optimizer steps per skill. Each rank-16 package learned 65,536 parameters on 1,008 synthetic examples. Each weights file is 262,360 bytes. Training took 2 minutes 36 seconds including startup. [Training metadata](results/three-skills/training.json)
+- **Generation.** Training used a sampled vocabulary with difficult alternatives from Qwen. Testing decoded greedily over the full vocabulary. Math and control had 12 tokens each, Python 32 and JSON 28. Reaching the cap counts as failure. Shared-prefix decoding matched independent uncached generation on all nine prompt and configuration pairs checked.
+- **Grading.** Math needs an exact integer for one operation or a one-step equation. Python must implement a short function of x, or repair one incorrect operation. A restricted syntax tree evaluator checks behavior on 17 integer inputs from −8 to 8 without executing model-generated code. JSON must parse directly and contain exactly the expected item string and integer quantity. The controls use capitals and antonyms with one reference answer each.
+- **Selection.** The initial validation has 48 cases per skill and 30 controls. The resolver tries the base, three individual packages, three pairs, all three and 11 other strengths. A candidate must retain 95% of each positive solo gain, avoid falling below the base on any skill and lose at most two percentage points on controls. If no combination passes, a task can use its own adapter or stay on the base. The original model files and normal activation history remain untouched.
+
+#### Initial failure and calibration
+
+With the original prompt, the math package produced valid integers on 48/48 validation cases and got just 1 right. Adding all three original packages at full strength dropped both Python and JSON to 0/48. Before testing, we added the same `Result: ` cue for every math configuration, including the base. The base reached 27/48 and the unscaled math package reached 37/48. Validation chose 10% strength for math, tied at 39/48 with 20%. We kept the smaller scale and left Python and JSON unchanged. All tables use these calibrated packages. [Scale sweep](results/three-skills/calibration.json)
+
+#### First held-out test
+
+The resolver selected a single rank-48 combination with half the strength of each calibrated package. On validation this scored 39/48 math, 48/48 Python, 44/48 JSON and 7/30 controls. It looked promising, but its Python repairs failed on new wording. It repaired 25/48, compared with 48/48 using Python alone. [First decision](results/three-skills/first/policy.json) · [First test](results/three-skills/first/test.json)
+
+| Configuration | Math | Python | JSON | Three skills | Controls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 45/96 | 51/96 | 0/96 | 96/288 (33.3%) | 15/30 |
+| Math | 69/96 | 56/96 | 0/96 | 125/288 (43.4%) | 12/30 |
+| Python | 68/96 | 95/96 | 66/96 | 229/288 (79.5%) | 14/30 |
+| JSON | 62/96 | 46/96 | 88/96 | 196/288 (68.1%) | 10/30 |
+| Math + Python | 69/96 | 95/96 | 50/96 | 214/288 (74.3%) | 15/30 |
+| Math + JSON | 63/96 | 48/96 | 75/96 | 186/288 (64.6%) | 12/30 |
+| Python + JSON | 64/96 | 95/96 | 88/96 | 247/288 (85.8%) | 14/30 |
+| All three | 63/96 | 95/96 | 82/96 | 240/288 (83.3%) | 14/30 |
+| First blend | 68/96 | 72/96 | 80/96 | 220/288 (76.4%) | 15/30 |
+
+The original model produced no directly usable JSON. Removing a complete Markdown code fence before grading recovered 68/96 correct objects. This extra measurement distinguishes formatting gains from better field extraction. The optional calculator independently solved 96/96 of the first math questions. Neither adjustment contributes to the table.
+
+#### Second check and fresh test
+
+After the first test exposed the problem, we changed the resolver. We retained the first test as evidence and used a new 112-question validation set to check the original winning weights once. The second check can reject the proposed combination. It cannot search for a replacement blend. A solo skill must improve on at least one validation set and regress on neither. The decision uses no test scores.
+
+On that check, the blend got 12/32 math compared with 13/32 for math alone, and 30/32 JSON compared with 32/32 for JSON alone. Both fell below the retention threshold. The engine selected three separate packages and the unmodified base for unrelated or unknown tasks. The follow-up test compares that frozen decision with the first proposal on exactly the same 216 new questions. [Validation and confirmation](results/three-skills/valid.json) · [Final decision](results/three-skills/policy.json) · [Follow-up test](results/three-skills/test.json) · [Fixed and broken answers](results/three-skills/comparison.json)
+
+| Configuration | Math | Python | JSON | Three skills | Controls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 22/64 | 32/64 | 0/64 | 54/192 (28.1%) | 13/24 |
+| Math | 36/64 | 32/64 | 0/64 | 68/192 (35.4%) | 16/24 |
+| Python | 34/64 | 64/64 | 49/64 | 147/192 (76.6%) | 14/24 |
+| JSON | 33/64 | 32/64 | 61/64 | 126/192 (65.6%) | 10/24 |
+| Math + Python | 36/64 | 64/64 | 21/64 | 121/192 (63.0%) | 17/24 |
+| Math + JSON | 33/64 | 32/64 | 55/64 | 120/192 (62.5%) | 10/24 |
+| Python + JSON | 32/64 | 64/64 | 60/64 | 156/192 (81.2%) | 10/24 |
+| All three | 32/64 | 64/64 | 55/64 | 151/192 (78.6%) | 14/24 |
+| First blend | 35/64 | 57/64 | 54/64 | 146/192 (76.0%) | 14/24 |
+| Checked plan | 36/64 | 64/64 | 61/64 | 161/192 (83.9%) | 13/24 |
+
+The checked plan gained 15 answers over the first blend and 10 over using all three packages at once. It exceeded the best fixed pair by five. It preserved each solo score by using the supplied task tag, and all 24 control outputs matched the original word for word. Of the 107 additional correct skill answers over the base, 14 were math, 32 Python and 61 strict JSON. No correct baseline response became incorrect on this sample.
+
+- **Math** scored 23/32 on ordinary calculations and 13/32 on equations. Of the 28 misses, 22 had a wrong value, four had invalid formatting and two reached the token limit. The separate calculator recognized none of the fresh phrasings. Its grammar needs broader coverage.
+- **Python** passed 32/32 short writing and 32/32 repair cases. The original scored 32/64 in total. These affine functions exercise only addition, subtraction and multiplication with one input.
+- **JSON** got all 64 structures right and missed three values. If the grader strips Markdown fences, the original recovers 51/64 correct answers while the checked plan stays at 61/64. Ten additional field-level successes remain under that comparison.
+- **Reproduction** used 81.2 seconds for initial validation, 39.4 seconds for the additional check and 91.7 seconds for the fresh test, excluding setup and calibration. The first test took 154 seconds while other checks were running. Times depend on CPU load. A fresh launch should take about 7–12 minutes with the model and dependencies in place.
+- **Verification** covered 89 tests under Python 3.11 with the trained packages. Each solo activation reproduced the source package and each rollback restored the same three baseline generations and cutoff flags in a reopened store. The live launcher answered all three examples. A simulated browser checked 117 example states per replay. Visual rendering in a browser remains unverified.
+
+**Limits.** Prompts and targets are disjoint by split, but all come from a small synthetic generator. Fresh math uses larger numbers to avoid reusing answers. Compare configurations within a table. The tests do not establish general coding, reasoning, or math ability. The control sample cannot establish a two-point guarantee. Task recognition from unrestricted chat and native MLX execution remain open.
+
+**Next experiment.** Lock the current plans and compare them on independently written, multi-step requests, additional JSON schemas and a larger unrelated test set. Measure tagging mistakes separately from adapter mistakes before considering automatic use in a chat app.
 
 ## How to maintain this document
 

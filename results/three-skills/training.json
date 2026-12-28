@@ -1,0 +1,33 @@
+{
+  "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+  "seed": 2026,
+  "tasks": {
+    "math": {
+      "positions": 3001,
+      "steps": 240,
+      "rank": 16,
+      "trained_parameters": 65536,
+      "training_vocab": 293,
+      "examples": 1008,
+      "seconds": 31.8
+    },
+    "python": {
+      "positions": 14300,
+      "steps": 240,
+      "rank": 16,
+      "trained_parameters": 65536,
+      "training_vocab": 373,
+      "examples": 1008,
+      "seconds": 68.0
+    },
+    "json": {
+      "positions": 11719,
+      "steps": 240,
+      "rank": 16,
+      "trained_parameters": 65536,
+      "training_vocab": 528,
+      "examples": 1008,
+      "seconds": 49.2
+    }
+  }
+}

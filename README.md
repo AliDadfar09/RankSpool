@@ -2,7 +2,7 @@
 
 Package a local LoRA adapter, check its exact base model and roll back to a previous version. The name comes from the low-rank matrices in LoRA and a spool of interchangeable material.
 
-[Progress and ten-phase roadmap](PROGRESS.md) · [First benchmark](results/cpu-calendar.json)
+[Progress and ten-phase roadmap](PROGRESS.md) · [Three-skill comparison](PROGRESS.md#three-skill-experiment) · [First benchmark](results/cpu-calendar.json)
 
 **Private prototype · macOS · Python 3.11+**
 
@@ -10,17 +10,72 @@ The local package manager runs with the Python standard library. It supports mul
 
 ## Start here
 
-**Qwen is the AI. RankSpool manages the small files that change how Qwen answers.** The CPU demo trains only a pair of small matrices inside the final layer. Each adapter learns from 144 labeled requests. The rest of Qwen stays fixed.
+**Qwen is the AI. RankSpool manages the small files that change how Qwen answers.** Each skill learns a pair of small matrices inside the final layer. The new math, Python and JSON packages each use 1,008 examples. The rest of Qwen stays fixed.
 
 | What you want to do | Open on your Mac |
 | --- | --- |
-| See what happened without loading a model | [Learn.html](Learn.html) replays 144 fictional cases with filters for fixed answers and new mistakes |
+| Compare math, Python and JSON offline | [Compare.html](Compare.html) lets you inspect recorded answers on any laptop |
+| Try math, Python and JSON live | [Skills.command](Skills.command) runs Qwen3 on the Mac and compares three answers |
+| Replay calendar and support without a model | [Learn.html](Learn.html) replays 144 fictional cases with filters for fixed answers and new mistakes |
 | Type a message and see five predictions | [Try.command](Try.command) uses the local Qwen3 0.6B snapshot and the CPU dependencies below |
 | Watch one skill train, install and roll back | [Demo.command](Demo.command) runs the original calendar experiment in an isolated store |
 
 Open the local files in Finder. GitHub shows the source code. The live demo needs the full checkout. The HTML walkthrough works alone and has no external dependencies.
 
-### Your first example
+## Try three skills
+
+**To inspect the results on any laptop**, clone this private repository while signed into an account with access. On macOS, the following command puts it alongside other repositories in Documents.
+
+```sh
+git clone https://github.com/AliDadfar09/RankSpool.git "$HOME/Documents/GitHub/RankSpool"
+```
+
+If you already have a synced working copy somewhere else on the Mac, double-click [Clone.command](Clone.command) there. It clones the committed main branch locally when it matches the last known GitHub revision and configures GitHub as the remote. Otherwise it clones from GitHub. It refuses an existing destination. Models, local runs and uncommitted edits stay in the original folder.
+
+Open [Compare.html](Compare.html) from the downloaded folder to inspect real successes and failures without a model or server. On GitHub, read the [score table and experiment notes](PROGRESS.md#three-skill-experiment). This experiment uses generated text. The calendar and support examples further down demonstrate the older three-choice classifier.
+
+**For new questions**, run [Skills.command](Skills.command) on a Mac with the [CPU environment and model](#run-the-cpu-demo). A fresh clone trains the packages from 3,024 synthetic examples, calibrates math and tests the selected plan. Allow several minutes. Subsequent launches reuse the local results. Choose a task and press Return to try its example or type a short request.
+
+| Choice | Try this | What to check |
+| --- | --- | --- |
+| 1 · Math | Find x: x + 7 = 19 | Look for 12. The separate calculator can check simple integer arithmetic and one-step equations. |
+| 2 · Python | Write Python solve(x) for x times 3 plus 5. One line only. | The function should return 11 for x = 2. Generated code is displayed as text. |
+| 3 · JSON | Update mugs from 8 to 4. JSON item,qty only. | The object should contain `"item":"mugs"` and `"qty":4`, with no surrounding commentary. |
+
+Each request shows the original model, the three calibrated packages together, and the resolver's choice. The task sets the prompt and output limit. All three packages change the same final layer of Qwen, so one can interfere with the others. The first plan halved the strength of every package. On new examples it sometimes copied broken Python. RankSpool now checks the proposed blend on a second set of questions before installing it. If it fails, the engine can keep the skills separate and load the appropriate package for the task you select. This experiment leaves your usual RankSpool store and LM Studio alone.
+
+### Reproduce the comparison
+
+The launcher handles this sequence automatically. Use a fresh name to start a separate run. For command-line experiments, activate the CPU environment first and run from the project root.
+
+```sh
+export MODEL="$HOME/.lmstudio/models/lmstudio-community/Qwen3-0.6B-MLX-bf16"
+export RUN="runs/my-trio"
+python -m examples.train_skills --model "$MODEL" --output "$RUN-source"
+python -m examples.calibrate --model "$MODEL" --run "$RUN-source" --output "$RUN"
+python -m examples.measure_skills validate --model "$MODEL" --run "$RUN" --output "$RUN/eval"
+python -m examples.measure_skills confirm --model "$MODEL" --run "$RUN" --output "$RUN/checked"
+python -m examples.measure_skills test --model "$MODEL" --run "$RUN" --output "$RUN/checked"
+python -m examples.compare_skills "$RUN/checked"
+python -m examples.skills_replay --eval "$RUN/checked" --output "$RUN/Compare.html"
+RANKSPOOL_TRIO="$RUN" ./Skills.command
+```
+
+Validation measures 19 configurations on 174 prompts. For each skill, the engine protects 95% of any positive improvement over the original and rejects scores below the original. It permits up to two percentage points of loss on an unrelated control. If the full combination fails, the engine searches measured alternatives. If none qualify, it uses helpful individual packages by supplied task, or the original model. Unrecognized tasks default to the original model. A second set of 112 prompts can veto a proposed combination. It cannot select another blend. A fallback skill must improve on one validation set without losing ground on either. The follow-up test evaluates the eight on/off configurations, the first proposal and the checked plan on 216 fresh prompts. Even a passing plan can fail on new wording.
+
+The [first run](results/three-skills/FirstRun.html) also evaluated the original proposal on 318 earlier prompts. To reproduce that comparison separately, run the test command with the output directory set to `"$RUN/eval"`. Each evaluation accepts one test run.
+
+To rebuild a plan separately, use the saved validation file with its exact packages. The command refuses test reports and changed model or package files. It creates a new store and leaves the normal active selection alone.
+
+```sh
+python -m rankspool resolve "$RUN/checked/valid.json" --model "$MODEL" \
+  --packages "$RUN/packages" --output "$RUN/another-plan"
+RANKSPOOL_CHECK_MODEL="$MODEL" RANKSPOOL_CHECK_RUN="$RUN" python -m unittest discover -s tests -v
+```
+
+The model, learned weights and raw prediction logs stay local. [Aggregate evidence](results/three-skills) includes the calibration, validation, decision and test counts. The optional model tests compare cached decoding with independent generation and restore the original behavior after activating each package.
+
+## First calendar example
 
 Open **Try.command**, type **1** and press Return. Enter the following sentence.
 
@@ -125,6 +180,6 @@ python3 -m unittest discover -s tests -v
 python3 -m rankspool --help
 ```
 
-The offline suite covers package integrity, version conflicts, runtime selection, rollback and deterministic dataset splits. Model calls in unit tests are simulated. Use the demo for a real CPU test.
+The offline suite covers package integrity, version conflicts, runtime selection, rollback and deterministic dataset splits. Real model tests are opt-in. Set the two environment variables shown under [Reproduce the comparison](#reproduce-the-comparison) to include them.
 
 [MLX-LM training guide](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md) · [LoRA paper](https://arxiv.org/abs/2106.09685)

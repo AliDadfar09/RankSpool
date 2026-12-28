@@ -78,6 +78,12 @@ class Store:
             active = {log[-1] for log in state["history"].values() if log}
             return [(key, key in active) for key in sorted(state["installed"])]
 
+    def lookup(self, key, model):
+        """Resolve a verified installed path without changing active history."""
+        fingerprint = model_id(model)
+        with self._state() as state:
+            return self._checked(state, key, fingerprint)
+
     def activate(self, key, model):
         fingerprint = model_id(model)
         with self._state(write=True) as state:
