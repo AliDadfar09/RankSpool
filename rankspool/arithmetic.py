@@ -250,6 +250,18 @@ class _Linear:
         return None
 
 
+def is_affine_formula(text: str) -> bool:
+    """Check a single integer formula in x for the short Python skill."""
+    if not isinstance(text, str) or not re.fullmatch(r"[0-9x+*() -]{1,160}", text):
+        return False
+    try:
+        parser = _Linear(text)
+        parser.expression()
+        return bool(parser.variables and parser.operations and parser.current is None)
+    except ValueError:
+        return False
+
+
 def solve_checked(text: str) -> int | None:
     """Check a complete arithmetic request, or return None for unsupported input.
 

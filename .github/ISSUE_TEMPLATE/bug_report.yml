@@ -1,0 +1,55 @@
+name: Bug report
+description: Show how to reproduce a problem with RankSpool.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic data and remove local paths, private prompts, keys and account details.
+        For a suspected vulnerability, follow the [private reporting policy](https://github.com/AliDadfar09/RankSpool/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected workflow
+      options:
+        - Installation or launch
+        - GitHub Radar or Adapter Finder
+        - Packaging, activation or rollback
+        - Routing or evaluation
+        - Model generation or benchmarks
+        - Signed registry
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include the release or commit, OS, chip, Python version and interface. Mention optional dependencies if relevant.
+      placeholder: v0.1.0rc1, macOS, M2, Python 3.12, Studio
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Give the smallest example. Mention offline mode, selected package version or model revision if relevant.
+      placeholder: |
+        1. Open Routing evaluation.
+        2. Choose Load sample and Run evaluation.
+        3. Inspect line 5.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Actual behavior
+      description: Include only the relevant redacted message. If a package changed, mention whether rollback restored the prior selection.
+    validations:
+      required: true

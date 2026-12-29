@@ -1,0 +1,184 @@
+{
+  "source": {
+    "files": {
+      "adapter_config.json": "c90613c009681f198661d9fc9f68a911e844533a848a286941ea9bc63e29179b",
+      "adapters.safetensors": "a129d6da61532e840819c099274083d00b4e7cc084263548bb77c3a2cdebe692"
+    },
+    "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+    "name": "calendar-intent",
+    "schema": 1,
+    "version": "0.1.0"
+  },
+  "target": "993fb684798fc028426101dd2b2e96a1b579fb88ff5e2c053c88deb555d88e6c",
+  "seed": 2026,
+  "student": "Granite Docling 258M / Llama text decoder only",
+  "rank": 4,
+  "optimizer_steps": 100,
+  "seed_examples": 144,
+  "teacher_correct": 106,
+  "seconds": {
+    "teacher": 30.97,
+    "direct": 9.6,
+    "distilled": 10.4,
+    "support": 7.64
+  },
+  "tasks": {
+    "calendar": {
+      "cases": 48,
+      "base": {
+        "correct": 24,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      },
+      "direct": {
+        "correct": 26,
+        "fixed": 20,
+        "broken": 18,
+        "changed": 42
+      },
+      "distilled": {
+        "correct": 20,
+        "fixed": 11,
+        "broken": 15,
+        "changed": 38
+      },
+      "support": {
+        "correct": 24,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      },
+      "joint": {
+        "correct": 18,
+        "fixed": 9,
+        "broken": 15,
+        "changed": 38
+      },
+      "rollback": {
+        "correct": 24,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      }
+    },
+    "challenge": {
+      "cases": 12,
+      "base": {
+        "correct": 4,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      },
+      "direct": {
+        "correct": 4,
+        "fixed": 3,
+        "broken": 3,
+        "changed": 11
+      },
+      "distilled": {
+        "correct": 4,
+        "fixed": 3,
+        "broken": 3,
+        "changed": 11
+      },
+      "support": {
+        "correct": 4,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      },
+      "joint": {
+        "correct": 5,
+        "fixed": 4,
+        "broken": 3,
+        "changed": 11
+      },
+      "rollback": {
+        "correct": 4,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      }
+    },
+    "arithmetic": {
+      "cases": 36,
+      "base": {
+        "correct": 12,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      },
+      "direct": {
+        "correct": 12,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      },
+      "distilled": {
+        "correct": 12,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      },
+      "support": {
+        "correct": 12,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      },
+      "joint": {
+        "correct": 12,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      },
+      "rollback": {
+        "correct": 12,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      }
+    },
+    "support": {
+      "cases": 48,
+      "base": {
+        "correct": 22,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      },
+      "direct": {
+        "correct": 20,
+        "fixed": 1,
+        "broken": 3,
+        "changed": 11
+      },
+      "distilled": {
+        "correct": 21,
+        "fixed": 1,
+        "broken": 2,
+        "changed": 6
+      },
+      "support": {
+        "correct": 39,
+        "fixed": 19,
+        "broken": 2,
+        "changed": 23
+      },
+      "joint": {
+        "correct": 38,
+        "fixed": 18,
+        "broken": 2,
+        "changed": 23
+      },
+      "rollback": {
+        "correct": 22,
+        "fixed": 0,
+        "broken": 0,
+        "changed": 0
+      }
+    }
+  },
+  "rollback_logits_identical": true
+}

@@ -1,0 +1,99 @@
+name: Core checks
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'release/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify the source checksum and rebuild from a clean extraction
+        run: |
+          python -m examples.bundle
+          python -m examples.preview
+          python -m examples.terminal_cast
+          git diff --exit-code -- docs/assets/rankspool-demo.svg
+          cd dist
+          sha256sum -c RankSpool-*.zip.sha256
+          set -- RankSpool-*.zip
+          test "$#" -eq 1
+          archive=$1
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP/RankSpool" && python -m examples.bundle)
+          cmp "$archive" "$RUNNER_TEMP/RankSpool/dist/$archive"
+      - name: Build the extracted project and install the wheel in a fresh environment
+        working-directory: ${{ runner.temp }}/RankSpool
+        run: |
+          python -m venv "$RUNNER_TEMP/core"
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels" .
+          "$RUNNER_TEMP/core/bin/python" -m pip install --no-index "$RUNNER_TEMP"/wheels/rankspool-*.whl
+          "$RUNNER_TEMP/core/bin/python" -m pip check
+          echo "$RUNNER_TEMP/core/bin" >> "$GITHUB_PATH"
+      - name: Exercise installed CLI outside the source tree
+        working-directory: ${{ runner.temp }}
+        run: |
+          rankspool route 'Solve 3x + 7 = 31'
+          rankspool registry --help
+          python -m rankspool demo
+          python - <<'PY'
+          from importlib.metadata import distribution
+          from importlib.resources import files
+          from pathlib import Path
+          import tomllib
+
+          project = tomllib.loads(Path("RankSpool/pyproject.toml").read_text())["project"]
+          dist = distribution("rankspool")
+          assert dist.version == project["version"]
+          assert dist.metadata["License-Expression"] == "MIT"
+          assert dist.read_text("licenses/LICENSE") == Path("RankSpool/LICENSE").read_text()
+          ui = files('rankspool') / 'ui'
+          for name in ('index.html', 'studio.css', 'RankSpool.swift', 'studio.js', 'snapshot.js',
+                       'inspect.js', 'finder.js', 'evaluation.js', 'recordings.js'):
+              assert (ui / name).is_file(), name
+          PY
+      - name: Run offline tests
+        working-directory: ${{ runner.temp }}/RankSpool
+        run: |
+          command -v ssh-keygen
+          python -m unittest discover -s tests -v
+      - name: Verify Studio actions and recorded charts
+        working-directory: ${{ runner.temp }}/RankSpool
+        run: node --test tests/*.test.cjs
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build the native window and exercise its Python bridge
+        run: |
+          python -m examples.bundle
+          (cd dist && shasum -a 256 -c RankSpool-*.zip.sha256)
+          unzip -q dist/RankSpool-*.zip -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/RankSpool"
+          test -x Studio.command
+          python -m rankspool --home "$RUNNER_TEMP/store" studio --build-only
+          codesign --verify --strict RankSpool.app
+          echo '{"action":"route","prompt":"Solve 3x + 7 = 31"}' | RankSpool.app/Contents/MacOS/RankSpool --smoke | python -c 'import json,sys; assert json.load(sys.stdin)["result"]["exact"] == "8"'

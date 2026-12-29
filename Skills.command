@@ -30,4 +30,8 @@ if [[ ! -f "$run/auto/validation.json" ]]; then
   print -u2 "Incomplete math upgrade. Use ./Skills.command --manual for the previous plan."
   exit 1
 fi
+if [[ "${1:-}" == "--prepare" ]]; then
+  print "Automatic skills are ready."
+  exit 0
+fi
 exec "$runtime" -m examples.automatic --model "$MODEL" --run "$run"

@@ -78,6 +78,13 @@ class Store:
             active = {log[-1] for log in state["history"].values() if log}
             return [(key, key in active) for key in sorted(state["installed"])]
 
+    def inventory(self):
+        """Read the version and per-model selection history in one locked snapshot."""
+        if not (self.home / "state.json").exists():
+            return {"installed": {}, "history": {}}
+        with self._state() as state:
+            return state
+
     def lookup(self, key, model):
         """Resolve a verified installed path without changing active history."""
         fingerprint = model_id(model)

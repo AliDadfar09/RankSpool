@@ -1,0 +1,54 @@
+{
+  "attach": {
+    "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+    "layers": 28,
+    "package": "calendar-intent",
+    "shapes": {
+      "model.layers.27.mlp.down_proj.lora_a": [
+        3072,
+        4
+      ],
+      "model.layers.27.mlp.down_proj.lora_b": [
+        4,
+        1024
+      ]
+    },
+    "mlx": "0.32.2",
+    "mlx_lm": "0.31.3",
+    "attachment": {
+      "matched_tensors": 2,
+      "dtype_changes": {},
+      "max_absolute_difference": 0,
+      "finite_forward": true,
+      "seconds": 2.185,
+      "peak_mlx_bytes": 1197838560
+    },
+    "rolled_back": true
+  },
+  "composed": {
+    "model_id": "96b9f3933eebfe2a674e069a13a8a5968bea4c563108e09c746d8782f752927f",
+    "layers": 36,
+    "package": "combined-intent-4bit",
+    "shapes": {
+      "model.layers.35.mlp.down_proj.lora_a": [
+        9728,
+        8
+      ],
+      "model.layers.35.mlp.down_proj.lora_b": [
+        8,
+        2560
+      ]
+    },
+    "mlx": "0.32.2",
+    "mlx_lm": "0.31.3",
+    "attachment": {
+      "matched_tensors": 2,
+      "dtype_changes": {},
+      "max_absolute_difference": 0,
+      "finite_forward": true,
+      "seconds": 1.408,
+      "peak_mlx_bytes": 2273222572
+    },
+    "rolled_back": true
+  }
+}

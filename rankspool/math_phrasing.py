@@ -1,8 +1,52 @@
-"""Conservative English request wrappers around the exact arithmetic checker."""
+"""Whole-request arithmetic wrappers. Unknown words must not be discarded."""
 
 import re
 
 from .arithmetic import solve_checked
+
+
+# Arabic and Persian decimal digits are unambiguous. Avoid NFKC on raw
+# arithmetic, which would turn a superscript into a second ordinary digit.
+_NUMERALS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫٪؟−×÷", "01234567890123456789.%?-*/")
+
+
+def normalize_numbers(text: str) -> str:
+    return text.translate(_NUMERALS)
+
+
+_LOCAL_ASK = re.compile(
+    r"^(?:¿?)(?:(?:من فضلك|por favor|s'il te plaît)[،,]? )?"
+    r"(?:(?P<equation>حل(?: المعادلة)?|أوجد (?:قيمة )?[سx](?: إذا كان)?|"
+    r"resuelve(?: la ecuación| para x)?|halla x(?: si)?|"
+    r"résous(?: l'équation| pour x)?|trouve x(?: si)?)"
+    r"|احسب(?: ناتج)?|ما (?:هو )?(?:ناتج|حاصل)|كم (?:يساوي|تساوي)|"
+    r"calcula|cuánto (?:es|da)|cuál es el resultado de|"
+    r"calcule(?: le résultat de)?|combien (?:font|vaut|fait)|que vaut)(?: *: *| )"
+)
+_LOCAL_OPERATORS = {
+    "زائد": "+", "ناقص": "-", "ضرب": "*", "في": "*", "مقسوم على": "/", "يساوي": "=",
+    "más": "+", "menos": "-", "por": "*", "dividido entre": "/", "igual a": "=",
+    "plus": "+", "moins": "-", "fois": "*", "divisé par": "/", "égale": "=",
+}
+_LOCAL_WORD = re.compile(r"\b(?:" + "|".join(_LOCAL_OPERATORS) + r")\b")
+
+
+def _localized(text):
+    """Map a small vocabulary to a numeric expression, then reuse the parser."""
+    lead = _LOCAL_ASK.match(text)
+    body = text[lead.end():] if lead else text
+    body = _LOCAL_WORD.sub(lambda m: _LOCAL_OPERATORS[m[0]], body).replace("س", "x")
+    if not lead and body == text:
+        return None
+    body = body.removesuffix("?").removesuffix(".")
+    if lead and lead["equation"] and ("x" not in body or "=" not in body):
+        return None
+    percentage = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?) *% (?:من|de) ([0-9]+)", body)
+    if percentage:
+        return solve_checked(f"{percentage[1]}% of {percentage[2]}")
+    if re.fullmatch(r"[0-9x+*/()=. -]+", body):
+        return solve_checked(body)
+    return None
 
 
 # Full phrases only. Never search for a loose calculation inside other prose.
@@ -53,6 +97,11 @@ def _wrapped(text):
         if "x" not in text or "=" not in text:
             return None
     expression = _PREFIX.sub("", text, count=1)
+    scale = re.fullmatch(
+        r"(half of|double|twice|triple) ([+-]?[0-9]+(?:\.[0-9]+)?)", expression)
+    if scale:
+        operation = {"half of": "/2", "double": "*2", "twice": "*2", "triple": "*3"}[scale[1]]
+        return solve_checked(scale[2] + operation)
     # "Add A + B" is redundant, but "add A * B" needs another operand.
     if re.fullmatch(r"add -?[0-9]+ *\+ *-?[0-9]+", expression):
         expression = expression[4:]
@@ -88,6 +137,9 @@ _RULES = tuple((op, re.compile(f"{fact}[.,] {question}")) for op, fact, question
     ("*", rf"{_HAVE}@ {_CONTAINER} (?:with|have|hold|contain) @ {_UNIT} each", _TOTAL),
     ("*", rf"each of @ {_NOUN} (?:has|gets|receives|sent|holds|contains) @ {_UNIT}", _TOTAL),
     ("*", rf"each (?P<unit>{_NOUN}) costs? @(?: {_NOUN})?", r"what do @ (?P=unit)s cost"),
+    ("*", rf"(?:i |we )?(?:buy|bought|ordered|paid for) @ {_UNIT} (?:at|for) @"
+          rf" (?:{_NOUN} )?(?:each|apiece)",
+          r"(?:what(?:'s| is) the total(?: cost)?|how much did (?:i|we) (?:pay|spend))"),
     ("*", rf"{_OWNER} (?:walked|ran|drove|read|made|packed|sold|earned) @ {_UNIT}"
           rf" (?:each|per) (?P<period>{_NOUN}) for @ (?P=period)s",
           r"how (?:many|much)(?: (?P=unit))? (?:was that|in total|in all)"),
@@ -103,7 +155,7 @@ _RULES = tuple((op, re.compile(f"{fact}[.,] {question}")) for op, fact, question
 
 
 def _story(text):
-    if "@" in text or re.search(r"\b(?:percent|times|more than|less than)\b", text):
+    if "@" in text or re.search(r"\b(?:percent|times|twice|half|more than|less than)\b", text):
         return None
     quantities = re.findall(r"\b[0-9]+\b", text)
     if len(quantities) != 2:
@@ -123,14 +175,17 @@ def solve_request(text: str) -> int | None:
     """Check an isolated arithmetic request or a supported two-quantity story."""
     if not isinstance(text, str) or not 1 <= len(text) <= 400:
         return None
-    text = " ".join(text.lower().replace("’", "'").split())
+    text = " ".join(normalize_numbers(text).lower().replace("’", "'").split())
     if _DATE.search(text) or re.search(
-            r"\b(?:dozen|hundred|thousand|million|twice|half|not|never|ignore|except|unless"
+            r"\b(?:dozen|hundred|thousand|million|not|never|ignore|except|unless"
             r"|approximately|estimate|calendar|meeting|appointment|schedule|reminder)\b", text):
         return None
     direct = solve_checked(text)
     if direct is not None:
         return direct
+    localized = _localized(text)
+    if localized is not None:
+        return localized
     body = _POLITE.sub("", text, count=1).removesuffix("?").removesuffix(".")
     checked = _wrapped(body)
     return checked if checked is not None else _story(body)
