@@ -1,0 +1,51 @@
+name: Verify and attach beta downloads
+on:
+  push:
+    branches: [launch/beta-downloads]
+permissions:
+  contents: read
+jobs:
+  beta:
+    if: github.repository == 'AliDadfar09/RankSpool' && github.actor == 'AliDadfar09'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: e858b721b53c9ac860599915135f1ef560a824a7
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - name: Rebuild tagged assets and match reviewed checksums
+        run: |
+          set -euo pipefail
+          python -m examples.bundle
+          python -m examples.preview
+          python -m pip wheel --no-deps --wheel-dir dist .
+          cd dist
+          echo "52624546d31d733927a247c704e77a83169679975a62d526ae88cfedfae9aaf7  RankSpool-0.1.0rc1.zip" | sha256sum -c -
+          echo "ee98add602fbc698155af1486720e413a91954683ecf42d3230e6238906e9920  RankSpool-Studio.html" | sha256sum -c -
+          sha256sum -c RankSpool-0.1.0rc1.zip.sha256
+          python -m venv "$RUNNER_TEMP/verify"
+          "$RUNNER_TEMP/verify/bin/python" -m pip install --no-index rankspool-0.1.0rc1-py3-none-any.whl
+          "$RUNNER_TEMP/verify/bin/python" -m pip check
+          "$RUNNER_TEMP/verify/bin/python" -m rankspool demo
+          sha256sum RankSpool-0.1.0rc1.zip RankSpool-Studio.html rankspool-0.1.0rc1-py3-none-any.whl > SHA256SUMS.txt
+      - name: Attach only these three assets and their checksums to the existing prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: AliDadfar09/RankSpool
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/AliDadfar09/RankSpool/commits/v0.1.0rc1 --jq .sha)" = "e858b721b53c9ac860599915135f1ef560a824a7"
+          test "$(gh release view v0.1.0rc1 --json isPrerelease --jq '.isPrerelease')" = true
+          cd dist
+          gh release upload v0.1.0rc1 RankSpool-0.1.0rc1.zip RankSpool-Studio.html rankspool-0.1.0rc1-py3-none-any.whl SHA256SUMS.txt
+          mkdir verified
+          gh release download v0.1.0rc1 -D verified -p 'RankSpool-0.1.0rc1.zip' -p 'RankSpool-Studio.html' -p '*.whl' -p 'SHA256SUMS.txt'
+          cd verified
+          cmp SHA256SUMS.txt ../SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
