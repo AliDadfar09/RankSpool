@@ -6,9 +6,9 @@ The [signed-out release check](https://github.com/AliDadfar09/RankSpool/actions/
 
 ## A short demonstration
 
-The [README](../README.md) opens with a 24-second trailer. It compares two JSON responses, shows the calendar scores and checks rollback. Expand **Watch the full launch film** to play the original walkthrough in GitHub.
+The [README](../README.md) opens with a 24-second trailer. It compares two JSON responses, shows the calendar scores and checks rollback. Expand **Watch the full launch film** to play the walkthrough in GitHub.
 
-The [48-second film](https://alidadfar09.github.io/RankSpool/film/) has four chapters and a text transcript. The [MP4 download](https://alidadfar09.github.io/RankSpool/film/RankSpool-Launch.mp4) includes mechanical sound effects and no spoken dialogue.
+The [48-second film](https://alidadfar09.github.io/RankSpool/film/) has four chapters and a text transcript. The [MP4 download](https://alidadfar09.github.io/RankSpool/film/RankSpool-Launch.mp4) plays at 1080p, as does the trailer. Turn on sound to hear the mouse click and the keys as the prompt appears. Both films work without sound.
 
 | Start | What to look for |
 | --- | --- |

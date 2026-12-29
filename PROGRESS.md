@@ -100,6 +100,7 @@ The Roadmap view in Studio shows these original ranges. The estimates describe t
 | 29 December · Public beta | Live | [GitHub prerelease](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1), [hosted Studio](https://alidadfar09.github.io/RankSpool/) and [verified downloads](https://github.com/AliDadfar09/RankSpool/actions/runs/52461939282) |
 | 29 December · Launch film | Published | [48-second film](https://alidadfar09.github.io/RankSpool/film/) with Studio captures, cursor guidance and the recorded Qwen3 comparison |
 | 29 December · README video | Published | Play the new 24-second trailer or expand the 48-second walkthrough in the [README](README.md). [Chapters, transcript and MP4](https://alidadfar09.github.io/RankSpool/film/) are on GitHub Pages. |
+| 29 December · Picture and sound | Published | Both [README films](README.md) now play at 1080p. Rebuilt the close-ups, checked all ten transitions and matched the mouse clicks and typing to the screen. The [full film](https://alidadfar09.github.io/RankSpool/film/) also has a higher-bitrate download. |
 | After launch | Planned | Triage early reports within one working day and review the [feedback plan](docs/launch.md#responding-to-feedback) weekly |
 | Next desktop update | Proposed | Package a self-contained Mac app. Verify installation, offline use and rollback on a clean Mac before distributing a signed and notarized DMG |
 | Windows desktop | Proposed after Mac | Reuse Studio with a Windows host and a portable worker. Test a signed installer and uninstall on clean Windows systems |

@@ -4,12 +4,12 @@ Test **LoRA adapters** on your local language model. Compare answers side by sid
 
 [**Try Studio in your browser ↗**](https://alidadfar09.github.io/RankSpool/) · [Run the 60-second demo](#try-it-in-60-seconds) · [Download the beta](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1)
 
-https://github.com/user-attachments/assets/750b0801-1245-4a98-ba54-d4badbc9604a
+https://github.com/user-attachments/assets/bddefc67-de99-4b81-9311-a5696f0e3bef
 
 <details>
 <summary>Watch the full launch film · 48 seconds</summary>
 
-https://github.com/user-attachments/assets/a4244fac-808c-46f9-b0db-c87930a23c27
+https://github.com/user-attachments/assets/8a2de987-92e2-4bf1-a461-5c4d270ef3e1
 
 Follow the cursor from GitHub Radar to the final rollback check. [Jump to a chapter or read the transcript](https://alidadfar09.github.io/RankSpool/film/).
 
