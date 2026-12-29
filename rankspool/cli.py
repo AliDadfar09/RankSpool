@@ -70,6 +70,8 @@ def parser():
             cmd.add_argument("--version", required=True)
         if action in ("install", "verify"):
             cmd.add_argument("package", type=Path)
+        if action == "list":
+            cmd.add_argument("--json", action="store_true", help="show package keys and active flags as JSON")
         if action in ("activate", "remove"):
             cmd.add_argument("key", metavar="NAME@VERSION")
         if action == "run":
@@ -137,8 +139,11 @@ def execute(args):
         case "install":
             return "Installed " + store.install(args.package, args.model)
         case "list":
+            installed = store.installed()
+            if args.json:
+                return json.dumps([{"key": key, "active": active} for key, active in installed])
             return "\n".join(("* " if active else "  ") + key
-                             for key, active in store.installed()) or "No packages installed"
+                             for key, active in installed) or "No packages installed"
         case "activate":
             return "Active " + store.activate(args.key, args.model)
         case "current":
