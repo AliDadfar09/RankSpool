@@ -70,6 +70,27 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(self.cli("list"), "No packages installed")
         self.assertTrue((self.root / "0.1.0" / "skill.json").exists())
 
+    def test_list_json_tracks_activation_and_rollback(self):
+        earlier = self.release("0.0.1")
+        self.cli("activate", self.key, *self.base)
+        self.cli("activate", earlier, *self.base)
+        self.assertEqual(json.loads(self.cli("list", "--json")), [
+            {"key": earlier, "active": True},
+            {"key": self.key, "active": False},
+        ])
+        self.assertEqual(self.cli("list"), f"* {earlier}\n  {self.key}")
+
+        self.cli("rollback", *self.base)
+        self.assertEqual(json.loads(self.cli("list", "--json")), [
+            {"key": earlier, "active": False},
+            {"key": self.key, "active": True},
+        ])
+
+    def test_list_json_empty_store(self):
+        self.cli("remove", self.key)
+        self.assertEqual(self.cli("list", "--json"), "[]")
+        self.assertEqual(self.cli("list"), "No packages installed")
+
     def test_bad_model_and_unknown_id_leave_state_intact(self):
         self.cli("activate", self.key, *self.base)
         self.cli("activate", "../calendar", *self.base, fail=True)
