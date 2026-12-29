@@ -1,0 +1,650 @@
+{
+  "files": {
+    "requests": "7021165d695436ac91d6678757ebc2b06037176992549bd35bf13955feb98a01",
+    "rankspool/routing.py": "9bf6fc4e582f512ca6a3ddfd1aaa0b8f6b0a81fef224b9fba33a299efb8c2c5e",
+    "rankspool/arithmetic.py": "3ce92ae18d019b51831b5db0890c9cb88861e8c7682ba6c24df9ca682f593273",
+    "rankspool/math_phrasing.py": "05d252ba95381abd8fdcc82c08f58e21c4dc01bfff77a837d0fbc5558dfcb76a",
+    "rankspool/math_policy.py": "404a1a92ad02e7d9fa8b9c9efda126a9cad917e3e19e423228ec5ce1e08cae85",
+    "examples/automatic.py": "54969c70d593bad66635187a83862306fcdc093c327869083f4af110a8e71f38",
+    "examples/measure_routing.py": "2aacd3b9faf0d77e5643c759181e02f2c0b66dcfae6ffc9d955e7f962118fa84",
+    "examples/measure_languages.py": "0250b0144748c54218c7d07c524dd48e2e6c60b2e4b4667fae7a5ea9206f4af5",
+    "examples/skills_runtime.py": "e16e11b7d4f0c3294da44290fc915bb19d6b731b20b97d5d4b5847b5982619ed",
+    "examples/skills_eval.py": "a273ffdae6f428320991fc2cc26714706b003dc931a8984038044a6406967f65",
+    "examples/route_scores.py": "94dcfab79ec68db14dc5989537977a186fced949cad56174962b30bf5a498153"
+  },
+  "routes": {
+    "cases": 96,
+    "correct": 81,
+    "confusion": {
+      "math": {
+        "math": 25,
+        "unknown": 7
+      },
+      "python": {
+        "python": 8,
+        "unknown": 4
+      },
+      "json": {
+        "json": 10,
+        "unknown": 2
+      },
+      "unknown": {
+        "unknown": 38,
+        "json": 2
+      }
+    },
+    "missed_rows": [
+      6,
+      11,
+      19,
+      31,
+      32,
+      35,
+      38,
+      55,
+      56,
+      59,
+      62,
+      79,
+      80,
+      83,
+      93
+    ],
+    "checked": 23,
+    "wrong_checks": []
+  },
+  "languages": {
+    "ar": {
+      "cases": 24,
+      "correct": 20,
+      "confusion": {
+        "math": {
+          "math": 6,
+          "unknown": 2
+        },
+        "python": {
+          "python": 2,
+          "unknown": 1
+        },
+        "json": {
+          "json": 2,
+          "unknown": 1
+        },
+        "unknown": {
+          "unknown": 10
+        }
+      },
+      "checked": 6,
+      "wrong_checks": 0
+    },
+    "en": {
+      "cases": 24,
+      "correct": 21,
+      "confusion": {
+        "math": {
+          "math": 7,
+          "unknown": 1
+        },
+        "python": {
+          "python": 2,
+          "unknown": 1
+        },
+        "json": {
+          "json": 3
+        },
+        "unknown": {
+          "unknown": 9,
+          "json": 1
+        }
+      },
+      "checked": 5,
+      "wrong_checks": 0
+    },
+    "es": {
+      "cases": 24,
+      "correct": 20,
+      "confusion": {
+        "math": {
+          "math": 6,
+          "unknown": 2
+        },
+        "python": {
+          "python": 2,
+          "unknown": 1
+        },
+        "json": {
+          "json": 2,
+          "unknown": 1
+        },
+        "unknown": {
+          "unknown": 10
+        }
+      },
+      "checked": 6,
+      "wrong_checks": 0
+    },
+    "fr": {
+      "cases": 24,
+      "correct": 20,
+      "confusion": {
+        "math": {
+          "math": 6,
+          "unknown": 2
+        },
+        "python": {
+          "python": 2,
+          "unknown": 1
+        },
+        "json": {
+          "json": 3
+        },
+        "unknown": {
+          "unknown": 9,
+          "json": 1
+        }
+      },
+      "checked": 6,
+      "wrong_checks": 0
+    }
+  },
+  "model_id": "c375bb11837ecc022d220af787267b909b3672fea445e5bc5f7f177f0d0a4e2a",
+  "packages": {
+    "math": "math-core@0.3.0",
+    "python": "python-core@0.1.0",
+    "json": "json-core@0.1.0",
+    "unknown": null
+  },
+  "skills": {
+    "cases": 56,
+    "correct": {
+      "base": 19,
+      "previous": 28,
+      "upgraded": 34,
+      "auto_previous": 21,
+      "auto": 26,
+      "checked": 37
+    },
+    "exact_checks": 23,
+    "changes": {
+      "previous_to_upgraded": {
+        "fixed": 6,
+        "lost": 0
+      },
+      "upgraded_to_auto": {
+        "fixed": 0,
+        "lost": 8
+      },
+      "auto_to_checked": {
+        "fixed": 11,
+        "lost": 0
+      },
+      "previous_to_checked": {
+        "fixed": 16,
+        "lost": 7
+      }
+    }
+  },
+  "checker": {
+    "applied": 23,
+    "right": 23
+  },
+  "seconds": 64.98,
+  "tasks": {
+    "math": {
+      "cases": 32,
+      "correct": {
+        "base": 9,
+        "previous": 12,
+        "upgraded": 18,
+        "auto_previous": 8,
+        "auto": 13,
+        "checked": 24
+      },
+      "exact_checks": 23,
+      "changes": {
+        "previous_to_upgraded": {
+          "fixed": 6,
+          "lost": 0
+        },
+        "upgraded_to_auto": {
+          "fixed": 0,
+          "lost": 5
+        },
+        "auto_to_checked": {
+          "fixed": 11,
+          "lost": 0
+        },
+        "previous_to_checked": {
+          "fixed": 16,
+          "lost": 4
+        }
+      },
+      "kinds": {
+        "ar": {
+          "cases": 8,
+          "correct": {
+            "base": 0,
+            "previous": 1,
+            "upgraded": 2,
+            "auto_previous": 1,
+            "auto": 2,
+            "checked": 6
+          },
+          "exact_checks": 6,
+          "changes": {
+            "previous_to_upgraded": {
+              "fixed": 1,
+              "lost": 0
+            },
+            "upgraded_to_auto": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "auto_to_checked": {
+              "fixed": 4,
+              "lost": 0
+            },
+            "previous_to_checked": {
+              "fixed": 5,
+              "lost": 0
+            }
+          }
+        },
+        "en": {
+          "cases": 8,
+          "correct": {
+            "base": 2,
+            "previous": 2,
+            "upgraded": 5,
+            "auto_previous": 2,
+            "auto": 4,
+            "checked": 6
+          },
+          "exact_checks": 5,
+          "changes": {
+            "previous_to_upgraded": {
+              "fixed": 3,
+              "lost": 0
+            },
+            "upgraded_to_auto": {
+              "fixed": 0,
+              "lost": 1
+            },
+            "auto_to_checked": {
+              "fixed": 2,
+              "lost": 0
+            },
+            "previous_to_checked": {
+              "fixed": 4,
+              "lost": 0
+            }
+          }
+        },
+        "es": {
+          "cases": 8,
+          "correct": {
+            "base": 4,
+            "previous": 4,
+            "upgraded": 5,
+            "auto_previous": 2,
+            "auto": 3,
+            "checked": 6
+          },
+          "exact_checks": 6,
+          "changes": {
+            "previous_to_upgraded": {
+              "fixed": 1,
+              "lost": 0
+            },
+            "upgraded_to_auto": {
+              "fixed": 0,
+              "lost": 2
+            },
+            "auto_to_checked": {
+              "fixed": 3,
+              "lost": 0
+            },
+            "previous_to_checked": {
+              "fixed": 4,
+              "lost": 2
+            }
+          }
+        },
+        "fr": {
+          "cases": 8,
+          "correct": {
+            "base": 3,
+            "previous": 5,
+            "upgraded": 6,
+            "auto_previous": 3,
+            "auto": 4,
+            "checked": 6
+          },
+          "exact_checks": 6,
+          "changes": {
+            "previous_to_upgraded": {
+              "fixed": 1,
+              "lost": 0
+            },
+            "upgraded_to_auto": {
+              "fixed": 0,
+              "lost": 2
+            },
+            "auto_to_checked": {
+              "fixed": 2,
+              "lost": 0
+            },
+            "previous_to_checked": {
+              "fixed": 3,
+              "lost": 2
+            }
+          }
+        }
+      }
+    },
+    "python": {
+      "cases": 12,
+      "correct": {
+        "base": 10,
+        "previous": 10,
+        "upgraded": 10,
+        "auto_previous": 8,
+        "auto": 8,
+        "checked": 8
+      },
+      "exact_checks": 0,
+      "changes": {
+        "previous_to_upgraded": {
+          "fixed": 0,
+          "lost": 0
+        },
+        "upgraded_to_auto": {
+          "fixed": 0,
+          "lost": 2
+        },
+        "auto_to_checked": {
+          "fixed": 0,
+          "lost": 0
+        },
+        "previous_to_checked": {
+          "fixed": 0,
+          "lost": 2
+        }
+      },
+      "kinds": {
+        "ar": {
+          "cases": 3,
+          "correct": {
+            "base": 2,
+            "previous": 2,
+            "upgraded": 2,
+            "auto_previous": 2,
+            "auto": 2,
+            "checked": 2
+          },
+          "exact_checks": 0,
+          "changes": {
+            "previous_to_upgraded": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "upgraded_to_auto": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "auto_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "previous_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            }
+          }
+        },
+        "en": {
+          "cases": 3,
+          "correct": {
+            "base": 3,
+            "previous": 3,
+            "upgraded": 3,
+            "auto_previous": 2,
+            "auto": 2,
+            "checked": 2
+          },
+          "exact_checks": 0,
+          "changes": {
+            "previous_to_upgraded": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "upgraded_to_auto": {
+              "fixed": 0,
+              "lost": 1
+            },
+            "auto_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "previous_to_checked": {
+              "fixed": 0,
+              "lost": 1
+            }
+          }
+        },
+        "es": {
+          "cases": 3,
+          "correct": {
+            "base": 3,
+            "previous": 2,
+            "upgraded": 2,
+            "auto_previous": 2,
+            "auto": 2,
+            "checked": 2
+          },
+          "exact_checks": 0,
+          "changes": {
+            "previous_to_upgraded": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "upgraded_to_auto": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "auto_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "previous_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            }
+          }
+        },
+        "fr": {
+          "cases": 3,
+          "correct": {
+            "base": 2,
+            "previous": 3,
+            "upgraded": 3,
+            "auto_previous": 2,
+            "auto": 2,
+            "checked": 2
+          },
+          "exact_checks": 0,
+          "changes": {
+            "previous_to_upgraded": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "upgraded_to_auto": {
+              "fixed": 0,
+              "lost": 1
+            },
+            "auto_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "previous_to_checked": {
+              "fixed": 0,
+              "lost": 1
+            }
+          }
+        }
+      }
+    },
+    "json": {
+      "cases": 12,
+      "correct": {
+        "base": 0,
+        "previous": 6,
+        "upgraded": 6,
+        "auto_previous": 5,
+        "auto": 5,
+        "checked": 5
+      },
+      "exact_checks": 0,
+      "changes": {
+        "previous_to_upgraded": {
+          "fixed": 0,
+          "lost": 0
+        },
+        "upgraded_to_auto": {
+          "fixed": 0,
+          "lost": 1
+        },
+        "auto_to_checked": {
+          "fixed": 0,
+          "lost": 0
+        },
+        "previous_to_checked": {
+          "fixed": 0,
+          "lost": 1
+        }
+      },
+      "kinds": {
+        "ar": {
+          "cases": 3,
+          "correct": {
+            "base": 0,
+            "previous": 2,
+            "upgraded": 2,
+            "auto_previous": 1,
+            "auto": 1,
+            "checked": 1
+          },
+          "exact_checks": 0,
+          "changes": {
+            "previous_to_upgraded": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "upgraded_to_auto": {
+              "fixed": 0,
+              "lost": 1
+            },
+            "auto_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "previous_to_checked": {
+              "fixed": 0,
+              "lost": 1
+            }
+          }
+        },
+        "en": {
+          "cases": 3,
+          "correct": {
+            "base": 0,
+            "previous": 1,
+            "upgraded": 1,
+            "auto_previous": 1,
+            "auto": 1,
+            "checked": 1
+          },
+          "exact_checks": 0,
+          "changes": {
+            "previous_to_upgraded": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "upgraded_to_auto": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "auto_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "previous_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            }
+          }
+        },
+        "es": {
+          "cases": 3,
+          "correct": {
+            "base": 0,
+            "previous": 1,
+            "upgraded": 1,
+            "auto_previous": 1,
+            "auto": 1,
+            "checked": 1
+          },
+          "exact_checks": 0,
+          "changes": {
+            "previous_to_upgraded": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "upgraded_to_auto": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "auto_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "previous_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            }
+          }
+        },
+        "fr": {
+          "cases": 3,
+          "correct": {
+            "base": 0,
+            "previous": 2,
+            "upgraded": 2,
+            "auto_previous": 2,
+            "auto": 2,
+            "checked": 2
+          },
+          "exact_checks": 0,
+          "changes": {
+            "previous_to_upgraded": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "upgraded_to_auto": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "auto_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            },
+            "previous_to_checked": {
+              "fixed": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,430 @@
+{
+  "date": "2026-12-29",
+  "model": "Qwen3 4B MLX 4-bit",
+  "python": "3.11.16",
+  "torch": "2.14.0",
+  "transformers": "5.17.0",
+  "package_version": "0.1.0",
+  "adapter_sha256": "f9c3510eed4567ac94f3ba2c37c70e4a31f9f40c45ba3b845851583efabac84a",
+  "model_id": "96b9f3933eebfe2a674e069a13a8a5968bea4c563108e09c746d8782f752927f",
+  "layers": 36,
+  "bits": 4,
+  "package": "calendar-intent-4bit",
+  "shapes": {
+    "model.layers.35.mlp.down_proj.lora_a": [
+      9728,
+      4
+    ],
+    "model.layers.35.mlp.down_proj.lora_b": [
+      4,
+      2560
+    ]
+  },
+  "runtime": "CPU, float32 from affine 4-bit",
+  "task": "unconstrained calendar JSON generation with an intent-only adapter",
+  "decoding": {
+    "greedy": true,
+    "max_new_tokens": 80,
+    "enable_thinking": false
+  },
+  "results": {
+    "base": {
+      "cases": 48,
+      "few_shot": 0,
+      "matching_fields": {
+        "action": 48,
+        "event": 48,
+        "day": 40,
+        "time": 47
+      },
+      "errors": {
+        "invalid_json": 0,
+        "wrong_keys": 0,
+        "wrong_values": 8
+      },
+      "first_case": {
+        "request": "Move Tuesday's call to 4 pm, leave Friday alone.",
+        "expected": {
+          "action": "move",
+          "event": "call",
+          "day": "Tuesday",
+          "time": "16:00"
+        },
+        "actual": {
+          "action": "move",
+          "event": "call",
+          "day": "Tuesday",
+          "time": "16:00"
+        }
+      },
+      "first_error": {
+        "request": "Keep Monday's call, but call off the one on Tuesday.",
+        "expected": {
+          "action": "cancel",
+          "event": "call",
+          "day": "Tuesday",
+          "time": null
+        },
+        "actual": {
+          "action": "cancel",
+          "event": "call",
+          "day": "Monday",
+          "time": null
+        }
+      },
+      "exact": 40,
+      "exact_rate": 0.8333333333333334,
+      "seconds": 64.4
+    },
+    "three_shot": {
+      "cases": 48,
+      "few_shot": 3,
+      "matching_fields": {
+        "action": 46,
+        "event": 48,
+        "day": 46,
+        "time": 48
+      },
+      "errors": {
+        "invalid_json": 0,
+        "wrong_keys": 0,
+        "wrong_values": 2
+      },
+      "first_case": {
+        "request": "Move Tuesday's call to 4 pm, leave Friday alone.",
+        "expected": {
+          "action": "move",
+          "event": "call",
+          "day": "Tuesday",
+          "time": "16:00"
+        },
+        "actual": {
+          "action": "move",
+          "event": "call",
+          "day": "Tuesday",
+          "time": "16:00"
+        }
+      },
+      "first_error": {
+        "request": "Keep Monday's call, but call off the one on Tuesday.",
+        "expected": {
+          "action": "cancel",
+          "event": "call",
+          "day": "Tuesday",
+          "time": null
+        },
+        "actual": {
+          "action": "keep",
+          "event": "call",
+          "day": "Monday",
+          "time": null
+        }
+      },
+      "exact": 46,
+      "exact_rate": 0.9583333333333334,
+      "seconds": 104.25
+    },
+    "adapter": {
+      "cases": 48,
+      "few_shot": 0,
+      "matching_fields": {
+        "action": 32,
+        "event": 47,
+        "day": 40,
+        "time": 45
+      },
+      "errors": {
+        "invalid_json": 0,
+        "wrong_keys": 0,
+        "wrong_values": 25
+      },
+      "first_case": {
+        "request": "Move Tuesday's call to 4 pm, leave Friday alone.",
+        "expected": {
+          "action": "move",
+          "event": "call",
+          "day": "Tuesday",
+          "time": "16:00"
+        },
+        "actual": {
+          "action": "add",
+          "event": "call",
+          "day": "Tuesday",
+          "time": "16:00"
+        }
+      },
+      "first_error": {
+        "request": "Move Tuesday's call to 4 pm, leave Friday alone.",
+        "expected": {
+          "action": "move",
+          "event": "call",
+          "day": "Tuesday",
+          "time": "16:00"
+        },
+        "actual": {
+          "action": "add",
+          "event": "call",
+          "day": "Tuesday",
+          "time": "16:00"
+        }
+      },
+      "exact": 23,
+      "exact_rate": 0.4791666666666667,
+      "seconds": 65.75
+    },
+    "rollback": {
+      "cases": 48,
+      "few_shot": 0,
+      "matching_fields": {
+        "action": 48,
+        "event": 48,
+        "day": 40,
+        "time": 47
+      },
+      "errors": {
+        "invalid_json": 0,
+        "wrong_keys": 0,
+        "wrong_values": 8
+      },
+      "first_case": {
+        "request": "Move Tuesday's call to 4 pm, leave Friday alone.",
+        "expected": {
+          "action": "move",
+          "event": "call",
+          "day": "Tuesday",
+          "time": "16:00"
+        },
+        "actual": {
+          "action": "move",
+          "event": "call",
+          "day": "Tuesday",
+          "time": "16:00"
+        }
+      },
+      "first_error": {
+        "request": "Keep Monday's call, but call off the one on Tuesday.",
+        "expected": {
+          "action": "cancel",
+          "event": "call",
+          "day": "Tuesday",
+          "time": null
+        },
+        "actual": {
+          "action": "cancel",
+          "event": "call",
+          "day": "Monday",
+          "time": null
+        }
+      },
+      "exact": 40,
+      "exact_rate": 0.8333333333333334,
+      "seconds": 63.95
+    }
+  },
+  "rollback_identical": true,
+  "load_seconds": 4.65,
+  "seconds": 308.3,
+  "peak_rss_bytes": 25284149248,
+  "answers": {
+    "base": [
+      "{\n  \"action\": \"move\",\n  \"event\": \"call\",\n  \"day\": \"Tuesday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"call\",\n  \"day\": \"Tuesday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"call\",\n  \"day\": \"Monday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"webinar\",\n  \"day\": \"Saturday\",\n  \"time\": \"12:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"webinar\",\n  \"day\": \"Saturday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"webinar\",\n  \"day\": \"saturday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"call\",\n  \"day\": \"Sunday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"call\",\n  \"day\": \"Sunday\",\n  \"time\": \"17:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"call\",\n  \"day\": \"Sunday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"interview\",\n  \"day\": \"Thursday\",\n  \"time\": \"11:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"interview\",\n  \"day\": \"Thursday\",\n  \"time\": \"08:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"interview\",\n  \"day\": \"thursday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Saturday\",\n  \"time\": \"17:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Saturday\",\n  \"time\": \"09:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Friday\",\n  \"time\": \"null\"\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"interview\",\n  \"day\": \"Wednesday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"interview\",\n  \"day\": \"Wednesday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"interview\",\n  \"day\": \"Wednesday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"demo\",\n  \"day\": \"Thursday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"demo\",\n  \"day\": \"Thursday\",\n  \"time\": \"10:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"demo\",\n  \"day\": \"Friday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"call\",\n  \"day\": \"Friday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"call\",\n  \"day\": \"Friday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"call\",\n  \"day\": \"Friday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"briefing\",\n  \"day\": \"Thursday\",\n  \"time\": \"10:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"briefing\",\n  \"day\": \"Thursday\",\n  \"time\": \"08:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"briefing\",\n  \"day\": \"Sunday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"review\",\n  \"day\": \"Saturday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"review\",\n  \"day\": \"Saturday\",\n  \"time\": \"12:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"review\",\n  \"day\": \"saturday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"briefing\",\n  \"day\": \"Wednesday\",\n  \"time\": \"08:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"briefing\",\n  \"day\": \"Wednesday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"briefing\",\n  \"day\": \"Wednesday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"webinar\",\n  \"day\": \"Tuesday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"webinar\",\n  \"day\": \"Tuesday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"webinar\",\n  \"day\": \"Tuesday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"demo\",\n  \"day\": \"Sunday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"demo\",\n  \"day\": \"Sunday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"demo\",\n  \"day\": \"Wednesday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"lesson\",\n  \"day\": \"Sunday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"lesson\",\n  \"day\": \"Sunday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"lesson\",\n  \"day\": \"Sunday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Friday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Friday\",\n  \"time\": \"15:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Friday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"demo\",\n  \"day\": \"Tuesday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"demo\",\n  \"day\": \"Tuesday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"demo\",\n  \"day\": \"Tuesday\",\n  \"time\": null\n}"
+    ],
+    "three_shot": [
+      "{\"action\": \"move\", \"event\": \"call\", \"day\": \"Tuesday\", \"time\": \"16:00\"}",
+      "{\"action\": \"add\", \"event\": \"call\", \"day\": \"Tuesday\", \"time\": \"13:00\"}",
+      "{\"action\": \"keep\", \"event\": \"call\", \"day\": \"Monday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"webinar\", \"day\": \"Saturday\", \"time\": \"12:00\"}",
+      "{\"action\": \"add\", \"event\": \"webinar\", \"day\": \"Saturday\", \"time\": \"13:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"webinar\", \"day\": \"Saturday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"call\", \"day\": \"Sunday\", \"time\": \"14:00\"}",
+      "{\"action\": \"add\", \"event\": \"call\", \"day\": \"Sunday\", \"time\": \"17:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"call\", \"day\": \"Sunday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"interview\", \"day\": \"Thursday\", \"time\": \"11:00\"}",
+      "{\"action\": \"add\", \"event\": \"interview\", \"day\": \"Thursday\", \"time\": \"08:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"interview\", \"day\": \"Thursday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"rehearsal\", \"day\": \"Saturday\", \"time\": \"17:00\"}",
+      "{\"action\": \"add\", \"event\": \"rehearsal\", \"day\": \"Saturday\", \"time\": \"09:00\"}",
+      "{\"action\": \"keep\", \"event\": \"rehearsal\", \"day\": \"Friday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"interview\", \"day\": \"Wednesday\", \"time\": \"13:00\"}",
+      "{\"action\": \"add\", \"event\": \"interview\", \"day\": \"Wednesday\", \"time\": \"18:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"interview\", \"day\": \"Wednesday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"demo\", \"day\": \"Thursday\", \"time\": \"14:00\"}",
+      "{\"action\": \"add\", \"event\": \"demo\", \"day\": \"Thursday\", \"time\": \"10:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"demo\", \"day\": \"Thursday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"call\", \"day\": \"Friday\", \"time\": \"14:00\"}",
+      "{\"action\": \"add\", \"event\": \"call\", \"day\": \"Friday\", \"time\": \"14:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"call\", \"day\": \"Friday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"briefing\", \"day\": \"Thursday\", \"time\": \"10:00\"}",
+      "{\"action\": \"add\", \"event\": \"briefing\", \"day\": \"Thursday\", \"time\": \"08:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"briefing\", \"day\": \"Thursday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"review\", \"day\": \"Saturday\", \"time\": \"16:00\"}",
+      "{\"action\": \"add\", \"event\": \"review\", \"day\": \"Saturday\", \"time\": \"12:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"review\", \"day\": \"Saturday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"briefing\", \"day\": \"Wednesday\", \"time\": \"08:00\"}",
+      "{\"action\": \"add\", \"event\": \"briefing\", \"day\": \"Wednesday\", \"time\": \"16:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"briefing\", \"day\": \"Wednesday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"webinar\", \"day\": \"Tuesday\", \"time\": \"13:00\"}",
+      "{\"action\": \"add\", \"event\": \"webinar\", \"day\": \"Tuesday\", \"time\": \"18:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"webinar\", \"day\": \"Tuesday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"demo\", \"day\": \"Sunday\", \"time\": \"16:00\"}",
+      "{\"action\": \"add\", \"event\": \"demo\", \"day\": \"Sunday\", \"time\": \"18:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"demo\", \"day\": \"Sunday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"lesson\", \"day\": \"Sunday\", \"time\": \"18:00\"}",
+      "{\"action\": \"add\", \"event\": \"lesson\", \"day\": \"Sunday\", \"time\": \"13:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"lesson\", \"day\": \"Sunday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"rehearsal\", \"day\": \"Friday\", \"time\": \"18:00\"}",
+      "{\"action\": \"add\", \"event\": \"rehearsal\", \"day\": \"Friday\", \"time\": \"15:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"rehearsal\", \"day\": \"Friday\", \"time\": null}",
+      "{\"action\": \"move\", \"event\": \"demo\", \"day\": \"Tuesday\", \"time\": \"16:00\"}",
+      "{\"action\": \"add\", \"event\": \"demo\", \"day\": \"Tuesday\", \"time\": \"14:00\"}",
+      "{\"action\": \"cancel\", \"event\": \"demo\", \"day\": \"Tuesday\", \"time\": null}"
+    ],
+    "adapter": [
+      "{\n  \"action\": \"add\",\n  \"event\": \"call\",\n  \"day\": \"Tuesday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"call\",\n  \"day\": \"Tuesday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"call\",\n  \"day\": \"Monday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"webinar\",\n  \"day\": \"Saturday\",\n  \"time\": \"12:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"webinar\",\n  \"day\": \"Saturday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"webinar\",\n  \"day\": \"saturday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"call\",\n  \"day\": \"Sunday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"call\",\n  \"day\": \"Sunday\",\n  \"time\": \"17:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"call\",\n  \"day\": \"Sunday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"interview\",\n  \"day\": \"Thursday\",\n  \"time\": \"11:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"interview\",\n  \"day\": \"Thursday\",\n  \"time\": \"08:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"interview\",\n  \"day\": \"thursday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Saturday\",\n  \"time\": \"17:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Saturday\",\n  \"time\": \"09:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Friday\",\n  \"time\": \"15:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"interview\",\n  \"day\": \"Wednesday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"interview\",\n  \"day\": \"Wednesday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"interview\",\n  \"day\": \"Wednesday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"demo\",\n  \"day\": \"Thursday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"demo\",\n  \"day\": \"Thursday\",\n  \"time\": \"10:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"demo\",\n  \"day\": \"Friday\",\n  \"time\": \"12:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"call\",\n  \"day\": \"Friday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"call\",\n  \"day\": \"Friday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"call\",\n  \"day\": \"Friday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"briefing\",\n  \"day\": \"Thursday\",\n  \"time\": \"10:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"briefing\",\n  \"day\": \"Thursday\",\n  \"time\": \"08:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"briefing\",\n  \"day\": \"Sunday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"review\",\n  \"day\": \"Saturday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"review\",\n  \"day\": \"Saturday\",\n  \"time\": \"12:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"saturday review\",\n  \"day\": \"Saturday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"briefing\",\n  \"day\": \"Wednesday\",\n  \"time\": \"08:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"briefing\",\n  \"day\": \"Wednesday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"briefing\",\n  \"day\": \"Wednesday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"webinar\",\n  \"day\": \"Tuesday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"webinar\",\n  \"day\": \"Tuesday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"webinar\",\n  \"day\": \"Tuesday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"demo\",\n  \"day\": \"Sunday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"demo\",\n  \"day\": \"Sunday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"demo\",\n  \"day\": \"Wednesday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"lesson\",\n  \"day\": \"Sunday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"lesson\",\n  \"day\": \"Sunday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"lesson\",\n  \"day\": \"Sunday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Friday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Friday\",\n  \"time\": \"15:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Sunday\",\n  \"time\": \"null\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"demo\",\n  \"day\": \"Tuesday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"demo\",\n  \"day\": \"Tuesday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"demo\",\n  \"day\": \"Tuesday\",\n  \"time\": null\n}"
+    ],
+    "rollback": [
+      "{\n  \"action\": \"move\",\n  \"event\": \"call\",\n  \"day\": \"Tuesday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"call\",\n  \"day\": \"Tuesday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"call\",\n  \"day\": \"Monday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"webinar\",\n  \"day\": \"Saturday\",\n  \"time\": \"12:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"webinar\",\n  \"day\": \"Saturday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"webinar\",\n  \"day\": \"saturday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"call\",\n  \"day\": \"Sunday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"call\",\n  \"day\": \"Sunday\",\n  \"time\": \"17:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"call\",\n  \"day\": \"Sunday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"interview\",\n  \"day\": \"Thursday\",\n  \"time\": \"11:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"interview\",\n  \"day\": \"Thursday\",\n  \"time\": \"08:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"interview\",\n  \"day\": \"thursday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Saturday\",\n  \"time\": \"17:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Saturday\",\n  \"time\": \"09:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Friday\",\n  \"time\": \"null\"\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"interview\",\n  \"day\": \"Wednesday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"interview\",\n  \"day\": \"Wednesday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"interview\",\n  \"day\": \"Wednesday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"demo\",\n  \"day\": \"Thursday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"demo\",\n  \"day\": \"Thursday\",\n  \"time\": \"10:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"demo\",\n  \"day\": \"Friday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"call\",\n  \"day\": \"Friday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"call\",\n  \"day\": \"Friday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"call\",\n  \"day\": \"Friday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"briefing\",\n  \"day\": \"Thursday\",\n  \"time\": \"10:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"briefing\",\n  \"day\": \"Thursday\",\n  \"time\": \"08:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"briefing\",\n  \"day\": \"Sunday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"review\",\n  \"day\": \"Saturday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"review\",\n  \"day\": \"Saturday\",\n  \"time\": \"12:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"review\",\n  \"day\": \"saturday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"briefing\",\n  \"day\": \"Wednesday\",\n  \"time\": \"08:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"briefing\",\n  \"day\": \"Wednesday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"briefing\",\n  \"day\": \"Wednesday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"webinar\",\n  \"day\": \"Tuesday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"webinar\",\n  \"day\": \"Tuesday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"webinar\",\n  \"day\": \"Tuesday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"demo\",\n  \"day\": \"Sunday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"demo\",\n  \"day\": \"Sunday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"demo\",\n  \"day\": \"Wednesday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"lesson\",\n  \"day\": \"Sunday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"lesson\",\n  \"day\": \"Sunday\",\n  \"time\": \"13:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"lesson\",\n  \"day\": \"Sunday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Friday\",\n  \"time\": \"18:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Friday\",\n  \"time\": \"15:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"rehearsal\",\n  \"day\": \"Friday\",\n  \"time\": null\n}",
+      "{\n  \"action\": \"move\",\n  \"event\": \"demo\",\n  \"day\": \"Tuesday\",\n  \"time\": \"16:00\"\n}",
+      "{\n  \"action\": \"add\",\n  \"event\": \"demo\",\n  \"day\": \"Tuesday\",\n  \"time\": \"14:00\"\n}",
+      "{\n  \"action\": \"cancel\",\n  \"event\": \"demo\",\n  \"day\": \"Tuesday\",\n  \"time\": null\n}"
+    ]
+  }
+}

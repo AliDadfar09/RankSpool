@@ -54,6 +54,17 @@ def _read(path):
     return _parse(data)
 
 
+def standard_model_config(model: Path) -> dict:
+    """Read built-in model configuration before handing local paths to MLX-LM."""
+    config = _read(model / "config.json")
+    path = model / "tokenizer_config.json"
+    tokenizer = _read(path) if path.exists() else {}
+    _check(all(info.get("model_file") is None and not info.get("auto_map")
+               for info in (config, tokenizer)),
+           "Use a standard model and tokenizer without custom Python modules")
+    return config
+
+
 def _digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -108,7 +119,9 @@ def _weights(path, rank):
         _check(data.startswith(b"{"), "Expected a safetensors JSON header")
         header = _parse(data)
     metadata = header.pop("__metadata__", {})
-    _check(isinstance(metadata, dict) and all(isinstance(v, str) for v in metadata.values()),
+    # MLX 0.32 serializes the absent optional metadata map as JSON null.
+    _check(metadata is None or (isinstance(metadata, dict) and
+                                all(isinstance(v, str) for v in metadata.values())),
            "Invalid safetensors metadata")
     pairs, spans = {}, []
     for name, tensor in header.items():

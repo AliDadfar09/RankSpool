@@ -3,14 +3,16 @@
 import argparse
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
-from .package import model_id, pack, verify
+from .package import model_id, pack, standard_model_config, verify
 from .store import Store, label
 
 
 def run(model, adapter, prompt, tokens):
+    standard_model_config(model)
     os.environ["HF_HUB_OFFLINE"] = "1"
     try:
         from mlx_lm import generate, load
@@ -31,6 +33,7 @@ def parser():
     root.add_argument("--home", type=Path, default=os.getenv("RANKSPOOL_HOME", "~/.rankspool"),
                       help="store directory (default ~/.rankspool)")
     actions = root.add_subparsers(dest="action", required=True)
+    actions.add_parser("demo", help="install, activate and roll back a disposable sample offline")
     for action, help_text in (
         ("route", "recognize the task in a prompt without a model"),
         ("model-id", "hash local weights, config and tokenizer"),
@@ -72,12 +75,44 @@ def parser():
         if action == "run":
             cmd.add_argument("prompt")
             cmd.add_argument("--tokens", type=int, default=128)
+    from . import discovery, registry
+    registry.add_parser(actions)
+    cmd = actions.add_parser("discover", help="search public GitHub repositories by stars")
+    cmd.add_argument("query", nargs="?", default=discovery.DEFAULT)
+    cmd.add_argument("--offline", action="store_true", help="read the last complete search")
+    cmd = actions.add_parser("inspect-repo", help="look for adapter layouts in a public GitHub repository")
+    cmd.add_argument("name", metavar="OWNER/REPO")
+    cmd.add_argument("--offline", action="store_true", help="read the last complete tree inspection")
+    cmd = actions.add_parser("mine", help="look for adapter files across up to five public repositories")
+    cmd.add_argument("names", nargs="*", metavar="OWNER/REPO")
+    cmd.add_argument("--query", help="inspect the first five GitHub search results")
+    cmd.add_argument("--offline", action="store_true", help="use only cached search results and trees")
+    studio = actions.add_parser("studio", help="open the RankSpool desktop app on macOS")
+    studio.add_argument("--build-only", action="store_true", help="build the Mac app without opening it")
     return root
 
 
 def execute(args):
+    if args.action == "demo":
+        from .demo import run_demo
+        return run_demo()
     store = Store(args.home)
     match args.action:
+        case "registry":
+            from . import registry
+            return registry.execute(args)
+        case "discover":
+            from .discovery import search
+            return json.dumps(search(args.home, args.query, offline=args.offline), indent=2)
+        case "inspect-repo":
+            from .inspection import inspect_repo
+            return json.dumps(inspect_repo(args.home, args.name, offline=args.offline), indent=2)
+        case "mine":
+            from .inspection import mine
+            return json.dumps(mine(args.home, args.names, query=args.query, offline=args.offline), indent=2)
+        case "studio":
+            from .desktop import launch
+            return launch(store.home, args.build_only)
         case "route":
             from .routing import recognize
             route = recognize(args.prompt)
@@ -124,6 +159,6 @@ def main(argv=None):
     try:
         print(execute(args))
         return 0
-    except (ValueError, OSError, RuntimeError) as exc:
+    except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
         print(f"rankspool: {exc}", file=sys.stderr)
         return 1

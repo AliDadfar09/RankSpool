@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>RankSpool</title>
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="snapshot.js"></script>
+    <script defer src="recordings.js"></script>
+    <script defer src="inspect.js"></script>
+    <script defer src="finder.js"></script>
+    <script defer src="evaluation.js"></script>
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+          <g fill="none" stroke="#ff935d" stroke-width="3.2" transform="rotate(-24 18 18)">
+            <ellipse cx="18" cy="10" rx="13" ry="5" />
+            <path d="M5 16q13 10 26 0M5 22q13 10 26 0M5 28q13 10 26 0" stroke-linecap="round" />
+          </g></svg
+        >RankSpool
+      </div>
+      <nav aria-label="Main navigation"></nav>
+      <div class="bottom">
+        <span class="dot"></span>
+        <div>
+          <strong id="status">Browser preview</strong><small id="model">Offline collection</small>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header><span id="crumb"></span><span id="meta"></span></header>
+      <div id="page"></div>
+    </main>
+    <dialog aria-labelledby="title"></dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

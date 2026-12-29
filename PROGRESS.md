@@ -1,20 +1,32 @@
 # RankSpool progress
 
-**Updated 28 December 2026 · Private prototype · Apple silicon**
+**Updated 29 December 2026 · 0.1.0rc1 · Private release candidate**
+
+[GitHub release checklist](docs/release.md) · [Quickstart](README.md#try-it-in-60-seconds) · [Changelog](CHANGELOG.md)
+
+The first source candidate includes an offline package demo, a standalone Studio preview, a shorter README, MIT licensing and contribution guides. The local model suite passed 224 tests with one loopback skip. [Hosted CI](https://github.com/AliDadfar09/RankSpool/actions/runs/52456401561) passed the loopback test and all three jobs. All 27 JavaScript tests passed. See the [release timeline](#release-timeline) for evidence and remaining decisions.
 
 RankSpool packages small learned changes to a local AI model. It tests whether those changes work together and switches packages without rewriting the original model.
 
-**Latest result** — RankSpool chose the correct route on **120 of 128** unseen questions (93.8%). Automatic selection answered **50 of 96** skill questions correctly with the model alone and **66 of 96** with exact math checks. The earlier manual system got 42 of those same 96 correct. The other 32 prompts tested when to leave the base model active.
+**Discovery and evaluation** — [Adapter Finder](docs/studio.md#discover-github-projects) inspected 6,810 filenames across five live repositories and reproduced the results offline. [Routing evaluation](docs/evaluation.md) accepts up to 100 labelled requests per batch. A [second transfer experiment](docs/transfer_v2.md) scored 51/72 on fresh synthetic calendar requests. The [source bundle](docs/bundle.md) includes the app source, tests and recorded results.
 
-[See the new comparison](#automatic-selection-on-a-second-blind-set) · [Replay the 128 questions](Routing.html) · [Try it live](Skills.command)
+**Native Mac verification complete for the two-day sprint.** The [4B MLX test](examples/MLX.md#measured-results-on-29-december) produced 46/48 correct calendar objects with three examples, compared with 38/48 on the original model and 38/48 with training. All 48 original responses returned after rollback. The Studio roadmap separates **3m 33s of measured work** from the original development estimates. The app also verified live GitHub discovery and a signed registry on this Mac.
+
+**29 December** — [RankSpool Studio](Studio.command) adds GitHub discovery, a prompt comparison tool, local package management, benchmark charts and an interactive timeline. The [browser preview](rankspool/ui/index.html) also works with recorded examples. The [signed registry](docs/registry.md) supports local publication, retrieval, offline caching and withdrawal.
+
+**New experiments** — Qwen3 4B improved from 43 to 68 correct classifications out of 96 on CPU. Across four languages, the router selected the correct task on 81/96 prompts. Generated answers scored 26/56 before arithmetic verification and 37/56 after it. The first cross-model transfer test reduced calendar accuracy. Both transfer experiments remain experimental. [Experiment details and remaining work](#29-december--studio-and-expanded-evaluation)
+
+**Earlier English test** — RankSpool chose the correct route on **120 of 128** unseen questions (93.8%). Automatic selection answered **50 of 96** skill questions correctly with the model alone and **66 of 96** with exact math checks. The earlier manual system got 42 of those same 96 correct. The other 32 prompts tested when to leave the base model active.
+
+[See the English comparison](#automatic-selection-on-a-second-blind-set) · [Replay the 128 questions](Routing.html) · [Try it live](Skills.command)
 
 **Earlier three-skill result** — The checked plan answered **161/192** math, Python and JSON questions correctly (83.9%). The original model scored 54/192, enabling all three scored 151/192 and the first blend scored 146/192 on the same fresh questions. All 24 unrelated outputs matched the original. In this earlier run the application supplied the task label. Math was the weakest skill.
 
-[Read the comparison](#three-skill-experiment) · [Open the offline replay after cloning](Compare.html) · [Try a question on your Mac](Skills.command) · [Run instructions](README.md#try-three-skills)
+[Read the comparison](#three-skill-experiment) · [Open the offline replay after cloning](Compare.html) · [Try a question on your Mac](Skills.command) · [Run instructions](docs/studio.md#try-three-skills)
 
 ## Two-day sprint
 
-The target window runs from 28 to 30 December 2026, Dubai time. This is an engineering estimate for two days of focused work. The ten-phase roadmap remains open beyond that window. A checkbox requires an observed result.
+The planned window ran from 28 to 30 December 2026, Dubai time. All Day 1 and Day 2 engineering checks passed by 29 December. The broader roadmap below records the separate release and research work.
 
 ### Day 1 · Make one package work locally
 
@@ -30,12 +42,13 @@ The target window runs from 28 to 30 December 2026, Dubai time. This is an engin
 
 ### Day 2 · Test the limits
 
-- [ ] Confirm native MLX can see Metal. Load the installed 0.6B package and check that the expected layer receives both tensors. Record any conversion differences.
-- [ ] Train a separate QLoRA adapter for Qwen3 4B on the scheduled JSON task. Run a short memory and timing check before the full job.
-- [ ] Compare base, three-example prompt, adapter and rollback on all 48 cases. Record invalid JSON, field errors, exact matches, peak memory and runtime.
+- [x] Confirm native MLX can see Metal. Load the installed 0.6B package and check that the expected layer receives both tensors. Record any conversion differences.
+- [x] Train a separate QLoRA adapter for Qwen3 4B on the scheduled JSON task. Run a short memory and timing check before the full job.
+- [x] Compare base, three-example prompt, adapter and rollback on all 48 cases. Record invalid JSON, field errors, exact matches, peak memory and runtime.
 - [x] Score 36 unrelated arithmetic questions and 12 new handwritten calendar messages. Inspect all four missed cancellations from the original run.
 - [x] Run the [Mac launcher](Demo.command) from a clean export of the tracked files. The installed adapter reproduced 44/48 and rollback restored 24/48.
-- [ ] Repeat in a fresh environment with newly installed dependencies.
+- [x] Repeat the calendar CPU test in a fresh environment with newly installed dependencies. Python 3.12 reproduced 24, 23, 44 and 24 correct answers out of 48.
+- [x] Train two Qwen3 4B CPU adapters and compare their combination. Reproduce the scores, measure memory and verify rollback. This is a separate three-choice classification task.
 - [x] Compare two independently trained packages and a third that combines their updates. Test the standalone replay data, CLI composition, live prompts and rollback.
 
 ### Three additional skills and automatic conflict resolution
@@ -50,26 +63,42 @@ The target window runs from 28 to 30 December 2026, Dubai time. This is an engin
 - [x] Infer the task from text, fall back to base Qwen on uncertain requests and offer explicit overrides.
 - [x] Compare against the previous labelled and automatic systems on two disjoint sets of 256 and 128 prompts. Score the calculator separately.
 - [x] Exercise live questions and verify the recorded outputs, route counts and corrections in an offline replay.
-- [ ] Expand testing to real requests, stronger unrelated controls and additional model families.
+- [x] Add a four-language challenge with 40 fallback requests, and compare direct training with transfer to a second decoder family.
+- [ ] Evaluate consented real requests from outside the project. The [local evaluator](docs/routing.md#evaluate-private-prompts-locally) is available.
 
-**Exit test** — A second person can run one example, verify the package against a pinned local model, inspect the score changes and return to the baseline. If Metal remains unavailable, report the CPU result and keep native MLX items open.
+**Exit test** — A second person can run one example, verify the package against a pinned local model, inspect the score changes and return to the baseline. The local tests reproduced these steps. Independent user testing remains open.
 
 ## Full roadmap
 
 The time estimates are rough working ranges per phase. Some work can overlap. The research milestones are conditional on the experiments.
 
-| Phase | Scope | Status | Original estimate | Evidence needed to close |
+| Phase | Scope | Status | Original estimate | Evidence and remaining work |
 | --- | --- | --- | --- | --- |
-| 1 | Project foundation and model identification | Done | 1–2 days | Local CLI, private Git history and distinct fingerprints for two real models |
-| 2 | Package format and installation | Done for local v1 | 2–3 days | Versioned installation, malformed package rejection, exact model check and rollback tests |
-| 3 | Adapter training and inference | In progress | 3–5 days | CPU adapter reproduced. Verify MLX loading and train an independent 4B adapter |
-| 4 | Benchmarking and regression detection | In progress | 4–7 days | Record held-out scores, controls and regressions across base, prompted model, installed skill and rollback |
-| 5 | Multiple adapter composition | In progress | 1–2 weeks | All eight configurations tested twice on CPU. Verify a second model and native MLX |
-| 6 | Automatic conflict handling | In progress | 2–4 weeks | Inference from text and fallback tested on two blind sets. Validate on real prompts and additional languages |
-| 7 | Documentation and open-source release | In progress | 4–7 days | Clean install, reproducible benchmarks, license decision, review of data rights and explicit approval to publish |
-| 8 | Online package registry | Planned | 2–4 weeks | Versioned upload and retrieval, publisher verification, licensing metadata, withdrawal and offline caching |
-| 9 | Desktop interface | Planned | 2–3 weeks | Browse, install, compare and restore a package through the same tested core |
-| 10 | Cross-model transfer | Research | 3–12+ months | Compare a transferred ability with direct fine-tuning on a second family, including cost and regressions |
+| 1 | Foundation and model identification | Done | 1–2 days | CLI, private history and fingerprints for Qwen3 and Granite snapshots |
+| 2 | Package format and installation | Done for local v1 | 2–3 days | Integrity checks, version history, exact model matching and rollback |
+| 3 | Training and inference | Verified locally | 3–5 days | 0.6B and 4B CPU runs, [native Metal attachment and 4B JSON training](examples/MLX.md#measured-results-on-29-december) |
+| 4 | Benchmarking and regressions | Verified locally | 4–7 days | [CPU](results/calendar_json_cpu.json) and [MLX](results/native_calendar.json) each generated 192 replies and reproduced all 48 originals after rollback |
+| 5 | Multiple adapters | Verified locally | 1–2 weeks | Two Qwen sizes tested. [MLX loaded the 4B combined update](results/native_attachments.json) without any tensor conversion or value changes |
+| 6 | Conflict handling and routing | In progress | 2–4 weeks | [Four languages](docs/routing.md), overrides and fallback tested. [Local evaluation](docs/evaluation.md) is ready for independent users |
+| 7 | Documentation and release | Candidate | 4–7 days | [MIT](LICENSE), [source ZIP](docs/bundle.md), offline demo, [CI](.github/workflows/ci.yml) and [launch materials](docs/launch.md). Public release awaits [review](docs/release.md) |
+| 8 | Online package registry | Local implementation | 2–4 weeks | [Verified signed feed](docs/registry.md), downloads, uploads, cache and withdrawals. Loopback test passed in Studio. Public hosting pending |
+| 9 | Desktop interface | Verified locally | 2–3 weeks | [Mac app](docs/studio.md#open-rankspool-studio) opened and restored its cache. Verified live batch inspection, routing evaluation, model comparison, folder picker and timing graph |
+| 10 | Cross-model transfer | Two experiments complete | 3–12+ months | [Hard labels](docs/transfer.md) underperformed direct training. [Hybrid](docs/transfer_v2.md) gained two calendar answers over expanded direct training. General transfer is unresolved |
+
+The Roadmap view in Studio shows these original ranges. The estimates describe the initial engineering effort. They are independent of elapsed time or launch dates.
+
+## Release timeline
+
+| Milestone | Status | Evidence or next decision |
+| --- | --- | --- |
+| 28 December · Foundation | Completed | Versioned adapter packages, composition, validation and rollback on CPU |
+| 29 December · Mac app and discovery | Completed locally | Studio, live GitHub scan, signed loopback registry and [recorded GPU comparison](results/native_calendar.json) |
+| 29 December · First-use experience | Completed locally | [Terminal replay](docs/assets/rankspool-demo.svg), isolated CLI demo, [browser preview builder](examples/preview.py) and [setup guide](docs/studio.md) |
+| 29 December · Release preparation | Candidate | MIT, nine GitHub topics, [four starter tasks](docs/launch.md#four-good-first-issues), dependency inventory and test matrix |
+| 29 December · GitHub verification | Passed | [Linux 3.11 and 3.14, native Mac build](https://github.com/AliDadfar09/RankSpool/actions/runs/52456401561). [Four beginner issues](docs/launch.md#four-good-first-issues) opened and labelled |
+| Review candidate | Before merging | Check the exact [Actions run](https://github.com/AliDadfar09/RankSpool/actions), review the files and confirm the private reporting channel |
+| Launch | Pending release decision | Approve visibility, tag the tested commit, attach the ZIP, checksum and HTML preview, then test public access |
+| After launch | Planned | Triage early reports within one working day and review the [feedback plan](docs/launch.md#responding-to-feedback) weekly |
 
 ## Experiment log
 
@@ -112,7 +141,7 @@ Both adapters used the same CPU setup, seed and last-layer configuration as the 
 
 ### Three-skill experiment
 
-**28 December · Qwen3 0.6B BF16 on an M2 Max** · [Run it](README.md#try-three-skills) · [Replay the first test](results/three-skills/FirstRun.html) · [Replay the follow-up](Compare.html) · [Aggregate results](results/three-skills)
+**28 December · Qwen3 0.6B BF16 on an M2 Max** · [Run it](docs/studio.md#try-three-skills) · [Replay the first test](results/three-skills/FirstRun.html) · [Replay the follow-up](Compare.html) · [Aggregate results](results/three-skills)
 
 Qwen generates each answer one token at a time. A skill is a small pair of trained matrices that changes the model's final feed-forward layer. RankSpool checks the model and packages, applies a measured combination, or loads just the individual skill for the task. Each task is supplied by the caller. The engine chooses weights from validation results before it sees test answers.
 
@@ -232,6 +261,74 @@ The eight remaining mistakes were missed activations. The base model answered fi
 **Checks on the Mac.** All 125 Python 3.11 tests passed with the local model and trained packages. Python 3.12 passed 115 offline checks and skipped 10 dependency or model tests. The live launcher ran math, Python, JSON, a general question and a manual override. Regrading the replay reproduced the report. A Node simulation verified 402 navigation states and 11 empty filter combinations. Chrome headless exited before producing a screenshot, so the layout has not been visually inspected.
 
 **Next work.** Improve unassisted multi-step reasoning, handle more implicit requests and test against independently collected real prompts with permission. Keep measuring routing, unassisted answers and exact checks separately.
+
+### 29 December · Studio and expanded evaluation
+
+**Local reproduction.** On an M2 Max, Python 3.11, PyTorch 2.14.0 and Transformers 5.17.0, the fresh three-skill run reproduced every package manifest and per-task test count in [the earlier 216-request report](results/three-skills/test.json). The new math package again won 119/192 validation cases at scale 1.0. A separate Python 3.12 environment installed the CPU extra from cached distributions, including PyTorch 2.8.0 and Transformers 5.27.1. The calendar experiment reproduced 44/48 and restored all baseline scores.
+
+| Experiment | Results | Interpretation |
+| --- | --- | --- |
+| [4B CPU composition](results/quantized.json) | Base 43/96, calendar 59, support 51, combined 68, restored 43 | Combined fixed 34 and broke nine. Arithmetic stayed at 12/36. All 432 cached candidate scores were restored. |
+| [Multilingual challenge](results/languages.json) | Earlier routes 51/96, new routes 81/96. With automatic selection, 26/56 correct answers from the model and 37/56 with checks | Two of 40 unrelated requests activated JSON. Exact arithmetic corrected 11 answers. The prompts are synthetic. |
+| [Transfer](results/transfer.json) | Calendar base 24/48, direct training 26, distilled 20, distilled plus support 18, restored 24 | The teacher labelled 106/144 training examples correctly. Transferring its predictions to Granite's Llama text decoder cost six correct answers versus direct training. |
+
+The 4B experiment expands one 4-bit block at a time on CPU. The first run finished scoring but failed while writing the summary. After the fix, a fresh run matched the regraded results in 101.6 seconds with 3.33 GiB peak resident memory. This does not measure free-form generation. MLX 0.32.5 and 0.33.0 both stopped at Metal initialization. The [native launcher](MLX.command) includes a two-step trial, training, per-field JSON scoring, time and memory measurement, and a rollback comparison for a GPU-enabled session.
+
+**Studio.** The compiled Swift app passed local signature verification. Its Python bridge returned the model inventory, the 15-repository snapshot and four live Qwen3 comparisons. The [recorded outputs](rankspool/ui/recordings.js) include the model's incorrect answer of −1 to `52 - 3 * (7 + 8)` and the independent correction to 7. The new [desktop tests](tests/test_desktop.py) exercise an actual install, active and explicit comparisons, rollback and unregister in a temporary store. The first visual launch check was interrupted. The follow-up below verified the native window and folder picker.
+
+**GitHub and registry.** The featured snapshot uses public GitHub search and individual repository pages. Direct GitHub DNS resolution was unavailable to the worker. We later tested live refresh inside the Mac app. Tests use controlled API responses to exercise filtering, star changes, cache recovery and failures. Registry tests cover signed publication, HTTP upload, download, withdrawal and offline cache checks using local files and socket pairs. A clean installed CLI also verified a trained package, activated it and restored the original model. The TCP listener test was skipped because the session denied loopback binding. No public service, release or repository visibility change was made.
+
+**Initial verification.** Python 3.11 with the real model passed 172 of 173 tests, with only the TCP listener skipped. Standard Python 3.12 passed 157 tests with 16 skips. All four Node interface tests passed, including comparison of all five charts with their source reports. These tests simulate the DOM and cannot establish visual rendering. The CI workflow has not yet run on GitHub.
+
+### 29 December · Native training, generation and live discovery
+
+**Native package checks.** On this M2 Max, Python 3.11.16, MLX 0.32.2 and MLX-LM 0.31.3 ran through the Studio Benchmarks view. The [two CPU packages](results/native_attachments.json) attached at the expected final down projections. Four tensors across both packages matched exactly. Both forward passes produced finite outputs and both selections rolled back.
+
+**4B calendar JSON.** The first 150-step run exposed MLX's use of JSON null for missing optional safetensors metadata. The package reader now accepts that representation and continues to reject malformed metadata. After checking the original export, we repeated the full trial, training, attachment and evaluation in a fresh directory. All 24 trained tensors matched. Both 4B runs below use the same model fingerprint, beginning with `96b9f3933eeb`, and the same 48 held-out requests. Their adapter training objectives differ.
+
+| Runtime and adapter | Original | Three examples | Adapter | Restored | Measured duration |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [CPU, intent classifier](docs/calendar_json_cpu.md) | 40/48 | 46/48 | 23/48 | 40/48 | 308.30 s |
+| [Metal, JSON generation](examples/MLX.md#measured-results-on-29-december) | 38/48 | 46/48 | 38/48 | 38/48 | 212.98 s across measured stages |
+
+Every response had valid JSON and the expected keys. The CPU intent classifier changed all 16 moves to additions. The MLX JSON adapter gained one cancellation and lost one. Three examples gave the best result on each runtime. Further work should use new examples before changing that recommendation. The [native report](results/native_calendar.json) includes the model and package digests, raw synthetic predictions, peak allocations, field scores and elapsed times. The two runs use different timing and memory accounting.
+
+**Studio acceptance.** Confirmed a 50-repository live search, a +1 star change on repeat search and cache restoration after relaunch. File inspection pinned [huggingface/peft at ffbece50](https://github.com/huggingface/peft/tree/ffbece50fa9bb146853a28e92e5cc4cb9f4a31af). The first scan hit the candidate cap because configuration-only folders were counted. The corrected inspection read 1,078 regular filenames, set aside 127 configuration-only folders, found zero recognized adapter weight files and reproduced that result offline. A second live inspection of [a public Qwen adapter project](https://github.com/mamounyosef/commit-message-llm/tree/3aaa58d3c4fe2544212ad8a7fd53e875ff34ad5c/qwen2.5-coder-0.5b-qlora/checkpoint-6000) found a PEFT configuration and weights filename together in one checkpoint folder among 50 regular files. [Both inspection results](results/github-inspections.json) contain only public metadata. The weights were neither fetched nor evaluated.
+
+**Playground and roadmap.** The 0.6B comparison showed 31 and −1 on the equation `3x + 7 = 31`, with the independent calculation returning 8. The 4B Playground produced the correct Friday workout move at 18:00 under all three conditions. The folder picker opened and cancellation preserved the selected model. The Roadmap displayed the ten phases and separately measured stages.
+
+**Verification.** The model-enabled suite ran 205 tests, with 204 passes and one skipped TCP bind in the restricted shell. Studio's isolated real loopback check separately passed signed upload, verified download, offline retrieval, withdrawal and rejection. All 17 JavaScript tests passed. A new wheel installed into a clean environment, passed dependency checks, loaded the offline collection and built a signed Mac app whose bridge solved the test equation. The repository is still private. Public release, hosting and CI on GitHub remain unverified.
+
+### 29 December · Batch discovery, independent evaluation and private build
+
+**GitHub mining.** Adapter Finder took the top five visible projects from the live Radar search. The [cached replay](results/github-batch.json) matched all five complete inspections. The 6,810 files included 127 folders with only configuration files and no matching adapter layout. A separate [two-project example](results/github-inspections.json) found one PEFT layout in 1,128 filenames. A layout is a lead for further inspection. These checks used public paths and metadata only.
+
+**Routing.** The live six-request sample in [Routing evaluation](docs/evaluation.md) selected five routes correctly. It activated JSON on an explanatory question, one of two questions that should have stayed on the base model. The larger recorded set still scores 81/96 with two false activations among 40 base requests. The panel can now measure independent requests locally. No independent user trial has taken place.
+
+**Transfer.** The [second Qwen3 0.6B to Granite Docling 258M trial](docs/transfer_v2.md) classified 51/72 new synthetic calendar requests correctly, compared with 28 original, 35 with hard teacher labels and 49 with expanded direct training. On unrelated support requests the hybrid scored 13/24 against 14/24 original and 15/24 expanded direct. Restoring the original reproduced all 540 action scores. The two CPU runs took 37.43 and 38.80 seconds and agreed on every prediction. The hybrid remains outside automatic selection.
+
+**Local verification.** Of 215 model-enabled Python tests, 214 passed. The shell denied one local TCP bind, covered separately by the successful Studio registry check above. All 27 JavaScript tests passed. The [private source ZIP](docs/bundle.md) excludes the app binary, weights, run directories and Git history. A fresh extraction rebuilt the same 154-file ZIP byte for byte and passed 195 Python tests with 20 skips in the core environment. The rebuilt app passed local signature verification and returned 8 for `3x + 7 = 31`. Build and checksum checks are included in the [workflow](.github/workflows/ci.yml) without uploading the archive. GitHub-hosted checks, release review, hosted registry and independent testing remain open.
+
+### 29 December · Source release candidate 0.1.0rc1
+
+A fresh Qwen3 0.6B CPU run reproduced 24/48 for the original calendar classifier, 23/48 with examples, 44/48 with its adapter and 24/48 after rollback. The original scores returned exactly. The 4B Metal report was regraded from 192 recorded replies. The restricted shell did not expose Metal for a new training run. The earlier native Studio result remains the measured GPU run.
+
+The model-enabled Python suite ran 225 tests in 90.56 seconds. All 224 runnable tests passed. The restricted shell skipped one TCP listener test. The separate Studio registry check and the socket-pair test cover that workflow. All 27 interface tests passed. The [demo](rankspool/demo.py) now fails if the original selection or model identity changes during rollback. Both CLI inference and the MLX experiment reject snapshots that request custom model or tokenizer modules.
+
+The [release checklist](docs/release.md) records publication prerequisites. The [source builder](examples/bundle.py) includes 170 named files. The [21-second launch clip outline](docs/launch.md#a-short-demonstration) uses the measured calendar scores and isolated CLI demo. No independent user trial is claimed.
+
+### 29 December · Private GitHub validation
+
+[Actions run 52456401561](https://github.com/AliDadfar09/RankSpool/actions/runs/52456401561) passed on the release branch. The original main branch was left unchanged. The new description and nine topics were verified in GitHub. Each of [issues #1](https://github.com/AliDadfar09/RankSpool/issues/1), [#2](https://github.com/AliDadfar09/RankSpool/issues/2), [#3](https://github.com/AliDadfar09/RankSpool/issues/3) and [#4](https://github.com/AliDadfar09/RankSpool/issues/4) has the `good first issue` label.
+
+| Environment | Observed result |
+| --- | --- |
+| Mac with local CPU models, Python 3.11 | 224 Python passes, one loopback skip, 27 interface passes |
+| Linux, Python 3.11 and 3.14 | Each passed 206 Python tests including the network check and all 27 interface tests. Each skipped 19 optional model checks |
+| Hosted macOS, Python 3.12 | Clean source extraction, signature verification and a native equation returning 8 succeeded |
+| Local clean copies, Python 3.12 and 3.15 | Each passed 205 Python tests with 20 optional or sandbox skips. The source ZIP, terminal replay and portable preview were byte-identical on rebuild |
+
+These runs overlap. Count 225 distinct Python tests and 27 interface tests. Public visibility, the release tag and outreach are still pending.
 
 ## How to maintain this document
 

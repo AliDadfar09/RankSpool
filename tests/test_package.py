@@ -5,7 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from rankspool.package import model_id, pack, verify
+from rankspool.cli import run
+from rankspool.package import model_id, pack, standard_model_config, verify
 
 
 A = "model.layers.0.self_attn.q_proj.lora_a"
@@ -45,6 +46,29 @@ class PackageTests(unittest.TestCase):
 
     def build(self):
         return pack(self.source, self.model, self.output, "calendar", "0.1.0")
+
+    def test_generation_declines_custom_modules_before_loading_mlx(self):
+        self.assertEqual(standard_model_config(self.model), {})
+        for filename in ("config.json", "tokenizer_config.json"):
+            for extra in ({"model_file": "custom.py"}, {"auto_map": {"AutoTokenizer": "custom"}}):
+                with self.subTest(filename=filename, extra=extra):
+                    path = self.model / filename
+                    path.write_text(json.dumps(extra))
+                    with self.assertRaisesRegex(ValueError, "custom Python"):
+                        run(self.model, None, "Hello", 8)
+                    path.write_text("{}")
+
+    def test_mlx_optional_metadata(self):
+        for invalid in (False, [], "none", {"key": 3}, 0):
+            self.header["__metadata__"] = invalid
+            self.write_weights()
+            with self.assertRaisesRegex(ValueError, "metadata"):
+                self.build()
+        self.header["__metadata__"] = None
+        self.write_weights()
+        built = self.build()
+        self.assertEqual(verify(self.output), built)
+        self.assertEqual(self.weights.read_bytes(), (self.output / self.weights.name).read_bytes())
 
     def test_round_trip_and_no_overwrite(self):
         (self.source / "0000100_adapters.safetensors").touch()

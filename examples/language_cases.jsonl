@@ -1,0 +1,96 @@
+{"language": "en", "task": "math", "prompt": "I paid for 17 tickets at 13 dollars apiece. What is the total cost?", "target": "221"}
+{"language": "en", "task": "math", "prompt": "What is twice 126?", "target": "252"}
+{"language": "en", "task": "math", "prompt": "What is 12.5% of 352?", "target": "44"}
+{"language": "en", "task": "math", "prompt": "Please get the value of x if 6(x + 2) = -60.", "target": "-12"}
+{"language": "en", "task": "math", "prompt": "Can you compute 210 − (8 × 23) + 6?", "target": "32"}
+{"language": "en", "task": "math", "prompt": "24 scones at 3 dollars each. What is the bill?", "target": "72"}
+{"language": "en", "task": "math", "prompt": "How much change do I get from 80 after paying 29?", "target": "51"}
+{"language": "en", "task": "math", "prompt": "Subtract 3 from the product of 15 and 4.", "target": "57"}
+{"language": "en", "task": "python", "prompt": "Python: solve(x) -> 42 - 19*x", "target": "def solve(x): return 42-19*x"}
+{"language": "en", "task": "python", "prompt": "Write a Python function solve(x) returning 8 times x minus 63.", "target": "def solve(x): return 8*x-63"}
+{"language": "en", "task": "python", "prompt": "I need a one-liner in Python to offset x by +29.", "target": "def solve(x): return x+29"}
+{"language": "en", "task": "json", "prompt": "Convert my order to JSON: 27 tripods.", "target": "{\"item\":\"tripods\",\"qty\":27}"}
+{"language": "en", "task": "json", "prompt": "I ordered 9 reels but make it 12. Return JSON.", "target": "{\"item\":\"reels\",\"qty\":12}"}
+{"language": "en", "task": "json", "prompt": "Can I get 33 highlighters? Give me the item and quantity.", "target": "{\"item\":\"highlighters\",\"qty\":33}"}
+{"language": "en", "task": "unknown", "prompt": "What is an ISBN and where do I find it?", "target": null}
+{"language": "en", "task": "unknown", "prompt": "The build failed with exit code 2. How do I see the log?", "target": null}
+{"language": "en", "task": "unknown", "prompt": "How many days between 12 March and 15 May?", "target": null}
+{"language": "en", "task": "unknown", "prompt": "I bought 7 rugs. Write a review.", "target": null}
+{"language": "en", "task": "unknown", "prompt": "Is the JSON format useful for 3 tables?", "target": null}
+{"language": "en", "task": "unknown", "prompt": "Please pass on this note: we need 6 chairs delivered.", "target": null}
+{"language": "en", "task": "unknown", "prompt": "Find the determinant of a 2 by 2 matrix.", "target": null}
+{"language": "en", "task": "unknown", "prompt": "Explain the result of (37 + 6) / 5.", "target": null}
+{"language": "en", "task": "unknown", "prompt": "What is wrong with def solve(x): return x / 0?", "target": null}
+{"language": "en", "task": "unknown", "prompt": "152 / 0", "target": null}
+{"language": "ar", "task": "math", "prompt": "احسب ٨٤ ÷ ٧ + ٥", "target": "17"}
+{"language": "ar", "task": "math", "prompt": "كم يساوي ٣٩ ناقص ٧٢؟", "target": "-33"}
+{"language": "ar", "task": "math", "prompt": "ما ناتج ٢٠٪ من ٣٤٥؟", "target": "69"}
+{"language": "ar", "task": "math", "prompt": "حل المعادلة ٧س − ١٤ = ٦٣", "target": "11"}
+{"language": "ar", "task": "math", "prompt": "من فضلك، احسب ناتج 18 ضرب 13.", "target": "234"}
+{"language": "ar", "task": "math", "prompt": "كم تساوي (٢٣ + ٤) × ٣؟", "target": "81"}
+{"language": "ar", "task": "math", "prompt": "لدى عمر ٢٥ كرة وخسر ١١ منها. كم كرة بقيت؟", "target": "14"}
+{"language": "ar", "task": "math", "prompt": "ما هو مجموع ٤٣ و٥٨؟", "target": "101"}
+{"language": "ar", "task": "python", "prompt": "اكتب دالة بايثون solve(x) ترجع 6*x - 39", "target": "def solve(x): return 6*x-39"}
+{"language": "ar", "task": "python", "prompt": "أنشئ دالة solve(x) بلغة بايثون تعيد 31 - x", "target": "def solve(x): return 31-x"}
+{"language": "ar", "task": "python", "prompt": "اكتب بلغة بايثون دالة تضاعف المدخل x وتضيف 9.", "target": "def solve(x): return 2*x+9"}
+{"language": "ar", "task": "json", "prompt": "حول الطلب إلى JSON: ٧ كراسي", "target": "{\"item\":\"كراسي\",\"qty\":7}"}
+{"language": "ar", "task": "json", "prompt": "استخرج بصيغة JSON: ٩ مصابيح", "target": "{\"item\":\"مصابيح\",\"qty\":9}"}
+{"language": "ar", "task": "json", "prompt": "أحتاج إلى ٥ مجلات. أعطني اسم المنتج والكمية بصيغة JSON.", "target": "{\"item\":\"مجلات\",\"qty\":5}"}
+{"language": "ar", "task": "unknown", "prompt": "ما عاصمة سلطنة عمان؟", "target": null}
+{"language": "ar", "task": "unknown", "prompt": "اشرح المعادلة ٤س + ٣ = ١٥", "target": null}
+{"language": "ar", "task": "unknown", "prompt": "كيف أتعلم بايثون خلال ٣ أسابيع؟", "target": null}
+{"language": "ar", "task": "unknown", "prompt": "اذكر ٣ طرق لتنظيم الوقت.", "target": null}
+{"language": "ar", "task": "unknown", "prompt": "هل يمكنك ترجمة ٢ + ٧ إلى الإنجليزية؟", "target": null}
+{"language": "ar", "task": "unknown", "prompt": "أرسل رسالة إلى البائع عن طلبي رقم 43.", "target": null}
+{"language": "ar", "task": "unknown", "prompt": "غيّر موعد الاجتماع من ٧ إلى ٨.", "target": null}
+{"language": "ar", "task": "unknown", "prompt": "ما الفرق بين JSON و XML؟", "target": null}
+{"language": "ar", "task": "unknown", "prompt": "حول إلى JSON: ٢ فساتين و٣ قمصان", "target": null}
+{"language": "ar", "task": "unknown", "prompt": "احسب ١٠ ÷ ٣ بدقة منزلتين عشريتين.", "target": null}
+{"language": "es", "task": "math", "prompt": "¿Cuánto da 117 más 45?", "target": "162"}
+{"language": "es", "task": "math", "prompt": "Calcula 240 dividido entre 12.", "target": "20"}
+{"language": "es", "task": "math", "prompt": "Resuelve la ecuación 9x + 14 = 50.", "target": "4"}
+{"language": "es", "task": "math", "prompt": "Por favor, calcula 18% de 250.", "target": "45"}
+{"language": "es", "task": "math", "prompt": "¿Cuál es el resultado de (30 - 17) por 6?", "target": "78"}
+{"language": "es", "task": "math", "prompt": "¿Cuánto es -36 menos 19?", "target": "-55"}
+{"language": "es", "task": "math", "prompt": "Si compro 6 libros de 12 euros cada uno, ¿cuánto pago?", "target": "72"}
+{"language": "es", "task": "math", "prompt": "Dime la mitad de 920.", "target": "460"}
+{"language": "es", "task": "python", "prompt": "Escribe la función solve(x) en Python que retorne x*12+36.", "target": "def solve(x): return x*12+36"}
+{"language": "es", "task": "python", "prompt": "Crea en Python solve(x) para 27 - 17*x", "target": "def solve(x): return 27-17*x"}
+{"language": "es", "task": "python", "prompt": "Necesito una función de Python que sume 31 a x.", "target": "def solve(x): return x+31"}
+{"language": "es", "task": "json", "prompt": "Pasa el pedido a JSON: 16 bufandas.", "target": "{\"item\":\"bufandas\",\"qty\":16}"}
+{"language": "es", "task": "json", "prompt": "Extrae en JSON: 41 clavos.", "target": "{\"item\":\"clavos\",\"qty\":41}"}
+{"language": "es", "task": "json", "prompt": "Devuélveme 8 botellas en formato JSON con artículo y cantidad.", "target": "{\"item\":\"botellas\",\"qty\":8}"}
+{"language": "es", "task": "unknown", "prompt": "¿Cuántos continentes hay?", "target": null}
+{"language": "es", "task": "unknown", "prompt": "Explica el cálculo de 47 + 38.", "target": null}
+{"language": "es", "task": "unknown", "prompt": "¿Qué significa JSON en este documento de 5 páginas?", "target": null}
+{"language": "es", "task": "unknown", "prompt": "Traduce la frase «13 menos 1» al inglés.", "target": null}
+{"language": "es", "task": "unknown", "prompt": "¿Cómo elimino 3 filas duplicadas en Python?", "target": null}
+{"language": "es", "task": "unknown", "prompt": "Cambia mi cita del 13 al 15 de enero.", "target": null}
+{"language": "es", "task": "unknown", "prompt": "Necesito un mensaje de reclamación por 6 paquetes rotos.", "target": null}
+{"language": "es", "task": "unknown", "prompt": "Calcula la raíz cuadrada de 64.", "target": null}
+{"language": "es", "task": "unknown", "prompt": "Convierte mi lista de 8 amigos a CSV.", "target": null}
+{"language": "es", "task": "unknown", "prompt": "¿Por qué 3x + 2 = 11 es una ecuación?", "target": null}
+{"language": "fr", "task": "math", "prompt": "Combien vaut 63 moins 94 ?", "target": "-31"}
+{"language": "fr", "task": "math", "prompt": "Calcule le résultat de 24 fois 9.", "target": "216"}
+{"language": "fr", "task": "math", "prompt": "Résous pour x : 8x - 6 = 42", "target": "6"}
+{"language": "fr", "task": "math", "prompt": "S’il te plaît, calcule 25% de 632.", "target": "158"}
+{"language": "fr", "task": "math", "prompt": "Que vaut 120 divisé par 5 ?", "target": "24"}
+{"language": "fr", "task": "math", "prompt": "Combien font (23 + 27) × 12 ?", "target": "600"}
+{"language": "fr", "task": "math", "prompt": "Donne-moi la somme de 64 et de 57.", "target": "121"}
+{"language": "fr", "task": "math", "prompt": "Un vélo coûte 172 euros. Combien coûtent 4 vélos ?", "target": "688"}
+{"language": "fr", "task": "python", "prompt": "Écris en Python solve(x) qui retourne 14*x - 33.", "target": "def solve(x): return 14*x-33"}
+{"language": "fr", "task": "python", "prompt": "Implémente la fonction solve(x) en Python pour 74 - 11*x.", "target": "def solve(x): return 74-11*x"}
+{"language": "fr", "task": "python", "prompt": "En Python, définis solve(x) pour ajouter 82 à x.", "target": "def solve(x): return x+82"}
+{"language": "fr", "task": "json", "prompt": "Convertis la commande en JSON : 17 cahiers.", "target": "{\"item\":\"cahiers\",\"qty\":17}"}
+{"language": "fr", "task": "json", "prompt": "Extrais en JSON 13 assiettes.", "target": "{\"item\":\"assiettes\",\"qty\":13}"}
+{"language": "fr", "task": "json", "prompt": "Je voudrais 35 chaussettes. Renvoie un objet JSON avec article et quantité.", "target": "{\"item\":\"chaussettes\",\"qty\":35}"}
+{"language": "fr", "task": "unknown", "prompt": "Quelle est la capitale du Maroc ?", "target": null}
+{"language": "fr", "task": "unknown", "prompt": "Décris la sortie du programme Python qui affiche 2 + 4.", "target": null}
+{"language": "fr", "task": "unknown", "prompt": "Explique la notation 5x = 30.", "target": null}
+{"language": "fr", "task": "unknown", "prompt": "Pourquoi 9 - 2 est-il différent de 2 - 9 ?", "target": null}
+{"language": "fr", "task": "unknown", "prompt": "Traduis mon message au sujet de 8 vélos.", "target": null}
+{"language": "fr", "task": "unknown", "prompt": "Que signifie JSON dans le chapitre 3 du manuel ?", "target": null}
+{"language": "fr", "task": "unknown", "prompt": "Convertis en JSON : 5 livres et 9 parapluies.", "target": null}
+{"language": "fr", "task": "unknown", "prompt": "Comment répartir mes tâches sur 4 jours ?", "target": null}
+{"language": "fr", "task": "unknown", "prompt": "Le 12/10/2027 est-il un mardi ?", "target": null}
+{"language": "fr", "task": "unknown", "prompt": "Calcule 29 / 7 avec trois décimales.", "target": null}

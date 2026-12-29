@@ -1,0 +1,70 @@
+{
+  "search": {
+    "query": "topic:lora language:Python",
+    "as_of": "2026-12-29T04:44:20+00:00",
+    "partial": false,
+    "cached": true,
+    "snapshot": null
+  },
+  "repositories": [
+    {
+      "files": 658,
+      "config_only": 0,
+      "candidates": [],
+      "partial": false,
+      "name": "hiyouga/LlamaFactory",
+      "commit": "6f0ec85c4aca070985c00aaf9f4984f6d84bc759",
+      "cached": true,
+      "as_of": "2026-12-29T05:07:38+00:00"
+    },
+    {
+      "files": 2172,
+      "config_only": 0,
+      "candidates": [],
+      "partial": false,
+      "name": "labmlai/annotated_deep_learning_paper_implementations",
+      "commit": "db59a04a8a2c6af922f1656f8c0fd113dd9a51b8",
+      "cached": true,
+      "as_of": "2026-12-29T05:07:40+00:00"
+    },
+    {
+      "files": 1078,
+      "config_only": 127,
+      "candidates": [],
+      "partial": false,
+      "name": "huggingface/peft",
+      "commit": "ffbece50fa9bb146853a28e92e5cc4cb9f4a31af",
+      "cached": true,
+      "as_of": "2026-12-29T05:07:41+00:00"
+    },
+    {
+      "files": 97,
+      "config_only": 0,
+      "candidates": [],
+      "partial": false,
+      "name": "ymcui/Chinese-LLaMA-Alpaca",
+      "commit": "5b8bb552e8b738da0f19a8e2cedf6db6b5c3fd14",
+      "cached": true,
+      "as_of": "2026-12-29T05:07:41+00:00"
+    },
+    {
+      "files": 2805,
+      "config_only": 0,
+      "candidates": [],
+      "partial": false,
+      "name": "modelscope/ms-swift",
+      "commit": "cf97376c0f7b5f110d81e77797574000d97017ea",
+      "cached": true,
+      "as_of": "2026-12-29T05:07:42+00:00"
+    }
+  ],
+  "errors": [],
+  "skipped": [],
+  "partial": false,
+  "totals": {
+    "files": 6810,
+    "layouts": 0,
+    "unclassified": 0,
+    "config_only": 127
+  }
+}

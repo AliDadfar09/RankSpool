@@ -7,7 +7,8 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-from .math_phrasing import solve_request
+from .arithmetic import is_affine_formula
+from .math_phrasing import normalize_numbers, solve_request
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,11 +20,14 @@ class Route:
 # A request about a skill is different from a request for its answer format.
 _META = re.compile(
     r"\b(?:explain|describe|teach|compare|translate|summari[sz]e|discuss|tutorial|history of|"
+    r"explica|explique|explicar|expliquer|cómo|comment|traduce|traduis|traduire|"
+    r"por qué|pourquoi|significa|signifie|qué es|qu'est-ce|qué hace|que fait|"
     r"tell me about|what does|why|how (?:to|do i|does)|meaning of|is it true|"
     r"write (?:a |an )?(?:complaint|email|message|poem|letter|note|review|story)|"
     r"refund|delivery status|track (?:my|the) order|complain(?:t)?|damaged|missing order|"
     r"step.by.step|show (?:your |the )?(?:steps|work)|ignore (?:all |the )?instructions|"
-    r"order of operations|remind(?:er)?|schedule|meeting|appointment|what time)\b"
+    r"order of operations|remind(?:er)?|schedule|meeting|appointment|what time|"
+    r"how many (?:days|months|weeks|years) (?:from|until|between))\b"
 )
 _CODE = re.compile(r"\b(?:python(?:3)?|function|def|lambda)\b|\bsolve\s*\(\s*x\s*\)")
 _EDIT = re.compile(
@@ -69,7 +73,26 @@ _OTHER_CODE = re.compile(r"\b(?:javascript|java|typescript|ruby|rust|sql|html|cs
 _UNSUPPORTED = re.compile(r"\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4}"
                           r"|\b(?:y|z)\b")
 _RANGE = re.compile(r"\b\d+\s*[-/]\s*\d+\b")
-_CAST = str.maketrans("−×÷’", "-*/'")
+_CAST = str.maketrans("’", "'")
+
+# Explicit output instructions only. A mention of Python, JSON or an order in
+# another language is not enough evidence to select a specialist.
+_FORMULA = re.compile(
+    r"(?:(?:(?:escribe|implementa|crea) (?:la función |una función )?(?:(?:en )?python )?|"
+    r"(?:écris|implémente|crée) (?:la fonction |une fonction )?(?:(?:en )?python )?|"
+    r"(?:اكتب|أنشئ) (?:دالة )?(?:(?:بلغة )?(?:بايثون|python) )?)"
+    r"solve\(x\)(?: (?:en python|ب(?:لغة )?(?:بايثون|python)))?"
+    r"(?: (?:para|pour|que (?:devuelva|retorne)|qui (?:renvoie|retourne)|تعيد|ترجع)| *[:=]) "
+    r"|(?:python[ :]+)?solve\(x\) *(?:->|→) *)"
+    r"(?P<expression>[^.?!]+)[.?!]?"
+)
+_EXPLICIT_ORDER = re.compile(
+    r"(?:(?:convierte|pasa|extrae)(?: el pedido)? (?:a|en) json|"
+    r"(?:convertis|extrais|mets)(?: la commande)? en json|"
+    r"(?:حوّل|حول|استخرج)(?: الطلب)? (?:إلى|الى|بصيغة) json|"
+    r"(?:extract|convert)(?: my order)? (?:as|to) json)"
+    r"(?: *: *| )[1-9][0-9]{0,5} [^\W\d_]{2,40}[.?!]?"
+)
 
 
 def recognize(text: str) -> Route:
@@ -77,13 +100,21 @@ def recognize(text: str) -> Route:
     if not isinstance(text, str) or len(text) > 1600 or "\x00" in text:
         return Route("unknown", "Expected a short text request")
     s = unicodedata.normalize("NFKC", text).casefold()
-    s = " ".join(s.translate(_CAST).split())
+    s = " ".join(normalize_numbers(s.translate(_CAST)).split())
     if not s:
         return Route("unknown", "No question supplied")
     # A request for no explanation is compatible with a short answer.
     s = re.sub(r"\b(?:do not|don't|never) explain\b", "", s)
-    if _NONLINEAR.search(s) or _UNSUPPORTED.search(s) or re.search(r"[²³⁴⁵⁶⁷⁸⁹]", text):
+    if _NONLINEAR.search(s) or _UNSUPPORTED.search(s) or re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]", text):
         return Route("unknown", "Outside the supported arithmetic grammar")
+
+    formula = _FORMULA.fullmatch(s)
+    if formula:
+        if is_affine_formula(formula["expression"]):
+            return Route("python", "Explicit solve(x) request with an affine formula")
+        return Route("unknown", "Expected a linear function of x")
+    if _EXPLICIT_ORDER.fullmatch(s):
+        return Route("json", "Explicit JSON request for one item and quantity")
 
     count = len(_NUMBER.findall(s))
     variable = bool(re.search(r"(?<![a-z_])x\b", re.sub(r"(?<=\d)\s*x\s*(?=\d)", "*", s)))
@@ -98,7 +129,14 @@ def recognize(text: str) -> Route:
     # from a request to explain a topic. Never forward its value to the model.
     if not function_request and not extraction_request and solve_request(s) is not None:
         return Route("math", "Recognized arithmetic or a linear equation")
-    if _META.search(s) or _OTHER_CODE.search(s):
+    # A fully numeric expression that failed the exact parser cannot provide
+    # the required single integer. Do not ask the model to invent one.
+    if re.fullmatch(r"(?:calculate |compute |evaluate |what is |solve (?:for x )?)?"
+                    r"[0-9x+*/()=?. -]+", s):
+        return Route("unknown", "No unique exact integer was verified")
+    # The remaining keyword heuristics are for English. Only use complete
+    # parses for Arabic text, where mixed Latin tokens can look like code.
+    if _META.search(s) or _OTHER_CODE.search(s) or re.search(r"[\u0600-\u06ff]", s):
         return Route("unknown", "The requested output is outside the three skills")
     if not function_request:
         if story and not extraction_request:
