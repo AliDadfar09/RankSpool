@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1019">
+  <title>Did the adapter help? · RankSpool launch film</title>
+  <meta name="description" content="Watch RankSpool find LoRA adapters, compare local answers and verify rollback in 48 seconds.">
+  <link rel="canonical" href="https://alidadfar09.github.io/RankSpool/film/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:site_name" content="RankSpool">
+  <meta property="og:title" content="Did the adapter help? · RankSpool">
+  <meta property="og:description" content="A 48-second tour of local LoRA testing, benchmarks and rollback.">
+  <meta property="og:url" content="https://alidadfar09.github.io/RankSpool/film/">
+  <meta property="og:image" content="https://alidadfar09.github.io/RankSpool/film/poster.jpg">
+  <meta property="og:image:alt" content="RankSpool wordmark and a copper spool against a dark blue background.">
+  <meta property="og:video" content="https://alidadfar09.github.io/RankSpool/film/RankSpool-Launch.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1600">
+  <meta property="og:video:height" content="900">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { color-scheme:dark; --ink:#f3f6fa; --mute:#afbece; --copper:#ffa36d; --line:#2c3848;
+      background:#0b1019; color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+    * { box-sizing:border-box }
+    body { margin:auto; width:min(92%,1120px,127vh); padding-bottom:4rem }
+    header,.links,.brand,.heading,.below { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+    header { padding:1.05rem 0; border-bottom:1px solid var(--line) }
+    a,summary { color:inherit; text-underline-offset:4px; cursor:pointer }
+    a:hover,summary:hover { color:var(--copper) }
+    :focus-visible { outline:3px solid var(--copper); outline-offset:4px }
+    .brand { gap:8px; font-size:1.2rem; letter-spacing:-.05em; font-weight:730 }
+    .links,.below { font-size:.9rem; font-weight:550 }
+    .links a { text-decoration:none }
+    .studio { background:var(--copper); color:#1c120c; border-radius:7px; padding:10px 16px; font-weight:700 }
+    .studio:hover { color:#1c120c; background:#ffc198 }
+    .heading { margin:clamp(18px,3vh,40px) 0 17px }
+    h1 { margin:0; font-size:clamp(1.65rem,3vw,2.6rem); line-height:1.1; letter-spacing:-.052em }
+    p { margin:.5em 0 0; color:var(--mute) }
+    .meta,time { color:var(--copper); font:500 .8rem/1.4 ui-monospace,monospace; white-space:nowrap }
+    .meta { text-align:right; letter-spacing:.08em; font-size:.72rem }
+    video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#101722; border-radius:12px;
+      box-shadow:0 0 0 1px #394555,0 16px 60px #0005 }
+    [hidden] { display:none!important }
+    .chapters { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:18px }
+    button { border:none; background:transparent; padding:10px 6px; color:var(--mute); cursor:pointer;
+      border-top:3px solid var(--line); text-align:left; font:600 .95rem/1.6 system-ui,sans-serif }
+    button:hover { color:white; background:#182232 }
+    time { display:block; color:inherit; font-size:.76rem }
+    [aria-current] { border-top-color:var(--copper); color:white }
+    [aria-current] time { color:var(--copper) }
+    .below { border-top:1px solid var(--line); margin-top:1.1rem; padding-top:1rem; align-items:baseline; flex-wrap:wrap }
+    .below>a { white-space:nowrap }
+    details { flex:1; min-width:11rem }
+    summary { padding:8px 0 }
+    details p { max-width:70ch; font-size:.96rem; font-weight:400; line-height:1.65 }
+    strong { color:var(--ink) }
+    @media(max-width:720px) {
+      .heading { display:block }
+      .meta { margin-top:8px; text-align:left }
+      .chapters { grid-template-columns:repeat(2,1fr) }
+      .links { gap:12px }
+      .studio { padding:10px }
+      .below { gap:.6rem }
+      details[open] { flex-basis:100% }
+      button { font-size:.89rem }
+      .brand { font-size:1.05rem; gap:4px }
+      header { flex-wrap:wrap; gap:.55rem }
+    }
+    @media(max-height:500px) and (orientation:landscape) { body { width:90% } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" width="31" height="31" aria-hidden="true">
+        <g fill="none" stroke="#ff995d" stroke-width="3.2" transform="rotate(-24 18 18)">
+          <ellipse cx="18" cy="10" rx="13" ry="5"/>
+          <path d="M5 16q13 10 26 0M5 22q13 10 26 0M5 28q13 10 26 0" stroke-linecap="round"/>
+        </g>
+      </svg>
+      RankSpool
+    </div>
+    <nav class="links" aria-label="Project">
+      <a href="https://github.com/AliDadfar09/RankSpool">GitHub</a>
+      <a class="studio" href="../">Open Studio <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="heading">
+      <div>
+        <h1>Did the adapter help?</h1>
+        <p id="about">Find LoRA adapters, compare local answers and roll back to the original model.</p>
+      </div>
+      <span class="meta">LAUNCH FILM &nbsp; / &nbsp; 00:48</span>
+    </div>
+    <video id="film" width="1600" height="900" controls playsinline preload="metadata" poster="./poster.jpg"
+      src="./RankSpool-Launch.mp4" aria-label="RankSpool public beta launch film" aria-describedby="about">
+      Use the download link or read the transcript below.
+    </video>
+    <p id="problem" role="status" hidden>Playback unavailable. Download the MP4 or read the transcript below.</p>
+    <nav class="chapters" aria-label="Play from a chapter" hidden>
+      <button type="button" data-at="0" aria-controls="film" aria-current="time"><time datetime="PT0S">00:00</time>Introduction</button>
+      <button type="button" data-at="9" aria-controls="film"><time datetime="PT9S">00:09</time>Find adapters</button>
+      <button type="button" data-at="19.5" aria-controls="film"><time datetime="PT19.5S">00:19.5</time>Compare answers</button>
+      <button type="button" data-at="30" aria-controls="film"><time datetime="PT30S">00:30</time>Results &amp; rollback</button>
+    </nav>
+    <div class="below">
+      <details>
+        <summary>Read the transcript</summary>
+        <p>The film uses mechanical clicks and movement sounds, with no spoken dialogue.</p>
+        <p><strong>00:00</strong> Copper rings form a spool. RankSpool’s public beta tests local LoRA adapters. A title asks, “Did the adapter actually help?”</p>
+        <p><strong>00:09</strong> GitHub Radar filters public projects by PEFT and selects five repositories. In Adapter Finder, a separate recorded example shows one checkpoint with both a configuration and a weights filename. This identifies a candidate for review.</p>
+        <p><strong>00:19.5</strong> The Playground compares two answers to a request to change an order from eight mugs to four and return JSON. The router selects the expected skill on five of six example prompts. It activates JSON unnecessarily on one question.</p>
+        <p><strong>00:30</strong> Studio shows the benchmark and measured stages on an M2 Max. For 48 synthetic calendar requests, Qwen3 4B returns 38 exact matches originally, 46 with three examples and 38 with the trained adapter. Rolling back reproduces all 48 original replies. The film closes with an invitation to try the MIT-licensed public beta.</p>
+      </details>
+      <a href="https://github.com/AliDadfar09/RankSpool/releases/download/v0.1.0rc1/RankSpool-Launch.mp4" download>Download MP4 <span aria-hidden="true">↓</span></a>
+    </div>
+  </main>
+  <script>
+    const film = document.querySelector('#film');
+    const chapters = document.querySelector('.chapters');
+    const buttons = [...chapters.querySelectorAll('button')];
+    const problem = document.querySelector('#problem');
+    function sync() {
+      const now = film.currentTime;
+      const current = buttons.filter(button => Number(button.dataset.at) <= now).pop();
+      buttons.forEach(button => {
+        if (button === current) button.setAttribute('aria-current','time');
+        else button.removeAttribute('aria-current');
+      });
+    }
+    function reportError() {
+      problem.hidden = false;
+      chapters.hidden = true;
+    }
+    buttons.forEach((button,index) => {
+      button.addEventListener('click', () => {
+        film.currentTime = Number(button.dataset.at);
+        sync();
+        film.play().catch(() => { if (film.error) reportError(); });
+      });
+      button.addEventListener('keydown', event => {
+        const next = { ArrowLeft:index-1, ArrowRight:index+1, Home:0, End:buttons.length-1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        buttons[(next+buttons.length)%buttons.length].focus();
+      });
+    });
+    ['timeupdate','seeked','loadedmetadata'].forEach(name => film.addEventListener(name,sync));
+    film.addEventListener('error',reportError);
+    if (film.error) reportError();
+    else { chapters.hidden = false; sync(); }
+  </script>
+</body>
+</html>
