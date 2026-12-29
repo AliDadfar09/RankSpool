@@ -1,32 +1,41 @@
-# GitHub release readiness
+# RankSpool public beta
 
-**0.1.0rc1 · 29 December 2026** · This is a private release candidate. Public visibility, announcements and distribution require a separate release decision.
+**0.1.0rc1 · 29 December 2026** · [Launch Studio](https://alidadfar09.github.io/RankSpool/) · [Download the beta](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1) · [Release timeline](../PROGRESS.md#release-timeline)
 
-## Checklist audit
+## Launch checklist
 
-| Area | What was missing | Candidate status and evidence |
+| Area | Delivered | Follow-up |
 | --- | --- | --- |
-| First impression | Long setup instructions hid the main workflow | [README](../README.md) opens with a one-line purpose, an [offline terminal replay](assets/rankspool-demo.svg) and the three-command quickstart. [Full guide](studio.md) retains the training and packaging commands. |
-| First success | Live examples required model snapshots | `python3 -m rankspool demo` uses sample tensors in a disposable store. The recorded browser preview builds with `python3 -m examples.preview`. |
-| Discovery | About covered only packaging | Description and nine topics verified in GitHub. Add a website link only after a demo has a working public address. |
-| Adoption | No project license or third-party inventory | [MIT](../LICENSE) in the source and wheel metadata. [Inventory](third-party.md) covers model fingerprints, dependencies, synthetic examples and public data. Weights and trained packages stay outside the release. |
-| Contributions | No issue forms or first tasks | [Contribution guide](../CONTRIBUTING.md), [security policy](../SECURITY.md), issue forms, PR template and [four starter issues](launch.md#four-good-first-issues). Check [open issues](https://github.com/AliDadfar09/RankSpool/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) before creating more. |
-| Launch | No short demonstration or channel plan | A 21-second silent clip replays the measured 4B comparison and the offline CLI. [Launch notes](launch.md) cover Show HN, Reddit, X, LinkedIn and a relevant list. Publish only after people can try the project. |
-| Follow-up | No release history or triage plan | [Changelog](../CHANGELOG.md) records changes, limitations and rollback. [Maintainer targets](launch.md#responding-to-feedback) cover first replies and follow-up releases. |
+| First impression | [README](../README.md) with purpose, terminal replay, live demo, film and three-command quickstart | Keep the replay and links in sync with the next release |
+| First use | The offline demo runs in a disposable store. The standalone HTML has recorded examples. | Test setup with independent users on clean machines |
+| Discovery | GitHub About includes a description, the demo address and nine topics | Check broken links with each release |
+| Adoption | [MIT license](../LICENSE), wheel metadata and [third-party inventory](third-party.md) | Review rights again before distributing any model files |
+| Contributions | [Contributor guide](../CONTRIBUTING.md), [private reporting instructions](../SECURITY.md), templates and [four starter issues](launch.md#four-good-first-issues) | Triage new issues and request reproducible examples without private prompts |
+| Launch | Public repository, GitHub prerelease, Pages demo and launch film | [Outreach drafts](launch.md#outreach-drafts) are available. No social posts or list submissions have been made |
+| Maintenance | [Changelog](../CHANGELOG.md), [rollback instructions](../CHANGELOG.md#limits-and-rollback) and [response targets](launch.md#responding-to-feedback) | Acknowledge reports within one working day where possible and publish small tested fixes |
 
-The nine topics are `lora`, `mlx`, `apple-silicon`, `local-llm`, `fine-tuning`, `model-evaluation`, `python`, `macos` and `peft`.
+Topics include `lora`, `mlx`, `apple-silicon`, `local-llm`, `fine-tuning`, `model-evaluation`, `python`, `macos` and `peft`.
 
-## Hosted checks on 29 December
+## What was verified
 
-[Core checks on a6f68e5](https://github.com/AliDadfar09/RankSpool/actions/runs/52456401561) passed all three jobs. Both Linux runners passed the network loopback test. The local model run covered the optional cases that hosted CI skipped. All 225 distinct Python tests passed in at least one environment. The [four starter issues](https://github.com/AliDadfar09/RankSpool/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) were opened and labelled. The [candidate branch](https://github.com/AliDadfar09/RankSpool/tree/release/v0.1.0rc1) is separate from main.
+- [PR #5](https://github.com/AliDadfar09/RankSpool/pull/5) merged to main at `e858b72`. The [Linux and macOS checks](https://github.com/AliDadfar09/RankSpool/actions/runs/52460127277) passed. All 225 distinct Python tests passed across the local model environment and hosted runners. All 27 interface tests passed. See the [test matrix](../PROGRESS.md#29-december--private-github-validation) for skips.
+- The [release build](https://github.com/AliDadfar09/RankSpool/actions/runs/52461939282) rebuilt the source archive and portable preview from the tagged commit, tested the installed wheel and checked all three downloads after upload.
+- The [signed-out test](https://github.com/AliDadfar09/RankSpool/actions/runs/52462995544) cloned the public tag, ran the README command, installed the wheel from the public release, checked the three software files and film against their digests and compared the deployed Studio page with the local build.
+- [Studio in Chrome](https://github.com/AliDadfar09/RankSpool/actions/runs/52460189987) supplied the 11 interface captures used in the film. The hosted demo replays model outputs. Local inference requires a compatible model snapshot. Live repository inspection uses GitHub's public API.
 
-## Verification and distribution
+## Verify your downloads
 
-1. Review the [progress log](../PROGRESS.md) and [Actions runs](https://github.com/AliDadfar09/RankSpool/actions) for the exact candidate commit. The [read-only workflow](../.github/workflows/ci.yml) checks Linux on Python 3.11 and 3.14, rebuilds the archive, exercises the wheel outside the tree and builds the native bridge on macOS. It never publishes a release.
-2. Build the [source ZIP, checksum and portable preview](bundle.md). Run `python3 -m examples.terminal_cast` to refresh the README replay if the CLI changes. Compare the archive with the reviewed tree. Omit all credentials, models, local logs and machine settings.
-3. Before changing visibility, review the complete Git history, issues, branches, Actions output and contributor permissions. A local scan of six pre-candidate commits and 112 historical blobs found no common credential or local home-path patterns. Author addresses used GitHub no-reply. Pattern checks cannot guarantee the absence of sensitive content.
-4. Verify the private reporting channel. Review model and data rights separately if adding any third-party material. Confirm that no private feed, key, test prompt or unpublished dataset has been added.
-5. With approval for the final revision, merge the reviewed changes, create the matching GitHub prerelease and attach the exact tested source ZIP, checksum and preview. Keep the release branch available while the quickstart names it. Verify the clone command and asset links from a signed-out browser after going public.
-6. If a release fails, mark it as affected and point users to the previous working revision. Publish a corrected version under a new tag. For an adapter regression follow the [rollback instructions](../CHANGELOG.md#limits-and-rollback).
+Download the ZIP, HTML, wheel and `SHA256SUMS.txt` from the [release](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1) into the same folder. On macOS run `shasum -a 256 -c SHA256SUMS.txt`. On Linux run `sha256sum -c SHA256SUMS.txt`. The film digest is shown separately beside its asset. Checksums detect changes to file contents. Use a trusted source for the expected digests.
 
-The optional hosted registry, public demo hosting, outside user trials and ongoing transfer experiments are separate work. RankSpool can test packages locally without them.
+The [source builder](bundle.md) uses the current checkout. Use tag `v0.1.0rc1` for exact reproduction. The downloads preserve the candidate-era roadmap, while main and GitHub Pages include the launch update.
+
+## Desktop installers
+
+The current Mac app builds locally from source with an ad hoc signature. No standalone installer ships in this beta.
+
+1. **Mac first.** Keep the Swift and WebKit interface. Bundle a relocatable Python worker and its dependencies. Keep model weights optional. Test offline startup, repository inspection, inference, rollback and upgrades under a fresh macOS account without developer tools. Sign, notarize and verify a DMG before distribution.
+2. **Windows next.** Reuse the Studio interface and message format with a Windows host. Port file locking and resource checks, provide a compatible inference backend and test the installer, launch, upgrade and removal under a standard user account. Target a signed EXE or MSIX.
+
+## Future releases
+
+Review changes, history and logs for private information before publishing. Keep credentials, weights, local paths and private examples outside the bundle. Run the [CI workflow](../.github/workflows/ci.yml) and [bundle checks](bundle.md) from the intended revision. Verify the private contact route and repeat the signed-out test. If a build fails after publication, record the affected version and publish a correction under a new tag. Keep the original tag intact.

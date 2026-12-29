@@ -1,10 +1,10 @@
 # RankSpool progress
 
-**Updated 29 December 2026 · 0.1.0rc1 · Private release candidate**
+**Updated 29 December 2026 · 0.1.0rc1 · Public beta**
 
 [GitHub release checklist](docs/release.md) · [Quickstart](README.md#try-it-in-60-seconds) · [Changelog](CHANGELOG.md)
 
-The first source candidate includes an offline package demo, a standalone Studio preview, a shorter README, MIT licensing and contribution guides. The local model suite passed 224 tests with one loopback skip. [Hosted CI](https://github.com/AliDadfar09/RankSpool/actions/runs/52456401561) passed the loopback test and all three jobs. All 27 JavaScript tests passed. See the [release timeline](#release-timeline) for evidence and remaining decisions.
+[Try Studio](https://alidadfar09.github.io/RankSpool/) or [download the public beta](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1). A [clean runner without GitHub credentials](https://github.com/AliDadfar09/RankSpool/actions/runs/52462995544) cloned the tag, ran the offline demo, tested the wheel, checked the downloads and verified the live site. The [release timeline](#release-timeline) records the launch and the proposed desktop work.
 
 RankSpool packages small learned changes to a local AI model. It tests whether those changes work together and switches packages without rewriting the original model.
 
@@ -80,7 +80,7 @@ The time estimates are rough working ranges per phase. Some work can overlap. Th
 | 4 | Benchmarking and regressions | Verified locally | 4–7 days | [CPU](results/calendar_json_cpu.json) and [MLX](results/native_calendar.json) each generated 192 replies and reproduced all 48 originals after rollback |
 | 5 | Multiple adapters | Verified locally | 1–2 weeks | Two Qwen sizes tested. [MLX loaded the 4B combined update](results/native_attachments.json) without any tensor conversion or value changes |
 | 6 | Conflict handling and routing | In progress | 2–4 weeks | [Four languages](docs/routing.md), overrides and fallback tested. [Local evaluation](docs/evaluation.md) is ready for independent users |
-| 7 | Documentation and release | Candidate | 4–7 days | [MIT](LICENSE), [source ZIP](docs/bundle.md), offline demo, [CI](.github/workflows/ci.yml) and [launch materials](docs/launch.md). Public release awaits [review](docs/release.md) |
+| 7 | Documentation and release | Public beta shipped | 4–7 days | [MIT](LICENSE), [beta downloads](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1), [live demo](https://alidadfar09.github.io/RankSpool/), [CI](.github/workflows/ci.yml) and [launch film](docs/launch.md#a-short-demonstration) |
 | 8 | Online package registry | Local implementation | 2–4 weeks | [Verified signed feed](docs/registry.md), downloads, uploads, cache and withdrawals. Loopback test passed in Studio. Public hosting pending |
 | 9 | Desktop interface | Verified locally | 2–3 weeks | [Mac app](docs/studio.md#open-rankspool-studio) opened and restored its cache. Verified live batch inspection, routing evaluation, model comparison, folder picker and timing graph |
 | 10 | Cross-model transfer | Two experiments complete | 3–12+ months | [Hard labels](docs/transfer.md) underperformed direct training. [Hybrid](docs/transfer_v2.md) gained two calendar answers over expanded direct training. General transfer is unresolved |
@@ -94,11 +94,14 @@ The Roadmap view in Studio shows these original ranges. The estimates describe t
 | 28 December · Foundation | Completed | Versioned adapter packages, composition, validation and rollback on CPU |
 | 29 December · Mac app and discovery | Completed locally | Studio, live GitHub scan, signed loopback registry and [recorded GPU comparison](results/native_calendar.json) |
 | 29 December · First-use experience | Completed locally | [Terminal replay](docs/assets/rankspool-demo.svg), isolated CLI demo, [browser preview builder](examples/preview.py) and [setup guide](docs/studio.md) |
-| 29 December · Release preparation | Candidate | MIT, nine GitHub topics, [four starter tasks](docs/launch.md#four-good-first-issues), dependency inventory and test matrix |
+| 29 December · Release preparation | Completed | MIT, nine GitHub topics, [four starter tasks](docs/launch.md#four-good-first-issues), dependency inventory and test matrix |
 | 29 December · GitHub verification | Passed | [Linux 3.11 and 3.14, native Mac build](https://github.com/AliDadfar09/RankSpool/actions/runs/52456401561). [Four beginner issues](docs/launch.md#four-good-first-issues) opened and labelled |
-| Review candidate | Before merging | Check the exact [Actions run](https://github.com/AliDadfar09/RankSpool/actions), review the files and confirm the private reporting channel |
-| Launch | Pending release decision | Approve visibility, tag the tested commit, attach the ZIP, checksum and HTML preview, then test public access |
+| 29 December · Merge | Completed | [PR #5](https://github.com/AliDadfar09/RankSpool/pull/5) merged to main at `e858b72`. [All three checks](https://github.com/AliDadfar09/RankSpool/actions/runs/52460127277) passed |
+| 29 December · Public beta | Live | [GitHub prerelease](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1), [hosted Studio](https://alidadfar09.github.io/RankSpool/) and [verified downloads](https://github.com/AliDadfar09/RankSpool/actions/runs/52461939282) |
+| 29 December · Launch film | Published | [48-second film](https://alidadfar09.github.io/RankSpool/film/) with Studio captures, cursor guidance and the recorded Qwen3 comparison |
 | After launch | Planned | Triage early reports within one working day and review the [feedback plan](docs/launch.md#responding-to-feedback) weekly |
+| Next desktop update | Proposed | Package a self-contained Mac app. Verify installation, offline use and rollback on a clean Mac before distributing a signed and notarized DMG |
+| Windows desktop | Proposed after Mac | Reuse Studio with a Windows host and a portable worker. Test a signed installer and uninstall on clean Windows systems |
 
 ## Experiment log
 
@@ -297,7 +300,7 @@ Every response had valid JSON and the expected keys. The CPU intent classifier c
 
 **Playground and roadmap.** The 0.6B comparison showed 31 and −1 on the equation `3x + 7 = 31`, with the independent calculation returning 8. The 4B Playground produced the correct Friday workout move at 18:00 under all three conditions. The folder picker opened and cancellation preserved the selected model. The Roadmap displayed the ten phases and separately measured stages.
 
-**Verification.** The model-enabled suite ran 205 tests, with 204 passes and one skipped TCP bind in the restricted shell. Studio's isolated real loopback check separately passed signed upload, verified download, offline retrieval, withdrawal and rejection. All 17 JavaScript tests passed. A new wheel installed into a clean environment, passed dependency checks, loaded the offline collection and built a signed Mac app whose bridge solved the test equation. The repository is still private. Public release, hosting and CI on GitHub remain unverified.
+**Verification.** The model-enabled suite ran 205 tests, with 204 passes and one skipped TCP bind in the restricted shell. Studio's isolated real loopback check separately passed signed upload, verified download, offline retrieval, withdrawal and rejection. All 17 JavaScript tests passed. A new wheel installed into a clean environment, passed dependency checks, loaded the offline collection and built a signed Mac app whose bridge solved the test equation. At this checkpoint the repository was private, before the hosted tests and launch recorded below.
 
 ### 29 December · Batch discovery, independent evaluation and private build
 
@@ -307,7 +310,7 @@ Every response had valid JSON and the expected keys. The CPU intent classifier c
 
 **Transfer.** The [second Qwen3 0.6B to Granite Docling 258M trial](docs/transfer_v2.md) classified 51/72 new synthetic calendar requests correctly, compared with 28 original, 35 with hard teacher labels and 49 with expanded direct training. On unrelated support requests the hybrid scored 13/24 against 14/24 original and 15/24 expanded direct. Restoring the original reproduced all 540 action scores. The two CPU runs took 37.43 and 38.80 seconds and agreed on every prediction. The hybrid remains outside automatic selection.
 
-**Local verification.** Of 215 model-enabled Python tests, 214 passed. The shell denied one local TCP bind, covered separately by the successful Studio registry check above. All 27 JavaScript tests passed. The [private source ZIP](docs/bundle.md) excludes the app binary, weights, run directories and Git history. A fresh extraction rebuilt the same 154-file ZIP byte for byte and passed 195 Python tests with 20 skips in the core environment. The rebuilt app passed local signature verification and returned 8 for `3x + 7 = 31`. Build and checksum checks are included in the [workflow](.github/workflows/ci.yml) without uploading the archive. GitHub-hosted checks, release review, hosted registry and independent testing remain open.
+**Local verification.** Of 215 model-enabled Python tests, 214 passed. The shell denied one local TCP bind, covered separately by the successful Studio registry check above. All 27 JavaScript tests passed. The [private source ZIP](docs/bundle.md) excludes the app binary, weights, run directories and Git history. A fresh extraction rebuilt the same 154-file ZIP byte for byte and passed 195 Python tests with 20 skips in the core environment. The rebuilt app passed local signature verification and returned 8 for `3x + 7 = 31`. Build and checksum checks are included in the [workflow](.github/workflows/ci.yml) without uploading the archive. At this point GitHub checks, release review, public hosting and independent testing were still open.
 
 ### 29 December · Source release candidate 0.1.0rc1
 
@@ -315,7 +318,7 @@ A fresh Qwen3 0.6B CPU run reproduced 24/48 for the original calendar classifier
 
 The model-enabled Python suite ran 225 tests in 90.56 seconds. All 224 runnable tests passed. The restricted shell skipped one TCP listener test. The separate Studio registry check and the socket-pair test cover that workflow. All 27 interface tests passed. The [demo](rankspool/demo.py) now fails if the original selection or model identity changes during rollback. Both CLI inference and the MLX experiment reject snapshots that request custom model or tokenizer modules.
 
-The [release checklist](docs/release.md) records publication prerequisites. The [source builder](examples/bundle.py) includes 170 named files. The [21-second launch clip outline](docs/launch.md#a-short-demonstration) uses the measured calendar scores and isolated CLI demo. No independent user trial is claimed.
+The [release checklist](docs/release.md) records publication prerequisites. The [source builder](examples/bundle.py) includes 170 named files. The initial 21-second clip used the measured calendar scores and isolated CLI demo. The [launch film](docs/launch.md#a-short-demonstration) supersedes that cut. No independent user trial is claimed.
 
 ### 29 December · Private GitHub validation
 
@@ -328,7 +331,15 @@ The [release checklist](docs/release.md) records publication prerequisites. The 
 | Hosted macOS, Python 3.12 | Clean source extraction, signature verification and a native equation returning 8 succeeded |
 | Local clean copies, Python 3.12 and 3.15 | Each passed 205 Python tests with 20 optional or sandbox skips. The source ZIP, terminal replay and portable preview were byte-identical on rebuild |
 
-These runs overlap. Count 225 distinct Python tests and 27 interface tests. Public visibility, the release tag and outreach are still pending.
+These runs overlap. All 225 distinct Python tests passed in at least one environment, as did all 27 interface tests.
+
+### 29 December · Public beta on GitHub
+
+The [release branch](https://github.com/AliDadfar09/RankSpool/pull/5) merged into main. The public tag `v0.1.0rc1` points to [e858b72](https://github.com/AliDadfar09/RankSpool/commit/e858b721b53c9ac860599915135f1ef560a824a7). The release build installed the wheel, exercised the CLI and downloaded the ZIP, wheel and offline preview again to verify their checksums. The tagged downloads preserve the pre-launch roadmap. The live demo and main now record the public launch.
+
+[Chrome checks](https://github.com/AliDadfar09/RankSpool/actions/runs/52460189987) captured 11 Studio views. On the hosted site, Adapter Finder showed 1,128 filenames across two example projects. Benchmarks showed 38, 46, 38 and 38 correct calendar objects out of 48 for the original, three examples, adapter and rollback. These are recorded results. Local generation requires model files.
+
+The [public access check](https://github.com/AliDadfar09/RankSpool/actions/runs/52462995544) verified the exact tag, software downloads, film digest and live HTML without credentials. External user trials, social outreach and the public registry remain open. The [desktop plan](docs/release.md#desktop-installers) covers the Mac and Windows work.
 
 ## How to maintain this document
 

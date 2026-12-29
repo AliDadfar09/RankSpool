@@ -1,6 +1,6 @@
 # RankSpool 0.1.0rc1 source bundle
 
-Build the release candidate from the checkout with Python 3.11 or newer. The tool works offline and reads the version from [pyproject.toml](../pyproject.toml). Rebuilding replaces the ZIP and checksum for that version in the ignored `dist/` folder. No step publishes or uploads anything.
+Build from a checkout with Python 3.11 or newer. To reproduce the [public beta](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1), use the exact tag `v0.1.0rc1`. Later commits on `main` include updated documentation and roadmap text. The tool works offline and reads the version from [pyproject.toml](../pyproject.toml). Rebuilding replaces the ZIP and checksum for that version in the ignored `dist/` folder. No step publishes or uploads anything.
 
 ```sh
 python3.11 -m examples.bundle

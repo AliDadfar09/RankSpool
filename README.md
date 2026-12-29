@@ -2,6 +2,8 @@
 
 RankSpool helps developers test LoRA adapters on local language models, compare answers and roll back to a known version.
 
+[**Try Studio in your browser**](https://alidadfar09.github.io/RankSpool/) · [**Watch the 48-second film**](https://alidadfar09.github.io/RankSpool/film/) · [**Download the public beta**](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1)
+
 ![Terminal replay of the offline demo verifying a sample adapter, installing it, activating it and restoring the original model](docs/assets/rankspool-demo.svg)
 
 [Studio guide](docs/studio.md) · [Experiments and roadmap](PROGRESS.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
@@ -11,7 +13,7 @@ RankSpool helps developers test LoRA adapters on local language models, compare 
 You need Git and Python 3.11 or newer on macOS or Linux. The demo runs offline after cloning. No API key, model download or Python package installation is required.
 
 ```sh
-git clone --depth 1 --branch release/v0.1.0rc1 https://github.com/AliDadfar09/RankSpool.git
+git clone --depth 1 --branch v0.1.0rc1 https://github.com/AliDadfar09/RankSpool.git
 cd RankSpool
 python3 -m rankspool demo
 ```
@@ -37,7 +39,7 @@ These were 48 synthetic calendar requests. [Review individual predictions](resul
 
 | Goal | How to start |
 | --- | --- |
-| Explore Studio in your browser | Open [index.html](rankspool/ui/index.html) locally with its surrounding files. Or run `python3 -m examples.preview` and open `dist/RankSpool-Studio.html`. Try **Benchmarks** or **Adapter Finder → Examples**. |
+| Explore Studio in your browser | Open the [live demo](https://alidadfar09.github.io/RankSpool/). For offline use, run `python3 -m examples.preview` and open `dist/RankSpool-Studio.html`. Try **Benchmarks** or **Adapter Finder → Examples**. |
 | Run the Mac app | Double-click [Studio.command](Studio.command) with the Swift command line tools installed. See the [Mac setup](docs/studio.md#open-rankspool-studio) for optional local generation and training. |
 | Try an existing MLX adapter | [Package, verify, install and roll back](docs/studio.md#manage-a-package) using the exact local base model. |
 | Test routing on your own prompts | [Label up to 100 requests](docs/evaluation.md) and inspect missed routes and accidental activations. |
@@ -56,6 +58,6 @@ A matching filename is a lead. Check the source, license and base model before u
 
 ## Project status
 
-**0.1.0rc1** is a source release candidate. The native Mac app builds locally. The package manager keeps its own selection history and never changes LM Studio’s active model. See [release checks](docs/release.md) for verified platforms and outstanding work.
+**0.1.0rc1** is a public beta. The downloads include source, a Python wheel and an offline browser demo. The native Mac app builds locally from source. The package manager keeps its own selection history and never changes LM Studio’s active model. See [release checks](docs/release.md) for verified platforms and outstanding work.
 
 [Report a bug](https://github.com/AliDadfar09/RankSpool/issues/new) · [Report a security concern privately](SECURITY.md) · [Find a first issue](https://github.com/AliDadfar09/RankSpool/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)

@@ -1,13 +1,24 @@
 # RankSpool v0.1.0rc1 launch notes
 
-The outreach text below is for the maintainer. The starter issues are already open. Check [release readiness](release.md) before sharing. Confirm the approved revision is accessible in a signed-out browser, test the command below in a fresh checkout and verify the [private reporting channel](../SECURITY.md). Keep private examples, local paths, keys and model files out of public material.
+[Try Studio](https://alidadfar09.github.io/RankSpool/) · [Watch the launch film](https://alidadfar09.github.io/RankSpool/film/) · [Download the public beta](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1)
+
+The [signed-out release check](https://github.com/AliDadfar09/RankSpool/actions/runs/52462995544) passed. The starter issues are open. The outreach drafts below have not been posted. Keep private examples, local paths, credentials and model files out of public material.
 
 ## A short demonstration
 
-The 21-second silent demo opens with the 4B benchmark question, animates the exact scores from the [recorded comparison](../results/native_calendar.json), replays the CLI output and closes with the project URL. Use it for a short introduction. For an interactive walkthrough, follow the steps below.
+The [48-second film](https://alidadfar09.github.io/RankSpool/film/) has four chapters and a text transcript. The [1080p MP4](https://github.com/AliDadfar09/RankSpool/releases/download/v0.1.0rc1/RankSpool-Launch.mp4) includes mechanical sound effects and no spoken dialogue.
+
+| Start | What to look for |
+| --- | --- |
+| 00:00 | A copper spool and the question that drives the test |
+| 00:09 | Filter GitHub Radar, queue five projects and inspect a separate recorded example in Adapter Finder |
+| 00:19.5 | Compare two answers to a JSON request and find a routing mistake |
+| 00:30 | Check the [recorded scores](../results/native_calendar.json) and verify that every original reply returned after rollback |
+
+### Reproduce the walkthrough
 
 1. Ask which adapter is active and how to undo the last change. From the checkout, run `python3 -m rankspool demo`. Follow a real installation, activation and rollback with synthetic tensors. No model download is needed.
-2. Open [Studio](studio.md) and choose **Benchmarks**. Compare the original, three-example prompt and trained adapter in the [Qwen3 4B calendar run](../examples/MLX.md#measured-results-on-29-december). The 48 synthetic requests yielded 38, 46 and 38 correct JSON objects respectively. All 48 original responses returned byte for byte after rollback.
+2. Open [Studio in your browser](https://alidadfar09.github.io/RankSpool/) and choose **Benchmarks**. Compare the original, three-example prompt and trained adapter in the [Qwen3 4B calendar run](../examples/MLX.md#measured-results-on-29-december). The 48 synthetic requests yielded 38, 46 and 38 correct JSON objects respectively. All 48 original responses returned byte for byte after rollback.
 3. Show a failure. In **Routing evaluation**, run the six examples. Line 5 asks about using JSON for tables but selects the extraction skill. Ask testers for a minimal synthetic example where the wrong adapter activates.
 
 The calendar result covers one local MLX run on an M2 Max. The small offline demo checks package behavior. The [routing exercise](evaluation.md) checks selection. Each answers a different question.
@@ -54,7 +65,7 @@ Readers can have an index cached while the package itself is missing. Add a trou
 
 ## Outreach drafts
 
-Use the [repository](https://github.com/AliDadfar09/RankSpool) as the primary link after access is confirmed. Check each community’s current rules. Share one useful example at a time and disclose your connection to the project.
+Use the [repository](https://github.com/AliDadfar09/RankSpool) as the primary link. Check each community’s current rules. Share one useful example at a time and disclose your connection to the project.
 
 ### Show HN
 

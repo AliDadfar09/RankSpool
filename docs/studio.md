@@ -91,7 +91,7 @@ Open the local files in Finder. GitHub shows the source code. The live demo need
 **To inspect the results on any laptop**, clone the repository. On macOS, the following command puts it alongside other repositories in Documents.
 
 ```sh
-git clone --branch release/v0.1.0rc1 https://github.com/AliDadfar09/RankSpool.git "$HOME/Documents/GitHub/RankSpool"
+git clone --branch v0.1.0rc1 https://github.com/AliDadfar09/RankSpool.git "$HOME/Documents/GitHub/RankSpool"
 ```
 
 If you already have a synced working copy somewhere else on the Mac, double-click [Clone.command](../Clone.command) there. It clones the committed main branch locally when it matches the last known GitHub revision and configures GitHub as the remote. Otherwise it clones from GitHub. It refuses an existing destination. Models, local runs and uncommitted edits stay in the original folder.

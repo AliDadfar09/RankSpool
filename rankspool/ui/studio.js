@@ -911,8 +911,8 @@ const phases = [
     'Public release',
     '4–7 days',
     7,
-    'Candidate',
-    '0.1.0rc1 passed Linux and macOS CI. The MIT license, offline demo, portable preview and reproducible ZIP are ready. Four beginner issues are open. Public release awaits review.',
+    'Done',
+    'Public beta 0.1.0rc1 shipped on 29 December. Linux and macOS checks passed. The source ZIP, Python wheel and offline Studio preview were downloaded and verified. The live demo is on GitHub Pages.',
   ],
   [
     'Package registry',
@@ -926,7 +926,7 @@ const phases = [
     '2–3 weeks',
     21,
     'Local',
-    'Verified local inference, routing evaluation, a 50-project GitHub search and star changes. Adapter Finder checked 6,810 filenames in five projects and replayed the results offline.',
+    'The Mac app runs from source. Adapter Finder checked 6,810 filenames in five projects and replayed the results offline. Next steps are a self-contained Mac installer and a Windows build. The browser demo works without an installer.',
   ],
   [
     'Cross-model transfer',
