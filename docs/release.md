@@ -6,7 +6,7 @@
 
 | Area | Delivered | Follow-up |
 | --- | --- | --- |
-| First impression | [README](../README.md) with purpose, terminal replay, live demo, film and three-command quickstart | Keep the replay and links in sync with the next release |
+| First impression | [README](../README.md) with two inline videos, live demo, terminal replay and three-command quickstart | Keep the replay and links in sync with the next release |
 | First use | The offline demo runs in a disposable store. The standalone HTML has recorded examples. | Test setup with independent users on clean machines |
 | Discovery | GitHub About includes a description, the demo address and nine topics | Check broken links with each release |
 | Adoption | [MIT license](../LICENSE), wheel metadata and [third-party inventory](third-party.md) | Review rights again before distributing any model files |
@@ -25,7 +25,7 @@ Topics include `lora`, `mlx`, `apple-silicon`, `local-llm`, `fine-tuning`, `mode
 
 ## Verify your downloads
 
-Download the ZIP, HTML, wheel and `SHA256SUMS.txt` from the [release](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1) into the same folder. On macOS run `shasum -a 256 -c SHA256SUMS.txt`. On Linux run `sha256sum -c SHA256SUMS.txt`. The film digest is shown separately beside its asset. Checksums detect changes to file contents. Use a trusted source for the expected digests.
+Download the ZIP, HTML, wheel and `SHA256SUMS.txt` from the [release](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1) into the same folder. On macOS run `shasum -a 256 -c SHA256SUMS.txt`. On Linux run `sha256sum -c SHA256SUMS.txt`. The [launch film](https://alidadfar09.github.io/RankSpool/film/) is hosted separately from the software downloads. Checksums detect changes to file contents. Use a trusted source for the expected digests.
 
 The [source builder](bundle.md) uses the current checkout. Use tag `v0.1.0rc1` for exact reproduction. The downloads preserve the candidate-era roadmap, while main and GitHub Pages include the launch update.
 

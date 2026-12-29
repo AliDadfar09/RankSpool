@@ -1,16 +1,25 @@
 # RankSpool
 
-RankSpool helps developers test LoRA adapters on local language models, compare answers and roll back to a known version.
+Test **LoRA adapters** on your local language model. Compare answers side by side and roll back without changing the original weights.
 
-[**Try Studio in your browser**](https://alidadfar09.github.io/RankSpool/) · [**Watch the 48-second film**](https://alidadfar09.github.io/RankSpool/film/) · [**Download the public beta**](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1)
+[**Try Studio in your browser ↗**](https://alidadfar09.github.io/RankSpool/) · [Run the 60-second demo](#try-it-in-60-seconds) · [Download the beta](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1)
 
-![Terminal replay of the offline demo verifying a sample adapter, installing it, activating it and restoring the original model](docs/assets/rankspool-demo.svg)
+https://github.com/user-attachments/assets/750b0801-1245-4a98-ba54-d4badbc9604a
 
-[Studio guide](docs/studio.md) · [Experiments and roadmap](PROGRESS.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+<details>
+<summary>Watch the full launch film · 48 seconds</summary>
+
+https://github.com/user-attachments/assets/a4244fac-808c-46f9-b0db-c87930a23c27
+
+Follow the cursor from GitHub Radar to the final rollback check. [Jump to a chapter or read the transcript](https://alidadfar09.github.io/RankSpool/film/).
+
+</details>
 
 ## Try it in 60 seconds
 
-You need Git and Python 3.11 or newer on macOS or Linux. The demo runs offline after cloning. No API key, model download or Python package installation is required.
+**In your browser** → Open [Studio](https://alidadfar09.github.io/RankSpool/) and choose **Playground → JSON**. The recorded prompt changes an order from eight mugs to four. Look closely at the item name. One answer says `mug` and the other says `mugs`. Which would pass your test?
+
+**On your machine** → Use Git and Python 3.11+ on macOS or Linux. The demo runs offline after cloning. You can skip the model download, API key and package installation.
 
 ```sh
 git clone --depth 1 --branch v0.1.0rc1 https://github.com/AliDadfar09/RankSpool.git
@@ -18,28 +27,35 @@ cd RankSpool
 python3 -m rankspool demo
 ```
 
-Already extracted the source ZIP? Run the last command from the folder containing this README.
+Look for `original model unchanged`. RankSpool verifies a tiny sample adapter, activates it in a temporary store and rolls back. Your own packages stay untouched. If you already downloaded the source ZIP, just run the last command in the extracted folder.
 
-The demo checks a tiny synthetic adapter against a sample model fingerprint. It installs and activates the package in a temporary store, rolls back and verifies the original files. Look for **original model unchanged**. It runs no inference and leaves your normal store alone.
+<details>
+<summary>See the expected terminal output</summary>
+
+![The offline demo verifies the package, activates sample@1.0.0, rolls back to the base model and confirms the original is unchanged.](docs/assets/rankspool-demo.svg)
+
+This checks the package lifecycle with synthetic tensors. To generate new answers, [set up a local model](docs/studio.md#run-the-cpu-demo).
+
+</details>
 
 ## Did the adapter help?
 
-On one Qwen3 4B test, three examples in the prompt beat our trained adapter by eight correct answers. RankSpool caught that gap and checked that every original response came back after rollback.
+**Three examples in the prompt beat our trained adapter by eight correct answers.** We asked Qwen3 4B to turn 48 synthetic calendar requests into JSON on an M2 Max. Here’s how often the entire object matched.
 
-| Qwen3 4B on an M2 Max | Exact calendar objects | Accuracy |
+| Configuration | Exact matches | Accuracy |
 | --- | ---: | ---: |
-| Original | 38 / 48 | 79.2% |
-| Three examples | **46 / 48** | **95.8%** |
+| Original model | 38 / 48 | 79.2% |
+| Three examples in the prompt | **46 / 48** | **95.8%** |
 | Trained adapter | 38 / 48 | 79.2% |
 | After rollback | 38 / 48 | 79.2% |
 
-These were 48 synthetic calendar requests. [Review individual predictions](results/native_calendar.json) or [reproduce the Metal run](examples/MLX.md). A different [CPU experiment](docs/studio.md#run-the-cpu-demo) tested a three-way classifier and found a gain from training. The two tasks use different scoring rules.
+Rollback reproduced **all 48 original replies** byte for byte, including the ten mistakes. [Inspect the answers](results/native_calendar.json) or [repeat the experiment](examples/MLX.md). Training helped on a [separate classification task](docs/studio.md#run-the-cpu-demo).
 
 ## Pick your next step
 
-| Goal | How to start |
+| I want to… | Start here |
 | --- | --- |
-| Explore Studio in your browser | Open the [live demo](https://alidadfar09.github.io/RankSpool/). For offline use, run `python3 -m examples.preview` and open `dist/RankSpool-Studio.html`. Try **Benchmarks** or **Adapter Finder → Examples**. |
+| Explore without installing anything | Open [Studio](https://alidadfar09.github.io/RankSpool/) and choose **Benchmarks** or **Adapter Finder → Examples**. For an offline copy, run `python3 -m examples.preview` and open `dist/RankSpool-Studio.html`. |
 | Run the Mac app | Double-click [Studio.command](Studio.command) with the Swift command line tools installed. See the [Mac setup](docs/studio.md#open-rankspool-studio) for optional local generation and training. |
 | Try an existing MLX adapter | [Package, verify, install and roll back](docs/studio.md#manage-a-package) using the exact local base model. |
 | Test routing on your own prompts | [Label up to 100 requests](docs/evaluation.md) and inspect missed routes and accidental activations. |
@@ -47,17 +63,22 @@ These were 48 synthetic calendar requests. [Review individual predictions](resul
 
 ## Find public adapters on GitHub
 
+Start with a saved collection, then inspect two public repositories for adapter files.
+
 ```sh
 python3 -m rankspool discover --offline
 python3 -m rankspool mine mamounyosef/commit-message-llm huggingface/peft
 ```
 
-The first command loads a saved collection. The second makes live GitHub API requests. It groups filenames by folder and links matches to the inspected commit. Up to five projects can be checked at once. Add `--offline` after a successful scan to replay it. [See the recorded comparison](results/github-inspections.json).
+The second command checks live GitHub filenames and links each match to the commit it inspected. Check up to five repositories at once. Add `--offline` to replay a successful scan or [browse a recorded comparison](results/github-inspections.json).
 
-A matching filename is a lead. Check the source, license and base model before using an adapter. The scanner downloads no weights and installs nothing. Studio’s browser preview replays recorded model answers. Live inference and training require [local snapshots and optional dependencies](docs/third-party.md).
+> [!TIP]
+> A filename is a clue. Check the source, license and base model before using an adapter. The scanner leaves weights on GitHub and installs nothing.
 
 ## Project status
 
-**0.1.0rc1** is a public beta. The downloads include source, a Python wheel and an offline browser demo. The native Mac app builds locally from source. The package manager keeps its own selection history and never changes LM Studio’s active model. See [release checks](docs/release.md) for verified platforms and outstanding work.
+**0.1.0rc1 · Public beta** includes source, a Python wheel and an offline Studio preview. The browser replays recorded answers. [Live inference and training](docs/third-party.md) use your own local models. RankSpool keeps a separate selection history and leaves LM Studio’s active model alone.
+
+[Studio guide](docs/studio.md) · [Roadmap](PROGRESS.md) · [Changelog](CHANGELOG.md) · [Release checks](docs/release.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 [Report a bug](https://github.com/AliDadfar09/RankSpool/issues/new) · [Report a security concern privately](SECURITY.md) · [Find a first issue](https://github.com/AliDadfar09/RankSpool/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
