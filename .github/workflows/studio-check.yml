@@ -1,27 +1,38 @@
-name: Studio browser check
+name: Check public beta without credentials
 on:
   push:
     branches: [launch/studio-check]
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  verify:
+  public:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 7
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Build the portable preview and replay the interface in Chrome
-        env:
-          STUDIO_HTML: dist/RankSpool-Studio.html
+      - name: Clone the public tag and run the README demo
         run: |
-          python3 -m examples.preview
-          npm install --no-audit --no-fund --ignore-scripts --no-save playwright-core@1.56.1
-          node capture.cjs
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: studio-check
-          path: frames/
-          if-no-files-found: error
-          retention-days: 3
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          git clone --depth 1 --branch v0.1.0rc1 https://github.com/AliDadfar09/RankSpool.git
+          cd RankSpool
+          test "$(git rev-parse HEAD)" = "e858b721b53c9ac860599915135f1ef560a824a7"
+          python3 -m rankspool demo | tee ../demo.txt
+          grep -Fi 'original model unchanged' ../demo.txt
+      - name: Download the release files and film as a visitor
+        run: |
+          set -euo pipefail
+          base=https://github.com/AliDadfar09/RankSpool/releases/download/v0.1.0rc1
+          for file in RankSpool-0.1.0rc1.zip RankSpool-Studio.html rankspool-0.1.0rc1-py3-none-any.whl SHA256SUMS.txt RankSpool-Launch.mp4; do
+            curl -fLsS --retry 3 --max-time 50 "$base/$file" -o "$file"
+          done
+          test "$(wc -l < SHA256SUMS.txt)" -eq 3
+          sha256sum -c SHA256SUMS.txt
+          echo 'f3df7d567338c3d8063bd2e178543cdb98d0ce247e847da4b66d54e3e5b09c71  RankSpool-Launch.mp4' | sha256sum -c -
+          python3 -m venv beta
+          beta/bin/python -m pip install --no-index --no-deps ./rankspool-*.whl
+          beta/bin/rankspool demo
+      - name: Check the deployed Studio preview and roadmap
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://alidadfar09.github.io/RankSpool/ -o index.html
+          grep -Fq 'Public beta 0.1.0rc1 shipped' index.html
+          echo '7cc7de6073ed83a9584dcf1aaff032f48bda469d1ac39756cbb2e69e91124e5b  index.html' | sha256sum -c -
