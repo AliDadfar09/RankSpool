@@ -1,8 +1,10 @@
 # RankSpool v0.1.0rc1 launch notes
 
-These are drafts for the maintainer. Check [release readiness](release.md) before sharing. Confirm the approved revision is accessible in a signed-out browser, test the command below in a fresh checkout and verify the [private reporting channel](../SECURITY.md). Keep private examples, local paths, keys and model files out of public material.
+The outreach text below is for the maintainer. The starter issues are already open. Check [release readiness](release.md) before sharing. Confirm the approved revision is accessible in a signed-out browser, test the command below in a fresh checkout and verify the [private reporting channel](../SECURITY.md). Keep private examples, local paths, keys and model files out of public material.
 
 ## A short demonstration
+
+The 21-second silent demo opens with the 4B benchmark question, animates the exact scores from the [recorded comparison](../results/native_calendar.json), replays the CLI output and closes with the project URL. Use it for a short introduction. For an interactive walkthrough, follow the steps below.
 
 1. Ask which adapter is active and how to undo the last change. From the checkout, run `python3 -m rankspool demo`. Follow a real installation, activation and rollback with synthetic tensors. No model download is needed.
 2. Open [Studio](studio.md) and choose **Benchmarks**. Compare the original, three-example prompt and trained adapter in the [Qwen3 4B calendar run](../examples/MLX.md#measured-results-on-29-december). The 48 synthetic requests yielded 38, 46 and 38 correct JSON objects respectively. All 48 original responses returned byte for byte after rollback.
@@ -12,9 +14,11 @@ The calendar result covers one local MLX run on an M2 Max. The small offline dem
 
 ## Four good first issues
 
-Search for existing issues before posting these separately. Use the `good first issue` label, link the relevant code and include the acceptance checks below. All four can be tested without downloading model weights.
+Opened on 29 December with the `good first issue` label. Follow the issue links below for current status. All four can be tested without downloading model weights.
 
 ### 1. Add JSON output to the local package list
+
+[View issue #1](https://github.com/AliDadfar09/RankSpool/issues/1)
 
 Scripts currently have to parse the star marking an active package. Add an opt-in `list --json` mode in [CLI `parser` and `execute`](../rankspool/cli.py) using [`Store.installed`](../rankspool/store.py).
 
@@ -23,6 +27,8 @@ Scripts currently have to parse the star marking an active package. Add an opt-i
 
 ### 2. Jump straight to routing mistakes
 
+[View issue #2](https://github.com/AliDadfar09/RankSpool/issues/2)
+
 A 96-request run makes missed decisions hard to find. Add a **Misses only** toggle to [`results` in the evaluation screen](../rankspool/ui/evaluation.js).
 
 - [ ] Filter rendered decisions in memory. Keep the original line numbers, full-batch totals and exact math scores unchanged.
@@ -30,12 +36,16 @@ A 96-request run makes missed decisions hard to find. Add a **Misses only** togg
 
 ### 3. Clear a stale Radar filter in one click
 
+[View issue #3](https://github.com/AliDadfar09/RankSpool/issues/3)
+
 Combining a topic and a text filter can leave an empty grid. Add **Clear filters** to [`discover` and `results`](../rankspool/ui/studio.js) when a filter is active.
 
 - [ ] Reset the text input and selected topic together in both Radar and Saved. Preserve the GitHub query, bookmarks, layout and sort order.
 - [ ] Use [Studio tests](../tests/studio.test.cjs) to recover from an empty grid without a network request. Confirm **Check first 5** follows the restored list.
 
 ### 4. Explain why an offline registry fetch failed
+
+[View issue #4](https://github.com/AliDadfar09/RankSpool/issues/4)
 
 Readers can have an index cached while the package itself is missing. Add a troubleshooting table to [the registry guide](registry.md). Compare [`Client._index` and `Client.fetch`](../rankspool/registry.py) with the [registry tests](../tests/test_registry.py).
 

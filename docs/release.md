@@ -16,6 +16,10 @@
 
 The nine topics are `lora`, `mlx`, `apple-silicon`, `local-llm`, `fine-tuning`, `model-evaluation`, `python`, `macos` and `peft`.
 
+## Hosted checks on 29 December
+
+[Core checks on a6f68e5](https://github.com/AliDadfar09/RankSpool/actions/runs/52456401561) passed all three jobs. Both Linux runners passed the network loopback test. The local model run covered the optional cases that hosted CI skipped. All 225 distinct Python tests passed in at least one environment. The [four starter issues](https://github.com/AliDadfar09/RankSpool/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) were opened and labelled. The [candidate branch](https://github.com/AliDadfar09/RankSpool/tree/release/v0.1.0rc1) is separate from main.
+
 ## Verification and distribution
 
 1. Review the [progress log](../PROGRESS.md) and [Actions runs](https://github.com/AliDadfar09/RankSpool/actions) for the exact candidate commit. The [read-only workflow](../.github/workflows/ci.yml) checks Linux on Python 3.11 and 3.14, rebuilds the archive, exercises the wheel outside the tree and builds the native bridge on macOS. It never publishes a release.

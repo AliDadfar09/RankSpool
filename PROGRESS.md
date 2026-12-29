@@ -4,7 +4,7 @@
 
 [GitHub release checklist](docs/release.md) · [Quickstart](README.md#try-it-in-60-seconds) · [Changelog](CHANGELOG.md)
 
-The first source candidate includes an offline package demo, a standalone Studio preview, a shorter README, MIT licensing and contribution guides. The local model suite passed 224 tests with one loopback skip. All 27 JavaScript tests passed. See the [release timeline](#release-timeline) for evidence and remaining decisions.
+The first source candidate includes an offline package demo, a standalone Studio preview, a shorter README, MIT licensing and contribution guides. The local model suite passed 224 tests with one loopback skip. [Hosted CI](https://github.com/AliDadfar09/RankSpool/actions/runs/52456401561) passed the loopback test and all three jobs. All 27 JavaScript tests passed. See the [release timeline](#release-timeline) for evidence and remaining decisions.
 
 RankSpool packages small learned changes to a local AI model. It tests whether those changes work together and switches packages without rewriting the original model.
 
@@ -95,6 +95,7 @@ The Roadmap view in Studio shows these original ranges. The estimates describe t
 | 29 December · Mac app and discovery | Completed locally | Studio, live GitHub scan, signed loopback registry and [recorded GPU comparison](results/native_calendar.json) |
 | 29 December · First-use experience | Completed locally | [Terminal replay](docs/assets/rankspool-demo.svg), isolated CLI demo, [browser preview builder](examples/preview.py) and [setup guide](docs/studio.md) |
 | 29 December · Release preparation | Candidate | MIT, nine GitHub topics, [four starter tasks](docs/launch.md#four-good-first-issues), dependency inventory and test matrix |
+| 29 December · GitHub verification | Passed | [Linux 3.11 and 3.14, native Mac build](https://github.com/AliDadfar09/RankSpool/actions/runs/52456401561). [Four beginner issues](docs/launch.md#four-good-first-issues) opened and labelled |
 | Review candidate | Before merging | Check the exact [Actions run](https://github.com/AliDadfar09/RankSpool/actions), review the files and confirm the private reporting channel |
 | Launch | Pending release decision | Approve visibility, tag the tested commit, attach the ZIP, checksum and HTML preview, then test public access |
 | After launch | Planned | Triage early reports within one working day and review the [feedback plan](docs/launch.md#responding-to-feedback) weekly |
@@ -315,6 +316,19 @@ A fresh Qwen3 0.6B CPU run reproduced 24/48 for the original calendar classifier
 The model-enabled Python suite ran 225 tests in 90.56 seconds. All 224 runnable tests passed. The restricted shell skipped one TCP listener test. The separate Studio registry check and the socket-pair test cover that workflow. All 27 interface tests passed. The [demo](rankspool/demo.py) now fails if the original selection or model identity changes during rollback. Both CLI inference and the MLX experiment reject snapshots that request custom model or tokenizer modules.
 
 The [release checklist](docs/release.md) records publication prerequisites. The [source builder](examples/bundle.py) includes 170 named files. The [21-second launch clip outline](docs/launch.md#a-short-demonstration) uses the measured calendar scores and isolated CLI demo. No independent user trial is claimed.
+
+### 29 December · Private GitHub validation
+
+[Actions run 52456401561](https://github.com/AliDadfar09/RankSpool/actions/runs/52456401561) passed on the release branch. The original main branch was left unchanged. The new description and nine topics were verified in GitHub. Each of [issues #1](https://github.com/AliDadfar09/RankSpool/issues/1), [#2](https://github.com/AliDadfar09/RankSpool/issues/2), [#3](https://github.com/AliDadfar09/RankSpool/issues/3) and [#4](https://github.com/AliDadfar09/RankSpool/issues/4) has the `good first issue` label.
+
+| Environment | Observed result |
+| --- | --- |
+| Mac with local CPU models, Python 3.11 | 224 Python passes, one loopback skip, 27 interface passes |
+| Linux, Python 3.11 and 3.14 | Each passed 206 Python tests including the network check and all 27 interface tests. Each skipped 19 optional model checks |
+| Hosted macOS, Python 3.12 | Clean source extraction, signature verification and a native equation returning 8 succeeded |
+| Local clean copies, Python 3.12 and 3.15 | Each passed 205 Python tests with 20 optional or sandbox skips. The source ZIP, terminal replay and portable preview were byte-identical on rebuild |
+
+These runs overlap. Count 225 distinct Python tests and 27 interface tests. Public visibility, the release tag and outreach are still pending.
 
 ## How to maintain this document
 

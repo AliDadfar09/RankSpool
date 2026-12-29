@@ -912,7 +912,7 @@ const phases = [
     '4–7 days',
     7,
     'Candidate',
-    '0.1.0rc1 includes an MIT license, an offline demo, contributor guides, a portable browser preview and a reproducible source ZIP. Public release awaits review.',
+    '0.1.0rc1 passed Linux and macOS CI. The MIT license, offline demo, portable preview and reproducible ZIP are ready. Four beginner issues are open. Public release awaits review.',
   ],
   [
     'Package registry',
