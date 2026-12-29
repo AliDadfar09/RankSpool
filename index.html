@@ -1,0 +1,3444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-cDFq9C6WAOet34vFjMr82GTQdQB6dsKDpXeRUPwaeaQ=' 'sha256-6D/54bymkkWEBtybJ6SZj04JHJZCZzNHAp10rvojmec=' 'sha256-03afiqxQCs2soT3lDXv9lGdHUT4hYLUk9kiFOi+i0DI=' 'sha256-Y8HWxIqGX7FFxS3mnuny5C3we/yCnHovZkVj8mF+BV0=' 'sha256-DKZV30Xsp7Vfgtnswl2MN6n+IE+vpBjgEsY99JAopQ0=' 'sha256-XxlUWomkBn6Nft/6EGt4O1TCirq7cBHNtXL1D3qAZuo='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com" />
+    <title>RankSpool</title>
+    <style>:root {
+  color-scheme: dark;
+  --bg: #101113;
+  --side: #151618;
+  --card: #191a1d;
+  --hover: #202126;
+  --line: #2b2d32;
+  --ink: #f3f3f4;
+  --muted: #a0a2ab;
+  --orange: #ff935d;
+  --mint: #65d6a0;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+select,
+textarea,
+.button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  padding: 9px 13px;
+  min-width: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 550;
+  white-space: nowrap;
+}
+button,
+select,
+.button {
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+  cursor: pointer;
+}
+button:hover,
+select:hover,
+.button:hover {
+  background: var(--hover);
+  border-color: #44464b;
+}
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+button.primary,
+.primary.button {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #26140a;
+  font-weight: 650;
+}
+button.primary:hover,
+.primary.button:hover {
+  background: #ffad80;
+}
+.ghost {
+  border: 0;
+  background: none;
+  padding: 8px;
+  color: var(--muted);
+}
+.ghost:hover,
+.ghost.selected {
+  color: var(--orange);
+}
+.icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  vertical-align: middle;
+}
+small,
+.muted,
+.desc {
+  color: var(--muted);
+}
+small {
+  display: block;
+  font-size: 12px;
+}
+aside {
+  background: var(--side);
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 218px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+  gap: 10px;
+  padding: 26px 22px 17px;
+}
+nav {
+  padding: 0 13px;
+  flex: 1;
+  overflow: auto;
+}
+nav button {
+  width: 100%;
+  border: 0;
+  justify-content: flex-start;
+  gap: 12px;
+  color: #b3b4be;
+  background: none;
+  padding: 10px 12px;
+  margin: 2px 0;
+}
+nav h2,
+.eyebrow {
+  color: #91939e;
+  font: 550 10.5px/1.4 var(--mono);
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+}
+nav h2 {
+  margin: 27px 12px 9px;
+}
+nav [aria-current='page'] {
+  color: #ffa775;
+  background: #34241f;
+}
+nav .count {
+  margin-left: auto;
+  font: 11px var(--mono);
+  background: #ffffff0d;
+  border-radius: 5px;
+  padding: 3px 6px;
+}
+.bottom {
+  margin: 16px 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px 4px 6px;
+  font-size: 13px;
+}
+.bottom div,
+.truncate {
+  min-width: 0;
+}
+.bottom small,
+.truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dot {
+  display: inline-block;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--mint);
+  margin-top: 6px;
+  flex: none;
+}
+main {
+  margin-left: 218px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 0 clamp(20px, 3vw, 52px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 61px;
+  color: var(--muted);
+  font-size: 13px;
+}
+header strong {
+  font-weight: 550;
+  color: #dcdde0;
+}
+header .icon {
+  margin: 0 9px;
+  width: 13px;
+}
+#meta {
+  font: 12px var(--mono);
+}
+#page {
+  padding: 32px clamp(20px, 3vw, 52px) 60px;
+  max-width: 1550px;
+  margin: auto;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(27px, 2.6vw, 36px);
+  letter-spacing: -1.35px;
+  line-height: 1.2;
+  font-weight: 650;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  font-weight: 600;
+}
+h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.desc {
+  margin-top: 8px;
+  line-height: 1.6;
+}
+.lead {
+  margin: 4px 0 26px;
+}
+.hero {
+  position: relative;
+  border: 1px solid #39302c;
+  background: linear-gradient(110deg, #1b1a1c 30%, #211a18 80%, #291c17);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 28px 31px;
+  margin-bottom: 27px;
+}
+.hero canvas {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 49%;
+  pointer-events: none;
+}
+.hero > *:not(canvas) {
+  position: relative;
+}
+.hero .desc {
+  color: #bcb9bc;
+}
+.hero form {
+  width: min(600px, 77%);
+  margin-top: 22px;
+  display: flex;
+  gap: 9px;
+}
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.search > .icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+.search input {
+  background: #121315;
+  width: 100%;
+  padding: 11px 12px 11px 42px;
+  border-color: #37373b;
+}
+.hero form input {
+  background: #101113ee;
+  font: 13px/22px var(--mono);
+}
+.flex,
+.toolbar,
+.between,
+.actions,
+.tabs,
+.metrics {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.between,
+.toolbar {
+  justify-content: space-between;
+}
+.toolbar,
+.actions,
+.tabs {
+  flex-wrap: wrap;
+}
+.toolbar {
+  margin-bottom: 16px;
+}
+.toolbar input,
+.toolbar select,
+.toolbar button,
+.toolbar .button,
+.actions button,
+.actions .button {
+  font-size: 13px;
+  padding: 8px 11px;
+}
+.toolbar .search input {
+  padding-left: 38px;
+  min-width: 140px;
+}
+.toolbar .search {
+  max-width: 230px;
+}
+.actions {
+  gap: 8px;
+}
+.tabs {
+  gap: 4px;
+  background: #111214;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 3px;
+  width: fit-content;
+}
+.tabs button {
+  font-size: 13px;
+  background: none;
+  color: var(--muted);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.tabs [aria-pressed='true'] {
+  background: #2b2c31;
+  color: var(--ink);
+  box-shadow: 0 1px 3px #0003;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.panel,
+.card {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 13px;
+  min-width: 0;
+}
+.panel {
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 19px;
+  position: relative;
+  transition:
+    border-color 0.18s,
+    background 0.18s;
+}
+.card:hover {
+  border-color: #49494e;
+  background: #1d1e21;
+}
+.card h3 {
+  font-size: 16px;
+  letter-spacing: -0.25px;
+}
+.card .name {
+  background: none;
+  display: block;
+  padding: 0;
+  max-width: 100%;
+  text-align: left;
+  border: none;
+}
+.name:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+.card .ghost {
+  position: relative;
+  margin-right: -6px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  font: 700 18px var(--mono);
+  color: var(--color);
+  background: color-mix(in srgb, var(--color) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color) 18%, transparent);
+}
+.card .desc {
+  font-size: 13.5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.55;
+  height: 42px;
+  margin: 0;
+  color: #b8bac3;
+  overflow-wrap: anywhere;
+}
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tag,
+.badge {
+  font: 12px/1.5 var(--mono);
+  background: #ffffff0a;
+  color: #bfc0cc;
+  border-radius: 5px;
+  padding: 3px 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.badge {
+  color: var(--orange);
+  background: #ff935d14;
+}
+.tag.good,
+.good {
+  color: var(--mint);
+}
+.card .tags {
+  height: 24px;
+  overflow: hidden;
+}
+.metrics {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  gap: 16px;
+  color: #c3c5cc;
+  font: 12px/1.4 var(--mono);
+}
+.metrics span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.metrics .icon {
+  width: 15px;
+  height: 15px;
+  color: #999da9;
+}
+.metrics span:first-child .icon {
+  color: #ffc16d;
+}
+.metrics span:last-child {
+  margin-left: auto;
+}
+.language {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #689ed6;
+}
+.list {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.list .card {
+  display: grid;
+  grid-template-columns: minmax(155px, 1fr) minmax(160px, 1.4fr) minmax(180px, 1fr);
+  align-items: center;
+  padding: 14px 18px;
+  gap: 22px;
+}
+.list .tags {
+  display: none;
+}
+.list .metrics {
+  padding: 0;
+  border: 0;
+  margin: auto 0;
+}
+.empty {
+  padding: 34px 16px;
+  text-align: center;
+  grid-column: 1/-1;
+  color: var(--muted);
+}
+.foot {
+  font-size: 12px;
+  margin: 18px 0;
+  color: var(--muted);
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.line {
+  height: 1px;
+  background: var(--line);
+  margin: 20px 0;
+}
+.row {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+  gap: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.row:last-child {
+  padding-bottom: 0;
+}
+.row .actions {
+  margin-left: auto;
+}
+.panel > h2,
+.panel > .between:first-child {
+  margin-bottom: 16px;
+}
+.panel p {
+  margin-bottom: 16px;
+}
+.panel p:last-child {
+  margin-bottom: 0;
+}
+textarea {
+  width: 100%;
+  display: block;
+  resize: vertical;
+  margin: 14px 0;
+  min-height: 112px;
+  background: var(--bg);
+  padding: 15px;
+  font-size: 16px;
+}
+pre,
+code {
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: #121315;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 15px 0 0;
+}
+dialog {
+  color: var(--ink);
+  background: #1b1c20;
+  border: 1px solid #41434a;
+  border-radius: 16px;
+  width: min(510px, 95%);
+  padding: 26px;
+  box-shadow: 0 24px 96px #0007;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #060709a8;
+  backdrop-filter: blur(4px);
+}
+dialog h2 {
+  font-size: 23px;
+}
+dialog .tags,
+dialog .desc {
+  margin: 18px 0;
+}
+dialog .metrics {
+  margin: 20px 0;
+}
+dialog .actions {
+  justify-content: flex-end;
+}
+#notice {
+  position: fixed;
+  bottom: 20px;
+  right: 22px;
+  padding: 14px 19px;
+  border-radius: 10px;
+  background: #303137;
+  color: white;
+  box-shadow: 0 6px 30px #0006;
+  max-width: min(450px, 85%);
+  overflow-wrap: anywhere;
+  z-index: 10;
+}
+.chartrow {
+  display: grid;
+  grid-template-columns: 145px 1fr 76px;
+  gap: 15px;
+  align-items: center;
+  margin: 20px 0;
+  font-size: 13px;
+}
+.bar {
+  border-radius: 4px;
+  background: #26282c;
+  overflow: hidden;
+  height: 19px;
+}
+.bar b {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+  border-radius: 4px;
+}
+.bar.base b {
+  background: #808999;
+}
+.chartrow code {
+  text-align: right;
+}
+.phase {
+  display: grid;
+  grid-template-columns: 30px minmax(125px, 1fr) minmax(175px, 1fr) 118px;
+  align-items: center;
+  gap: 13px;
+  cursor: pointer;
+}
+.phase .bar {
+  height: 10px;
+}
+.phase .bar b {
+  background: #8a9cb8;
+}
+.phase .bar.done b {
+  background: var(--mint);
+}
+.phase code {
+  text-align: right;
+  font-size: 12px;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+details p {
+  padding: 9px 32px 0;
+  color: var(--muted);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+@media (max-width: 1190px) {
+  .grid:not(.list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .list .metrics span:last-child {
+    display: none;
+  }
+}
+@media (max-width: 950px) {
+  aside {
+    width: 183px;
+  }
+  main {
+    margin-left: 183px;
+  }
+  .hero form {
+    width: 95%;
+  }
+  .list .card {
+    grid-template-columns: 1fr 1fr;
+  }
+  .list .desc {
+    display: none;
+  }
+  .cols {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .phase {
+    grid-template-columns: 26px 1fr 120px;
+  }
+  .phase .bar {
+    display: none;
+  }
+  .toolbar .search {
+    max-width: 180px;
+  }
+  .card {
+    padding: 15px;
+  }
+  .metrics {
+    gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  aside {
+    width: auto;
+    position: static;
+    flex-direction: column;
+  }
+  .brand {
+    padding: 14px 18px 7px;
+  }
+  .bottom,
+  nav h2,
+  header {
+    display: none;
+  }
+  nav {
+    display: flex;
+    padding-bottom: 6px;
+  }
+  nav button {
+    width: auto;
+    padding: 9px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  main {
+    margin: 0;
+  }
+  #page {
+    padding: 16px;
+  }
+  .hero {
+    padding: 20px;
+  }
+  .hero form {
+    width: 100%;
+  }
+  .hero canvas {
+    opacity: 0.45;
+  }
+  .hero .desc {
+    max-width: 85%;
+  }
+  .panel {
+    padding: 17px;
+  }
+  .chartrow {
+    grid-template-columns: 104px 1fr 65px;
+    gap: 10px;
+  }
+}
+@media (max-width: 540px) {
+  .grid:not(.list) {
+    grid-template-columns: 1fr;
+  }
+  .hero form {
+    flex-direction: column;
+  }
+  .list .metrics {
+    gap: 6px;
+    justify-content: end;
+  }
+  .list .card {
+    padding: 12px;
+    grid-template-columns: 1fr 85px;
+    gap: 5px;
+  }
+  .list .avatar,
+  .list .metrics span:nth-child(2) {
+    display: none;
+  }
+  .list .metrics span:first-child {
+    margin: 0;
+  }
+  .phase {
+    grid-template-columns: 20px 1fr 85px;
+  }
+  .toolbar .actions {
+    width: 100%;
+  }
+  .toolbar .search {
+    max-width: none;
+  }
+  .panel > .between {
+    flex-wrap: wrap;
+  }
+  .row .actions {
+    margin: 0;
+  }
+  .phase code {
+    font-size: 11px;
+  }
+}
+#topics:not(:empty) {
+  gap: 7px;
+  margin-bottom: 18px;
+}
+#topics .eyebrow {
+  font-size: 10px;
+  margin-right: 5px;
+}
+#topics button {
+  font-size: 12px;
+  font-weight: 450;
+  color: #c4c6d0;
+  border-radius: 16px;
+  padding: 4px 9px;
+}
+#topics button[aria-pressed='true'] {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+#topics small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.metrics {
+  flex-wrap: wrap;
+}
+.card .metrics {
+  gap: 8px;
+}
+.metrics span:last-child {
+  overflow: hidden;
+  max-width: 42%;
+  white-space: nowrap;
+}
+h3,
+.row code {
+  overflow-wrap: anywhere;
+}
+.tree {
+  padding: 14px;
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.tree small,
+.job small,
+.tree h3,
+.tree p,
+pre + small {
+  margin-top: 8px;
+}
+.tree .between h3,
+.tree p {
+  margin: 0;
+}
+.tree .between {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.tree a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tree a .icon {
+  width: 13px;
+  height: 13px;
+}
+.matches {
+  max-height: 180px;
+  overflow: auto;
+  margin: 10px 0;
+}
+.match {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 13px;
+}
+.warn {
+  color: var(--orange);
+}
+.exact {
+  font-size: 22px;
+}
+#local-tests {
+  margin-top: 26px;
+}
+.test-name {
+  flex: 1 1 290px;
+}
+.job {
+  width: 100%;
+  overflow-wrap: anywhere;
+  font: 12px/1.6 var(--mono);
+}
+.job .tags:not(:empty) {
+  margin: 8px 0;
+}
+.calendar-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 266px), 1fr));
+  gap: 14px;
+}
+.calendar-results pre {
+  min-height: 145px;
+}
+#check-result:not(:empty) {
+  margin-top: 15px;
+}
+.duration {
+  display: flex;
+  height: 16px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 20px 0 12px;
+}
+.legend {
+  display: flex;
+  gap: 8px 18px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.legend strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.finder-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.finder-row #topics:not(:empty) {
+  margin-bottom: 0;
+}
+.finder-row #to-finder {
+  margin-left: auto;
+}
+.finder-counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 14px 0 20px;
+}
+.finder-counts > div {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+}
+.finder-counts strong {
+  font-size: 25px;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+}
+.finder-counts > div:nth-child(3) strong {
+  color: var(--orange);
+}
+#finder-input,
+#finder-json,
+#eval-cases {
+  font: 13px/1.6 var(--mono);
+}
+#finder-input {
+  min-height: 84px;
+}
+#finder-json {
+  min-height: 220px;
+}
+#finder-output > .between {
+  margin: 26px 0 0;
+}
+#finder-status:not(:empty),
+#eval-status:not(:empty) {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.repo-result {
+  overflow-wrap: anywhere;
+}
+.repo-result .between {
+  margin-bottom: 6px !important;
+}
+.repo-result .revision {
+  font: 12px var(--mono);
+  color: var(--orange);
+  white-space: nowrap;
+}
+.repo-result .icon {
+  width: 14px;
+  height: 14px;
+}
+.repo-result a:hover {
+  text-decoration: underline;
+}
+.repo-result .match {
+  padding-bottom: 0;
+}
+.repo-result .match small {
+  margin-top: 6px;
+}
+.repo-result .matches {
+  margin: 14px 0 0;
+}
+.empty-weights {
+  color: #c8c9d2;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.eval-add input {
+  flex: 1 1 230px;
+}
+.eval-add {
+  margin: 14px 0;
+}
+.eval-score {
+  font-size: 24px;
+  letter-spacing: -0.6px;
+}
+.eval-prompt {
+  flex: 1 1 270px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+@media (max-width: 950px) {
+  .finder-counts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .panel > .between {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 761px) and (max-height: 765px) {
+  nav h2 {
+    margin-top: 13px;
+  }
+  nav button {
+    padding: 8px 11px;
+  }
+  .brand {
+    padding: 18px 22px 12px;
+  }
+}
+#eval-sample[hidden] {
+  display: none;
+}
+</style>
+    
+    
+    
+    
+    
+    
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+          <g fill="none" stroke="#ff935d" stroke-width="3.2" transform="rotate(-24 18 18)">
+            <ellipse cx="18" cy="10" rx="13" ry="5" />
+            <path d="M5 16q13 10 26 0M5 22q13 10 26 0M5 28q13 10 26 0" stroke-linecap="round" />
+          </g></svg
+        >RankSpool
+      </div>
+      <nav aria-label="Main navigation"></nav>
+      <div class="bottom">
+        <span class="dot"></span>
+        <div>
+          <strong id="status">Browser preview</strong><small id="model">Offline collection</small>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header><span id="crumb"></span><span id="meta"></span></header>
+      <div id="page"></div>
+    </main>
+    <dialog aria-labelledby="title"></dialog>
+    <div id="notice" role="status" hidden></div>
+    <script>// Public GitHub repository search, with rounded counts from each repository page.
+window.snapshot = {
+  "query": "topic:lora language:Python",
+  "snapshot": true,
+  "as_of": "2026-12-29",
+  "items": [
+    {
+      "name": "hiyouga/LlamaFactory",
+      "description": "Train and evaluate language and vision models through a shared interface.",
+      "language": "Python",
+      "stars": 76700,
+      "forks": 9500,
+      "license": "Apache-2.0",
+      "topics": [
+        "agent",
+        "ai",
+        "deepseek",
+        "fine-tuning",
+        "gemma",
+        "gpt",
+        "instruction-tuning",
+        "large-language-models",
+        "llama",
+        "llama3",
+        "llm",
+        "lora",
+        "moe",
+        "nlp",
+        "peft",
+        "qlora",
+        "quantization",
+        "qwen",
+        "rlhf",
+        "transformers"
+      ]
+    },
+    {
+      "name": "labmlai/annotated_deep_learning_paper_implementations",
+      "description": "Annotated deep learning algorithms and implementation notes.",
+      "language": "Python",
+      "stars": 67900,
+      "forks": 6800,
+      "license": "MIT",
+      "topics": [
+        "attention",
+        "deep-learning",
+        "deep-learning-tutorial",
+        "gan",
+        "literate-programming",
+        "lora",
+        "machine-learning",
+        "neural-networks",
+        "optimizers",
+        "pytorch",
+        "reinforcement-learning",
+        "transformer",
+        "transformers"
+      ]
+    },
+    {
+      "name": "huggingface/peft",
+      "description": "Parameter-efficient adaptation tools for Transformers.",
+      "language": "Python",
+      "stars": 22100,
+      "forks": 2800,
+      "license": "Apache-2.0",
+      "topics": [
+        "adapter",
+        "diffusion",
+        "fine-tuning",
+        "llm",
+        "lora",
+        "parameter-efficient-learning",
+        "peft",
+        "python",
+        "pytorch",
+        "transformers"
+      ]
+    },
+    {
+      "name": "ymcui/Chinese-LLaMA-Alpaca",
+      "description": "Chinese LLaMA and Alpaca training and inference.",
+      "language": "Python",
+      "stars": 18900,
+      "forks": 1800,
+      "license": "Apache-2.0",
+      "topics": [
+        "alpaca",
+        "alpaca-2",
+        "large-language-models",
+        "llama",
+        "llama-2",
+        "llm",
+        "lora",
+        "nlp",
+        "plm",
+        "pre-trained-language-models",
+        "quantization"
+      ]
+    },
+    {
+      "name": "modelscope/ms-swift",
+      "description": "Training, evaluation and deployment for language and multimodal models.",
+      "language": "Python",
+      "stars": 16400,
+      "forks": 1900,
+      "license": "Apache-2.0",
+      "topics": [
+        "auto-research",
+        "deepseek",
+        "embedding",
+        "glm",
+        "grpo",
+        "jev",
+        "llm",
+        "lora",
+        "megatron",
+        "moe",
+        "multimodal",
+        "muse-glimmer",
+        "opd",
+        "peft",
+        "qwen",
+        "reranker",
+        "sft",
+        "tinker"
+      ]
+    },
+    {
+      "name": "microsoft/LoRA",
+      "description": "Reference implementation of low-rank adaptation for language models.",
+      "language": "Python",
+      "stars": 14000,
+      "forks": 937,
+      "license": "MIT",
+      "topics": [
+        "adaptation",
+        "deberta",
+        "deep-learning",
+        "gpt-2",
+        "gpt-3",
+        "language-model",
+        "lora",
+        "low-rank",
+        "pytorch",
+        "roberta"
+      ]
+    },
+    {
+      "name": "MakazhanAlpamys/Soup",
+      "description": "Configuration-driven fine-tuning with layer streaming.",
+      "language": "Python",
+      "stars": 11400,
+      "forks": 1900,
+      "license": "Apache-2.0",
+      "topics": [
+        "cli",
+        "consumer-gpu",
+        "dpo",
+        "fine-tuning",
+        "gguf",
+        "huggingface",
+        "llm",
+        "llmops",
+        "local-ai",
+        "local-llm",
+        "lora",
+        "low-vram",
+        "machine-learning",
+        "ollama",
+        "peft",
+        "python",
+        "pytorch",
+        "qlora",
+        "sft",
+        "transformers"
+      ]
+    },
+    {
+      "name": "OpenPipe/ART",
+      "description": "Reinforcement learning for agents that solve multi-step tasks.",
+      "language": "Python",
+      "stars": 11000,
+      "forks": 1000,
+      "license": "Apache-2.0",
+      "topics": [
+        "agent",
+        "agentic-ai",
+        "grpo",
+        "llms",
+        "lora",
+        "qwen",
+        "qwen3",
+        "reinforcement-learning",
+        "rl"
+      ]
+    },
+    {
+      "name": "oumi-ai/oumi",
+      "description": "Train and evaluate open language models.",
+      "language": "Python",
+      "stars": 9500,
+      "forks": 817,
+      "license": "Apache-2.0",
+      "topics": [
+        "agentic-ai",
+        "dpo",
+        "fine-tuning",
+        "gemma",
+        "gpt-oss",
+        "grpo",
+        "inference",
+        "llama",
+        "llm",
+        "llm-as-a-judge",
+        "llm-evaluation",
+        "llms",
+        "lora",
+        "pytorch",
+        "qwen",
+        "reinforcement-learning",
+        "sft",
+        "synthetic-data",
+        "tool-calling",
+        "vlm"
+      ]
+    },
+    {
+      "name": "yangjianxin1/Firefly",
+      "description": "Fine-tuning workflows for large language models.",
+      "language": "Python",
+      "stars": 6600,
+      "forks": 580,
+      "license": null,
+      "topics": [
+        "alpaca",
+        "aquila",
+        "baichuan",
+        "chatglm",
+        "gemma",
+        "gpt",
+        "internlm",
+        "llama",
+        "llama2",
+        "llama3",
+        "llm",
+        "lora",
+        "minicpm",
+        "mistral",
+        "mixtral",
+        "peft",
+        "qlora",
+        "qwen",
+        "qwen2",
+        "zephyr"
+      ]
+    },
+    {
+      "name": "Akegarasu/lora-scripts",
+      "description": "Scripts and graphical tools for training diffusion adapters.",
+      "language": "Python",
+      "stars": 6300,
+      "forks": 690,
+      "license": "AGPL-3.0",
+      "topics": [
+        "dreambooth",
+        "finetune",
+        "lora",
+        "stable-diffusion"
+      ]
+    },
+    {
+      "name": "beautifulrem/forge-neo-remi",
+      "description": "Local image generation workspace with support for LoRA.",
+      "language": "Python",
+      "stars": 5500,
+      "forks": 105,
+      "license": "AGPL-3.0",
+      "topics": [
+        "anima",
+        "anime",
+        "controlnet",
+        "diffusion-models",
+        "fastapi",
+        "flux",
+        "forge",
+        "forge-neo",
+        "generative-ai",
+        "gguf",
+        "image-generation",
+        "lora",
+        "qwen-image",
+        "react",
+        "sdxl",
+        "stable-diffusion",
+        "stable-diffusion-webui",
+        "stable-diffusion-webui-forge",
+        "text-to-image",
+        "webui"
+      ]
+    },
+    {
+      "name": "nunchux-ai/nunchaku",
+      "description": "Low-bit inference for diffusion models.",
+      "language": "Python",
+      "stars": 4000,
+      "forks": 293,
+      "license": "Apache-2.0",
+      "topics": [
+        "comfyui",
+        "diffusion-models",
+        "flux",
+        "genai",
+        "iclr",
+        "iclr2025",
+        "lora",
+        "mlsys",
+        "quantization"
+      ]
+    },
+    {
+      "name": "aiming-lab/MetaClaw",
+      "description": "Agent learning from conversations and feedback.",
+      "language": "Python",
+      "stars": 3500,
+      "forks": 452,
+      "license": "MIT",
+      "topics": [
+        "agent",
+        "ai-agent",
+        "continual-learning",
+        "fine-tuning",
+        "llm",
+        "lora",
+        "meta-learning",
+        "metaclaw",
+        "online-learning",
+        "openclaw",
+        "reinforcement-learning",
+        "skill-learning",
+        "tinker"
+      ]
+    },
+    {
+      "name": "Nerogar/OneTrainer",
+      "description": "Desktop training tools for diffusion models.",
+      "language": "Python",
+      "stars": 3300,
+      "forks": 346,
+      "license": "AGPL-3.0",
+      "topics": [
+        "fine-tuning",
+        "image-model-training",
+        "lora",
+        "training"
+      ]
+    }
+  ]
+};
+</script>
+    <script>// Four CPU comparisons from the local Qwen3 0.6B run, 29 December 2026.
+window.recordings = [
+  {
+    "prompt": "52 - 3 * (7 + 8)",
+    "skill": [
+      "-1",
+      false
+    ],
+    "name": "math-core@0.3.0",
+    "task": "math",
+    "reason": "Recognized arithmetic or a linear equation",
+    "exact": "7",
+    "base": [
+      "52 - 3 * (7 + 8)",
+      true
+    ]
+  },
+  {
+    "prompt": "Write Python solve(x) for x times 3 plus 5.",
+    "skill": [
+      "def solve(x): return x * 3 + 5",
+      false
+    ],
+    "name": "python-core@0.1.0",
+    "task": "python",
+    "reason": "Request to write or repair a numeric function",
+    "exact": null,
+    "base": [
+      "```python\ndef solve(x):\n    return x * 3 + 5\n```",
+      false
+    ]
+  },
+  {
+    "prompt": "Change my order from 8 mugs to 4. Return item and qty as JSON.",
+    "skill": [
+      "{\"item\":\"mugs\",\"qty\":4}",
+      false
+    ],
+    "name": "json-core@0.1.0",
+    "task": "json",
+    "reason": "Item and quantity extraction",
+    "exact": null,
+    "base": [
+      "```json\n{\n  \"item\": \"mug\",\n  \"qty\": 4\n}\n```",
+      false
+    ]
+  },
+  {
+    "prompt": "احسب ٧ + ٥",
+    "skill": [
+      "12",
+      false
+    ],
+    "name": "math-core@0.3.0",
+    "task": "math",
+    "reason": "Recognized arithmetic or a linear equation",
+    "exact": "12",
+    "base": [
+      "12",
+      false
+    ]
+  }
+];
+</script>
+    <script>'use strict';
+
+// Browser counterpart of rankspool.inspection. Only anonymous commit and tree metadata.
+(() => {
+  const sha = (value) => typeof value === 'string' && /^[0-9a-f]{40}$/.test(value);
+  const markers = new Set([
+    'adapters.safetensors',
+    'adapter_config.json',
+    'adapter_model.bin',
+    'adapter_model.safetensors',
+    'skill.json',
+  ]);
+  const limit = 100;
+  const maxEntries = 100000;
+  const megabyte = 1024 * 1024;
+  function safePath(path) {
+    return (
+      typeof path === 'string' &&
+      path.length <= 4096 &&
+      [...path].length <= 2048 &&
+      !/[\\\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069\ud800-\udfff]/u.test(path) &&
+      path.split('/').every((part) => part && part !== '.' && part !== '..')
+    );
+  }
+
+  function candidate(path, names) {
+    const mlx = names.has('adapters.safetensors');
+    const peft = names.has('adapter_model.safetensors') || names.has('adapter_model.bin');
+    if (!mlx && !peft) return null;
+    let format = 'Unclassified';
+    if (names.has('adapter_config.json') && mlx !== peft) {
+      format = peft ? 'PEFT' : names.has('skill.json') ? 'RankSpool' : 'MLX';
+    }
+    return { path, format, evidence: [...names].sort() };
+  }
+
+  function analyze(data, treeId) {
+    if (
+      data?.sha !== treeId ||
+      typeof data.truncated !== 'boolean' ||
+      !Array.isArray(data.tree) ||
+      data.tree.length > maxEntries
+    ) {
+      throw Error('Unexpected GitHub tree response.');
+    }
+    const groups = new Map();
+    const files = new Set();
+    let partial = data.truncated;
+    for (const row of data.tree) {
+      if (row?.type === 'tree' || row?.type === 'commit') continue;
+      if (row?.type !== 'blob' || !['100644', '100755', '120000'].includes(row.mode)) {
+        throw Error('Invalid GitHub tree entry.');
+      }
+      if (row.mode === '120000') continue;
+      if (!safePath(row.path)) {
+        partial = true;
+        continue;
+      }
+      files.add(row.path);
+      const i = row.path.lastIndexOf('/');
+      const name = row.path.slice(i + 1);
+      if (!markers.has(name)) continue;
+      const parent = i === -1 ? '.' : row.path.slice(0, i);
+      if (!groups.has(parent)) groups.set(parent, new Set());
+      groups.get(parent).add(name);
+    }
+    const candidates = [];
+    let configOnly = 0;
+    for (const [path, names] of groups) {
+      const item = candidate(path, names);
+      if (item) candidates.push(item);
+      else if (names.has('adapter_config.json')) configOnly++;
+    }
+    candidates.sort(
+      (a, b) =>
+        (a.format === 'Unclassified') - (b.format === 'Unclassified') || (a.path < b.path ? -1 : 1),
+    );
+    return {
+      files: files.size,
+      config_only: configOnly,
+      partial: partial || candidates.length > limit,
+      candidates: candidates.slice(0, limit),
+    };
+  }
+
+  function cached(key, name) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw || raw.length > 4 * megabyte) return null;
+      const item = JSON.parse(raw);
+      if (
+        item?.name !== name ||
+        Object.keys(item).length !== 8 ||
+        !sha(item.commit) ||
+        item.partial !== false ||
+        item.cached !== false ||
+        typeof item.as_of !== 'string' ||
+        new Date(item.as_of).toISOString() !== item.as_of ||
+        !Number.isInteger(item.files) ||
+        item.files < 0 ||
+        item.files > maxEntries ||
+        !Number.isInteger(item.config_only) ||
+        item.config_only < 0 ||
+        item.config_only > item.files ||
+        !Array.isArray(item.candidates) ||
+        item.candidates.length > limit
+      )
+        return null;
+      const seen = new Set();
+      let count = item.config_only;
+      for (const row of item.candidates) {
+        const { path, format, evidence } = row;
+        if (
+          Object.keys(row).length !== 3 ||
+          (path !== '.' && !safePath(path)) ||
+          seen.has(path) ||
+          !Array.isArray(evidence) ||
+          !evidence.length ||
+          evidence.length > markers.size ||
+          !evidence.every((file) => markers.has(file))
+        )
+          return null;
+        const expected = candidate(path, new Set(evidence));
+        if (
+          !expected ||
+          expected.format !== format ||
+          !evidence.every((file, i) => file === expected.evidence[i])
+        )
+          return null;
+        seen.add(path);
+        count += evidence.length;
+      }
+      return count <= item.files ? { ...item, cached: true } : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function get(endpoint, maxBytes) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch('https://api.github.com/repos/' + endpoint, {
+        headers: { Accept: 'application/vnd.github+json' },
+        credentials: 'omit',
+        redirect: 'error',
+        referrerPolicy: 'no-referrer',
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        if ([403, 429].includes(response.status))
+          throw Error('GitHub limited requests. Try again later or use a saved scan.');
+        if ([404, 409].includes(response.status))
+          throw Error('No public repository tree found. Check the name and default branch.');
+        throw Error('GitHub returned HTTP ' + response.status + '.');
+      }
+      // Bound decoded bytes even when Content-Length is missing or refers to compressed data.
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder('utf-8', { fatal: true });
+      let bytes = 0;
+      let text = '';
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        bytes += value.byteLength;
+        if (bytes > maxBytes) throw Error('GitHub response too large.');
+        text += decoder.decode(value, { stream: true });
+      }
+      return JSON.parse(text + decoder.decode());
+    } catch (error) {
+      if (controller.signal.aborted) throw Error('GitHub timed out. Try again or use a saved scan.');
+      if (error.name === 'SyntaxError') throw Error('Unexpected GitHub response.');
+      if (error.name === 'TypeError')
+        throw Error('GitHub is unreachable. Check your connection or use a saved scan.');
+      throw error;
+    } finally {
+      clearTimeout(timeout);
+      controller.abort();
+    }
+  }
+
+  window.inspectRepo = async (name, offline = false) => {
+    if (
+      typeof name !== 'string' ||
+      !/^[A-Za-z0-9-]{1,39}\/(?!\.{1,2}$)[A-Za-z0-9_.-]{1,100}$/.test(name)
+    ) {
+      throw Error('Enter a GitHub repository as owner/name.');
+    }
+    const key = 'rankspool.inspection.' + name;
+    if (offline) {
+      const saved = cached(key, name);
+      if (!saved) throw Error('No saved scan for this repository. Run a live inspection first.');
+      return saved;
+    }
+    // The commit list avoids fetching source patches along with the default branch tip.
+    const head = await get(name + '/commits?per_page=1', 4 * megabyte);
+    const commit = head?.[0]?.sha;
+    const tree = head?.[0]?.commit?.tree?.sha;
+    if (!Array.isArray(head) || !sha(commit) || !sha(tree))
+      throw Error('Invalid GitHub commit or tree identifier.');
+    const data = await get(name + '/git/trees/' + tree + '?recursive=1', 8 * megabyte);
+    const report = {
+      name,
+      commit,
+      as_of: new Date().toISOString(),
+      cached: false,
+      ...analyze(data, tree),
+    };
+    if (!report.partial) {
+      try {
+        localStorage.setItem(key, JSON.stringify(report));
+      } catch {
+        // Private browsing or a full storage quota should not prevent reading a live scan.
+      }
+    }
+    return report;
+  };
+})();
+</script>
+    <script>'use strict';
+
+// Captured public metadata only. Kept here so the preview works from file://.
+window.finderExamples = [
+  {
+    files: 50,
+    config_only: 0,
+    candidates: [
+      {
+        path: 'qwen2.5-coder-0.5b-qlora/checkpoint-6000',
+        format: 'PEFT',
+        evidence: ['adapter_config.json', 'adapter_model.safetensors'],
+      },
+    ],
+    partial: false,
+    name: 'mamounyosef/commit-message-llm',
+    commit: '3aaa58d3c4fe2544212ad8a7fd53e875ff34ad5c',
+    as_of: '2026-12-29T04:53:56+00:00',
+  },
+  {
+    files: 1078,
+    config_only: 127,
+    candidates: [],
+    partial: false,
+    name: 'huggingface/peft',
+    commit: 'ffbece50fa9bb146853a28e92e5cc4cb9f4a31af',
+    as_of: '2026-12-29T04:50:53+00:00',
+  },
+];
+
+window.createFinder = ({
+  page,
+  $,
+  esc,
+  head,
+  btn,
+  icon,
+  stamp,
+  notice,
+  active,
+  fromRadar,
+  fromSaved,
+  inspect,
+}) => {
+  const starter = window.finderExamples;
+  const lines = (repos) =>
+    repos
+      .slice(0, 5)
+      .map((r) => r.name)
+      .join('\n');
+  let input = lines(starter);
+  let last = { repositories: starter, errors: [], skipped: [], label: 'Recorded example' };
+  let pending = false,
+    running = false,
+    stop = false,
+    status = '',
+    showJSON = false;
+  const repo = /^[A-Za-z0-9-]{1,39}\/(?!\.{1,2}$)[A-Za-z0-9_.-]{1,100}$/;
+  function parse(value) {
+    const unique = new Map();
+    for (const row of value.split(/\r?\n/)) {
+      if (!row.trim()) continue;
+      const name = row
+        .trim()
+        .replace(/^https:\/\/github\.com\//i, '')
+        .replace(/\/$/, '')
+        .replace(/\.git$/i, '');
+      if (!repo.test(name))
+        throw Error('Enter one public owner/repository or GitHub repository URL per line.');
+      if (!unique.has(name.toLowerCase())) unique.set(name.toLowerCase(), name);
+    }
+    if (unique.size === 0 || unique.size > 5) throw Error('Enter one to five different repositories.');
+    return [...unique.values()];
+  }
+  function replace(repos) {
+    if (running) {
+      notice('A scan is in progress. Stop it or wait for completion.');
+      return false;
+    }
+    if (!repos.length) {
+      notice('No projects to load. Save a project in GitHub Radar first.');
+      return false;
+    }
+    input = lines(repos);
+    pending = true;
+    status = '';
+    showJSON = false;
+    return true;
+  }
+  function summarize() {
+    const sets = last.repositories;
+    const candidates = sets.flatMap((report) => report.candidates);
+    const unmatched = candidates.filter((c) => c.format === 'Unclassified').length;
+    const totals = {
+      files: sets.reduce((sum, r) => sum + r.files, 0),
+      layouts: candidates.length - unmatched,
+      unclassified: unmatched,
+      config_only: sets.reduce((sum, r) => sum + r.config_only, 0),
+    };
+    return {
+      ...last,
+      partial: running || !!last.errors.length || !!last.skipped.length || sets.some((r) => r.partial),
+      totals,
+    };
+  }
+  function item(report) {
+    const base = 'https://github.com/' + report.name + '/tree/' + report.commit;
+    const matches = report.candidates
+      .map((c) => {
+        const sub = c.path === '.' ? '' : '/' + c.path.split('/').map(encodeURIComponent).join('/');
+        return `<div class="match"><span class="badge">${esc(c.format)}</span> <a href="${esc(base + sub)}">${esc(c.path === '.' ? 'Repository root' : c.path)} ${icon('open')}</a>
+          <small>${c.evidence.map(esc).join(' · ')}</small></div>`;
+      })
+      .join('');
+    return `<article class="panel repo-result">
+      <div class="between"><h3>${esc(report.name)}</h3>
+      <a class="revision" href="${esc(base)}">${report.commit.slice(0, 8)} ${icon('open')}</a></div>
+      <small>${report.cached ? 'Cached · ' : ''}${stamp(report.as_of)} · ${report.files.toLocaleString()} files${report.config_only ? ' · ' + report.config_only + ' configuration only' : ''}</small>
+      ${report.partial ? '<small class="warn">Partial inspection. Some files may be missing.</small>' : ''}
+      ${matches ? `<div class="matches">${matches}</div>` : '<div class="empty-weights">No recognized adapter weights in the inspected paths.</div>'}
+      </article>`;
+  }
+  function display() {
+    if (!active()) return;
+    if (pending) {
+      $('finder-status').textContent =
+        'Choose Scan projects for GitHub or Load cached for an offline check.';
+      $('finder-output').innerHTML = '';
+      return;
+    }
+    const summary = summarize(),
+      t = summary.totals;
+    const counter = (name, n) =>
+      `<div><strong>${n.toLocaleString()}</strong><small>${name}</small></div>`;
+    $('finder-status').textContent = status;
+    $('finder-output').innerHTML = `
+     <div class="between"><h2>${summary.label}${summary.partial && !running ? ' · Incomplete' : ''}</h2>
+      ${running ? '' : btn('finder-json', showJSON ? 'Hide JSON' : 'View JSON', 'ghost')}</div>
+     ${showJSON ? `<textarea aria-label="Inspection report JSON" readonly id="finder-json">${esc(JSON.stringify(summary, null, 2))}</textarea>` : ''}
+     <div class="finder-counts">${counter('Projects inspected', summary.repositories.length)}${counter('Files checked', t.files)}${counter(t.layouts === 1 ? 'Matching layout' : 'Matching layouts', t.layouts)}${counter('Configuration only', t.config_only)}</div>
+     ${t.unclassified ? `<p>${t.unclassified} folders have ambiguous or incomplete file sets.</p>` : ''}
+     ${summary.errors.map((row) => `<div class="row"><strong>${esc(row.name)}</strong><small class="warn">${esc(row.error)}</small></div>`).join('')}
+     ${summary.skipped.length ? `<small>Skipped · ${summary.skipped.map(esc).join(', ')}</small>` : ''}
+     ${summary.repositories.map(item).join('')}
+     <small>Each link opens the inspected commit. Filenames alone cannot verify the contents, license or model compatibility.</small>`;
+  }
+  function render() {
+    if (!active()) return;
+    page.innerHTML =
+      head(
+        'Adapter Finder',
+        'Check up to five public GitHub projects for RankSpool, MLX and PEFT files.',
+      ) +
+      `<section class="panel">
+      <div class="between"><h2>Repositories</h2><div class="actions">${running ? '' : btn('finder-examples', 'Examples', 'ghost') + btn('finder-radar', 'From Radar') + btn('finder-saved', icon('saved') + ' Saved')}</div></div>
+      <textarea id="finder-input" aria-label="GitHub repositories" maxlength="1024" placeholder="owner/repository" spellcheck="false" ${running ? 'readonly' : ''}>${esc(input)}</textarea>
+      <div class="between"><small>One name or URL per line. Scans read public metadata only.</small><div class="actions">
+        ${running ? btn('finder-stop', 'Stop after current project') : btn('finder-cache', 'Load cached') + btn('finder-live', icon('finder') + ' Scan projects', 'primary')}</div></div>
+      <div id="finder-status" role="status"></div>
+      </section>
+      <div id="finder-output"></div>`;
+    $('finder-input').oninput = (event) => {
+      input = event.target.value;
+      if (!pending) {
+        pending = true;
+        display();
+      }
+    };
+    display();
+  }
+  async function scan(offline) {
+    const names = parse(input);
+    pending = false;
+    running = true;
+    stop = false;
+    showJSON = false;
+    last = {
+      repositories: [],
+      errors: [],
+      skipped: [],
+      label: offline ? 'Cached scans' : 'GitHub scans',
+    };
+    render();
+    try {
+      for (const [index, name] of names.entries()) {
+        if (stop) {
+          last.skipped = names.slice(index);
+          break;
+        }
+        status = `Checking ${index + 1} of ${names.length} · ${name}`;
+        display();
+        try {
+          const r = await inspect(name, offline);
+          if (r.name !== name || !/^[a-f0-9]{40}$/.test(r.commit) || !Array.isArray(r.candidates))
+            throw Error('Invalid inspection result.');
+          last.repositories.push(r);
+        } catch (err) {
+          const message = String(err.message || 'Inspection failed.');
+          last.errors.push({ name, error: message });
+          if (!offline && /^GitHub (limited|is unreachable|timed out)/.test(message)) stop = true;
+        }
+      }
+    } finally {
+      status = last.skipped.length
+        ? 'Scan stopped. Remaining projects were skipped.'
+        : last.errors.length
+          ? 'Some projects could not be inspected. See details below.'
+          : last.repositories.some((r) => r.partial)
+            ? 'Finished with partial file lists.'
+            : 'Scan complete.';
+      running = false;
+      render();
+    }
+  }
+  async function action(key) {
+    if (running) {
+      if (key === 'finder-stop') {
+        stop = true;
+        status = 'Stopping after this project…';
+        display();
+      }
+      return;
+    }
+    if (key === 'finder-examples') {
+      replace(starter);
+      pending = false;
+      last = { repositories: starter, errors: [], skipped: [], label: 'Recorded example' };
+    } else if (key === 'finder-radar') replace(fromRadar());
+    else if (key === 'finder-saved') replace(fromSaved());
+    else if (key === 'finder-json') {
+      showJSON = !showJSON;
+      display();
+      if (showJSON) $('finder-json').select();
+      return;
+    } else if (key === 'finder-live' || key === 'finder-cache') return scan(key === 'finder-cache');
+    render();
+  }
+  return { render, replace, action };
+};
+</script>
+    <script>'use strict';
+
+(() => {
+  const labels = { math: 'Math', python: 'Python', json: 'JSON', unknown: 'Base model' };
+  const isTask = (task) => typeof task === 'string' && Object.hasOwn(labels, task);
+  const integer = (s) => typeof s === 'string' && /^[+-]?[0-9]{1,400}$/.test(s);
+  const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const keys = new Set(['prompt', 'task', 'language', 'target']);
+  const sample = [
+    { language: 'ar', task: 'math', prompt: 'كم يساوي ٨ + ١٠؟', target: '18' },
+    { language: 'es', task: 'python', prompt: 'Escribe en Python solve(x) que devuelva 8*x + 5.' },
+    { language: 'fr', task: 'json', prompt: 'Mets en JSON: 9 chaises' },
+    { language: 'en', task: 'unknown', prompt: 'Explain how Python works.' },
+    { language: 'en', task: 'unknown', prompt: 'Is the JSON format useful for 3 tables?' },
+    { language: 'en', task: 'math', prompt: 'Subtract 3 from the product of 15 and 4.', target: '57' },
+  ]
+    .map((row) => JSON.stringify(row))
+    .join('\n');
+  // Recorded using Desktop.handle(). The browser preview can only replay this fixed set.
+  const recorded = [
+    { task: 'math', reason: 'Recognized arithmetic or a linear equation', exact: '18' },
+    { task: 'python', reason: 'Explicit solve(x) request with an affine formula', exact: null },
+    { task: 'json', reason: 'Explicit JSON request for one item and quantity', exact: null },
+    { task: 'unknown', reason: 'The requested output is outside the three skills', exact: null },
+    { task: 'json', reason: 'Item and quantity extraction', exact: null },
+    { task: 'math', reason: 'Numeric calculation', exact: null },
+  ];
+
+  function parse(text) {
+    if (text.length > 410000) throw Error('This batch is too large. Use up to 100 short requests.');
+    const rows = [];
+    const seen = new Map();
+    for (const [i, line] of text.split(/\r\n?|\n/).entries()) {
+      if (!line.trim()) continue;
+      const fail = (message) => {
+        throw Error('Line ' + (i + 1) + ' · ' + message);
+      };
+      if (rows.length >= 100) fail('Run up to 100 requests at a time.');
+      if (line.length > 4096) fail('Use at most 4,096 characters per JSON line.');
+      let row;
+      try {
+        row = JSON.parse(line);
+      } catch {
+        fail('Expected one valid JSON object.');
+      }
+      if (
+        !row ||
+        typeof row !== 'object' ||
+        Array.isArray(row) ||
+        Object.keys(row).some((key) => !keys.has(key))
+      )
+        fail('Use prompt and task, with optional language and target fields.');
+      const { language, prompt, task, target } = row;
+      if (!isTask(task)) fail('Choose math, python, json or unknown for task.');
+      if (
+        typeof prompt !== 'string' ||
+        !prompt.trim() ||
+        [...prompt].length > 400 ||
+        /[\0\ud800-\udfff]/u.test(prompt)
+      )
+        fail('Provide a prompt with 1–400 characters.');
+      if (language !== undefined && (typeof language !== 'string' || !/^[a-z]{2,3}$/.test(language)))
+        fail('Use a two- or three-letter lowercase language code.');
+      if (target !== undefined) {
+        if (task === 'unknown' && target !== null)
+          fail('Use null or omit the target for the base model.');
+        if (task === 'math' && !integer(target))
+          fail('Write the expected integer as a string, such as "18".');
+        if (['json', 'python'].includes(task) && (typeof target !== 'string' || !target.trim()))
+          fail('Write the reference as a string or omit it.');
+      }
+      const normalized = prompt.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
+      if (seen.has(normalized)) fail('Duplicate of line ' + seen.get(normalized) + '.');
+      seen.set(normalized, i + 1);
+      rows.push({ ...row, line: i + 1 });
+    }
+    if (!rows.length) throw Error('Add a prompt or paste a set of labelled requests first.');
+    return rows;
+  }
+
+  function results(rows) {
+    const missed = rows.filter((r) => r.task !== r.route.task);
+    const controls = rows.filter((r) => r.task === 'unknown');
+    const falseActivations = controls.filter((r) => r.route.task !== 'unknown');
+    const math = rows.filter((r) => r.task === 'math' && r.target !== undefined);
+    const checked = math.filter((r) => r.route.exact !== null);
+    const wrongMath = checked.filter((r) => BigInt(r.target) !== BigInt(r.route.exact));
+    const correct = rows.length - missed.length;
+    const lines = (group) => group.map((r) => r.line).join(', ');
+    const languages = [...new Set(rows.map((r) => r.language).filter(Boolean))].sort();
+    const byLanguage = languages
+      .map((language) => {
+        const group = rows.filter((r) => r.language === language);
+        return `<span class="tag">${language} · ${group.filter((r) => r.task === r.route.task).length}/${group.length}</span>`;
+      })
+      .join('');
+    const detail = rows
+      .map(({ line, task, prompt, route, target }) => {
+        const ok = task === route.task;
+        let check = '';
+        if (task === 'math' && target !== undefined) {
+          check =
+            route.exact === null
+              ? ' · No exact result'
+              : BigInt(target) === BigInt(route.exact)
+                ? ' · Exact match'
+                : ' · Expected ' + target;
+        }
+        return `<div class="row">
+        <code class="${ok ? 'good' : 'warn'}">L${line} · ${ok ? 'Match' : 'Miss'}</code>
+        <div class="eval-prompt"><bdi>${escape(prompt)}</bdi>
+          <small>${escape(route.reason)}${route.exact !== null ? ' · Exact ' + route.exact : ''}${check}</small></div>
+        <small>Expected ${labels[task]}</small><span class="tag">${labels[route.task]}</span>
+      </div>`;
+      })
+      .join('');
+    return `<section class="panel">
+      <div class="between"><h2>Route accuracy</h2><strong class="eval-score">${correct}/${rows.length} · ${((100 * correct) / rows.length).toFixed(1)}%</strong></div>
+      <div class="actions">${byLanguage}
+        <span class="tag ${falseActivations.length ? 'warn' : ''}">${controls.length ? 'False activations · ' + falseActivations.length + '/' + controls.length : 'No base model controls'}</span>
+      </div>
+      ${missed.length ? '<p class="desc warn">Missed routes on lines ' + lines(missed) + '</p>' : ''}
+      ${math.length ? `<p class="desc">Exact math · ${checked.length - wrongMath.length} matched, ${wrongMath.length} differed, ${math.length - checked.length} unchecked.${wrongMath.length ? ' Mismatches on lines ' + lines(wrongMath) + '.' : ''}</p>` : ''}
+      <div class="line"></div><h3>Decisions</h3>
+      <p class="desc">A false activation switches on a skill when the base model was expected. Exact math checks use a separate calculator.</p>
+      ${detail}
+    </section>`;
+  }
+
+  // Preserve drafts within this window. Never put evaluation data in browser storage.
+  let draft = '',
+    manual = '',
+    expected = '',
+    completed = [];
+  let generation = 0;
+  window.renderEvaluation = (container, call) => {
+    generation++;
+    const heading = `<div class="lead"><h1>Routing evaluation</h1>
+      <p class="desc">Check which skill RankSpool selects for each prompt. The test runs without a model and scores routing only.</p></div>`;
+    if (!call) {
+      const rows = parse(sample).map((row, i) => ({ ...row, route: recorded[i] }));
+      container.innerHTML =
+        heading +
+        '<section class="panel"><h2>Recorded example</h2><p class="desc">Six sample requests from the local router. Open Studio.command on your Mac to test your own prompts.</p></section>' +
+        results(rows);
+      return;
+    }
+
+    container.innerHTML =
+      heading +
+      `
+      <section class="panel">
+        <div class="between"><h2>Labelled requests</h2><span class="tag">Local · Memory only</span></div>
+        <div class="actions eval-add">
+          <input id="eval-prompt" aria-label="Prompt" placeholder="Enter a prompt" autocomplete="off" spellcheck="false" dir="auto">
+          <select id="eval-task" aria-label="Expected route">
+            <option value="">Expected route</option>
+            ${Object.entries(labels)
+              .map(([key, label]) => `<option value="${key}">${label}</option>`)
+              .join('')}
+          </select>
+          <button id="eval-add">Add prompt</button>
+        </div>
+        <label for="eval-cases">Or paste JSON Lines · up to 100 requests</label>
+        <textarea id="eval-cases" rows="5" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"
+          placeholder='{"task":"math","prompt":"What is 9 + 5?","target":"14"}'></textarea>
+        <p class="desc">Choose math, python or json. Use unknown to keep the base model. Language and target are optional. Only integer math targets are checked.</p>
+        <div class="actions">
+          <button id="eval-run" class="primary">Run evaluation</button>
+          <button id="eval-sample">Load sample</button>
+          <button id="eval-clear" class="ghost">Clear</button>
+        </div>
+        <small id="eval-status" role="status"></small>
+      </section>
+      <div id="eval-results"></div>`;
+    const node = (key) => container.querySelector('#eval-' + key);
+    const query = node('prompt'),
+      task = node('task'),
+      cases = node('cases'),
+      output = node('results'),
+      status = node('status'),
+      add = node('add'),
+      load = node('sample'),
+      run = node('run');
+    query.value = manual;
+    task.value = expected;
+    cases.value = draft;
+    output.innerHTML = completed.length ? results(completed) : '';
+    function message(text, error = false) {
+      status.className = error ? 'warn' : '';
+      status.textContent = text;
+    }
+    function busy(active) {
+      for (const field of [query, task, cases, add, run]) field.disabled = active;
+      load.hidden = !!(draft.trim() || manual.trim());
+      load.disabled = active;
+    }
+    function edit() {
+      draft = cases.value;
+      manual = query.value;
+      expected = task.value;
+      completed = [];
+      output.innerHTML = '';
+      message('');
+      busy(false);
+    }
+    busy(false);
+    query.oninput = task.onchange = cases.oninput = edit;
+    load.onclick = () => {
+      if (draft.trim() || manual.trim()) return;
+      cases.value = sample;
+      edit();
+    };
+    node('clear').onclick = () => {
+      generation++;
+      query.value = task.value = cases.value = '';
+      edit();
+      query.focus();
+    };
+    add.onclick = () => {
+      if (!query.value.trim() || !task.value) {
+        message('Enter a prompt and choose its expected route.', true);
+        return;
+      }
+      const prefix = cases.value.trim() ? cases.value.trimEnd() + '\n' : '';
+      const text = prefix + JSON.stringify({ task: task.value, prompt: query.value.trim() });
+      try {
+        const rows = parse(text);
+        cases.value = text;
+        query.value = task.value = '';
+        edit();
+        message('Added line ' + rows.at(-1).line + '.');
+        query.focus();
+      } catch (err) {
+        message(err.message, true);
+      }
+    };
+    run.onclick = async () => {
+      if (run.disabled) return;
+      if (query.value.trim()) {
+        message('Add the pending prompt before running.', true);
+        return;
+      }
+      let rows;
+      try {
+        rows = parse(cases.value);
+      } catch (err) {
+        message(err.message, true);
+        return;
+      }
+      const id = ++generation;
+      const active = () => id === generation && container.querySelector('#eval-cases') === cases;
+      completed = [];
+      output.innerHTML = '';
+      busy(true);
+      let line;
+      try {
+        for (const [i, row] of rows.entries()) {
+          line = row.line;
+          message(`Checking request ${i + 1} of ${rows.length}…`);
+          const route = await call('route', { prompt: row.prompt });
+          if (!active()) return;
+          if (
+            !isTask(route?.task) ||
+            typeof route.reason !== 'string' ||
+            (route.exact !== null && (route.task !== 'math' || !integer(route.exact)))
+          )
+            throw Error('Invalid route.');
+          row.route = route;
+        }
+        completed = rows;
+        output.innerHTML = results(rows);
+        message('Finished ' + rows.length + (rows.length === 1 ? ' request.' : ' requests.'));
+      } catch {
+        if (active())
+          message('The local router failed on line ' + line + '. Reopen Studio and retry.', true);
+      } finally {
+        if (active()) busy(false);
+      }
+    };
+  };
+})();
+</script>
+    <script>'use strict';
+const $ = (id) => document.getElementById(id);
+const page = $('page'),
+  nav = document.querySelector('nav'),
+  dialog = document.querySelector('dialog');
+const native = window.webkit?.messageHandlers?.studio;
+const esc = (value) =>
+  String(value ?? '').replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
+const paths = {
+  radar:
+    'M12 12l8-8M21.5 9a10 10 0 1 1-6.5-6.5M17.9 11A6 6 0 1 1 13 6.1M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+  star: 'M12 2l3 6.6 7 .9-5.1 5 1.3 7L12 18l-6.2 3.5 1.3-7-5.1-5 7-.9Z',
+  fork: 'M8 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M14 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0M6 7v3q0 2 2 2h8q2 0 2-2V7M12 12v5',
+  saved: 'M5 5q0-2 2-2h10q2 0 2 2v16l-7-5-7 5Z',
+  lab: 'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10',
+  box: 'M12 2l9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M7 4.5l9.5 5.1',
+  bars: 'M4 3v17h17M9 15V9m5 6V4m5 11v-4',
+  finder: 'M3 3h8v8H3zM15 3h6v6h-6zM3 15h6v6H3zM19 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 18l4 4',
+  evaluate: 'M9 3h6v4H9zM9 5H5v16h14V5h-4M8 14l3 3 5-6',
+  road: 'M3 5h9v3H3zM8 11h10v3H8zM13 17h8v3h-8z',
+  search: 'M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0M15 15l6 6',
+  next: 'M9 6l6 6-6 6',
+  arrow: 'M4 12h16m-6-6 6 6-6 6',
+  open: 'M10 5H5v14h14v-5M13 3h8v8M21 3 9 15',
+  close: 'M6 6l12 12M6 18 18 6',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  list: 'M4 5h16M4 12h16M4 19h16',
+  refresh: 'M21 12a9 9 0 1 1-3-6.7L21 8m0-6v6h-6',
+  folder: 'M3 5h7l2 3h9v12H3z',
+  back: 'M3 10h12a5 5 0 1 1 0 10h-5M9 4l-6 6 6 6',
+};
+const icon = (key, fill = false) =>
+  `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" fill="${fill ? 'currentColor' : 'none'}"><path d="${paths[key]}"/></svg>`;
+const btn = (action, text, cls = '', value = '') =>
+  `<button class="${cls}" data-act="${action}" data-value="${esc(value)}">${text}</button>`;
+const head = (title, desc) => `<div class="lead"><h1>${title}</h1><p class="desc">${desc}</p></div>`;
+const empty = (msg) => `<div class="empty panel">${esc(msg)}</div>`;
+const pages = {
+  radar: 'GitHub Radar',
+  saved: 'Saved',
+  finder: 'Adapter Finder',
+  evaluate: 'Routing evaluation',
+  lab: 'Playground',
+  box: 'Packages',
+  bars: 'Benchmarks',
+  road: 'Roadmap',
+};
+const read = (key, fallback) => {
+  try {
+    return JSON.parse(localStorage.getItem('rankspool.' + key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+};
+const persist = (key, value) => {
+  try {
+    localStorage.setItem('rankspool.' + key, JSON.stringify(value));
+  } catch {
+    notice('Storage unavailable. Changes will last until you close this window.');
+  }
+};
+let current = 'radar',
+  data = window.snapshot,
+  favorites = read('saved', {}),
+  layout = read('layout', 'grid');
+let sort = 'stars',
+  filter = '',
+  topic = '',
+  benchmark = 0,
+  state = {},
+  timer,
+  poll,
+  feed = [],
+  offlineFeed = false;
+let question = 'Solve 3x + 7 = 31',
+  mode = 'auto',
+  output = null;
+function notice(msg) {
+  clearTimeout(timer);
+  $('notice').textContent = msg;
+  $('notice').hidden = false;
+  timer = setTimeout(() => {
+    $('notice').hidden = true;
+  }, 6500);
+}
+async function call(action, body = {}) {
+  if (!native) throw Error('Open Studio.command on your Mac for the local engine.');
+  const response = await native.postMessage({ action, ...body });
+  if (response.error) throw Error(response.error);
+  return response.result;
+}
+function sidebar() {
+  const group = (name, keys) =>
+    `<h2>${name}</h2>` +
+    keys
+      .map(
+        (k) =>
+          `<button data-act="nav" data-value="${k}" ${current === k ? 'aria-current="page"' : ''}>${icon(k)}${pages[k]}${k === 'saved' ? `<span class="count">${Object.keys(favorites).length}</span>` : ''}</button>`,
+      )
+      .join('');
+  nav.innerHTML =
+    group('Discover', ['radar', 'finder', 'saved']) +
+    group('Workspace', ['lab', 'box', 'bars', 'evaluate']) +
+    group('Project', ['road']);
+  const groupName = ['radar', 'finder', 'saved'].includes(current)
+    ? 'Discover'
+    : current === 'road'
+      ? 'Project'
+      : 'Workspace';
+  $('crumb').innerHTML = groupName + icon('next') + '<strong>' + pages[current] + '</strong>';
+  $('meta').textContent = native ? 'Local workspace' : 'Browser preview';
+  if (native) {
+    $('status').textContent = state.ready
+      ? 'Skills ready'
+      : state.id
+        ? 'Model connected'
+        : 'Local engine';
+    $('model').textContent = state.id ? state.model.split('/').pop() : 'Python · on device';
+  }
+}
+function render() {
+  sidebar();
+  if (current === 'radar' || current === 'saved') discover();
+  if (current === 'finder') finder.render();
+  if (current === 'evaluate') window.renderEvaluation(page, native ? call : null);
+  if (current === 'lab') playground();
+  if (current === 'box') packages();
+  if (current === 'bars') benchmarks();
+  if (current === 'road') roadmap();
+}
+function go(key) {
+  current = key;
+  filter = '';
+  topic = '';
+  render();
+  window.scrollTo(0, 0);
+}
+
+// An original wireframe spool, drawn once at display resolution.
+function spool() {
+  const canvas = $('spool');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d'),
+    scale = Math.min(window.devicePixelRatio || 1, 2);
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight;
+  canvas.width = w * scale;
+  canvas.height = h * scale;
+  ctx.scale(scale, scale);
+  const orange = (a) => 'rgba(255,136,71,' + a + ')';
+  for (let x = 8; x < w; x += 19)
+    for (let y = 9; y < h; y += 19) {
+      ctx.fillStyle = orange((0.19 * x) / w);
+      ctx.fillRect(x, y, 1.3, 1.3);
+    }
+  ctx.translate(w * 0.66, h * 0.47);
+  ctx.rotate(-0.49);
+  for (let i = 0; i < 68; i++) {
+    let p = i / 67,
+      x = (p - 0.5) * w * 0.75,
+      r = (0.45 + 0.55 * Math.cos(Math.PI * p) ** 2) * h * 0.62;
+    let y = 24 * Math.sin(p * Math.PI * 2);
+    ctx.beginPath();
+    ctx.ellipse(x, y, r * 0.46, r, 0.25 + 0.9 * p, 0, 2 * Math.PI);
+    ctx.strokeStyle = orange(0.13 + 0.58 * p);
+    ctx.lineWidth = i % 9 === 0 ? 1.45 : 0.8;
+    ctx.stroke();
+    if (i % 7 === 0) {
+      ctx.fillStyle = '#ffc28a';
+      ctx.beginPath();
+      ctx.arc(
+        x + r * 0.46 * Math.cos(0.25 + 0.9 * p),
+        y + r * 0.46 * Math.sin(0.25 + 0.9 * p),
+        1.8,
+        0,
+        Math.PI * 2,
+      );
+      ctx.fill();
+    }
+  }
+}
+const number = (n) => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : n.toLocaleString());
+const date = (t) =>
+  new Date(t.length === 10 ? t + 'T12:00:00' : t).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+const stamp = (t) =>
+  date(t) +
+  (t.length === 10
+    ? ''
+    : ' · ' + new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+const rows = () => (current === 'saved' ? Object.values(favorites) : data.items);
+const palette = ['#ff9966', '#94a5ff', '#78d6b5', '#db9bf3', '#67bdf8', '#edbd6b'];
+function avatar(name) {
+  let n = 0;
+  for (const c of name) n = (n * 31 + c.charCodeAt(0)) % 997;
+  return `<span class="avatar" style="--color:${palette[n % palette.length]}">${esc(name[0].toUpperCase())}</span>`;
+}
+function metrics(r) {
+  const growth = Number.isInteger(r.delta)
+    ? `<span class="${r.delta > 0 ? 'good' : ''}" title="Change since the preceding scan">${r.delta > 0 ? '+' : ''}${r.delta}</span>`
+    : '';
+  return `<div class="metrics"><span>${icon('star')}${number(r.stars)}</span>${growth}<span>${icon('fork')}${number(r.forks)}</span><span><i class="language"></i>${esc(r.language || 'Unknown')}</span></div>`;
+}
+function saveButton(r) {
+  const on = !!favorites[r.name];
+  return `<button class="ghost ${on ? 'selected' : ''}" aria-label="${on ? 'Unsave' : 'Save'} ${esc(r.name)}" aria-pressed="${on}" data-act="save" data-value="${esc(r.name)}">${icon('saved', on)}</button>`;
+}
+function card(r) {
+  const [owner, name] = r.name.split('/');
+  return `<article class="card">
+    <div class="between"><div class="flex truncate">${avatar(owner)}
+    <div class="truncate"><small class="truncate">${esc(owner)}</small>
+      <h3>${btn('detail', esc(name), 'name truncate', r.name)}</h3></div>
+    </div>${saveButton(r)}</div>
+    <p class="desc">${esc(r.description || 'No description provided.')}</p>
+    <div class="tags">${[r.license, ...r.topics.filter((t) => t !== 'python')]
+      .filter(Boolean)
+      .slice(0, 3)
+      .map((t) => `<span class="tag">${esc(t)}</span>`)
+      .join('')}</div>
+    ${metrics(r)}</article>`;
+}
+function topics() {
+  const counts = new Map();
+  for (const r of rows()) {
+    for (const tag of new Set(r.topics)) {
+      if (tag.length <= 28) counts.set(tag, (counts.get(tag) || 0) + 1);
+    }
+  }
+  const prominent = [...counts]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .filter((t) => t[1] > 1 && t[1] < rows().length)
+    .slice(0, 6);
+  if (!prominent.some(([tag]) => tag === topic)) topic = '';
+  $('topics').innerHTML = prominent.length
+    ? '<span class="eyebrow">Top topics</span>' +
+      prominent
+        .map(
+          ([tag, n]) =>
+            `<button data-act="topic" aria-pressed="${tag === topic}" data-value="${esc(tag)}">${esc(tag)} <small>${n}</small></button>`,
+        )
+        .join('')
+    : '';
+}
+function filteredRows() {
+  const list = rows()
+    .filter((r) => !topic || r.topics.includes(topic))
+    .filter((r) =>
+      [r.name, r.description, r.license, r.language, ...r.topics]
+        .join(' ')
+        .toLowerCase()
+        .includes(filter.trim().toLowerCase()),
+    );
+  list.sort((a, b) =>
+    sort === 'name' ? a.name.localeCompare(b.name) : (b[sort] ?? -Infinity) - (a[sort] ?? -Infinity),
+  );
+  return list;
+}
+function results() {
+  const list = filteredRows();
+  $('to-finder').innerHTML = list.length
+    ? btn(
+        'find-filtered',
+        icon('finder') +
+          (list.length === 1 ? ' Check adapter files' : ' Check first ' + Math.min(list.length, 5)),
+        'ghost',
+      )
+    : '';
+  $('count').textContent = list.length + ' ' + (list.length === 1 ? 'repository' : 'repositories');
+  $('grid').className = 'grid ' + layout;
+  $('grid').innerHTML =
+    list.map(card).join('') ||
+    empty(
+      filter
+        ? 'No matches. Try a different filter.'
+        : current === 'saved'
+          ? 'Bookmark a project in GitHub Radar to keep it here.'
+          : 'No repositories matched this search.',
+    );
+}
+function discover() {
+  const live = current === 'radar';
+  let provenance = data.snapshot
+    ? 'Featured snapshot · rounded counts'
+    : data.partial
+      ? 'Partial results'
+      : data.cached
+        ? 'Cached search'
+        : 'GitHub search';
+  page.innerHTML =
+    (live
+      ? `<section class="hero"><canvas aria-hidden="true" id="spool"></canvas>
+    <h1>GitHub Radar</h1><p class="desc">Find public projects. Open a repository to check for adapters.</p>
+    <form id="scan"><label class="search">${icon('search')}<input type="search" id="query" autocomplete="off" aria-label="GitHub repository query" required maxlength="200" value="${esc(data.query)}"></label>
+    <button class="primary" type="submit" id="runscan">${icon('radar')} Scan GitHub</button></form>
+    </section>`
+      : head(
+          'Saved repositories',
+          'Your private shortlist. Bookmarking a project here leaves your GitHub account unchanged.',
+        )) +
+    `<div class="toolbar"><div><h2 id="count"></h2><small>${live ? provenance + ' · ' + stamp(data.as_of) : 'Stored on this device'}</small>
+    ${live && data.previous ? `<small>Star changes since ${stamp(data.previous)}</small>` : ''}</div>
+    <div class="actions"><label class="search">${icon('search')}<input type="search" id="filter" placeholder="Filter results" aria-label="Filter results" value="${esc(filter)}"></label>
+    <select id="sort" aria-label="Sort by"><option value="stars">Most stars</option><option value="forks">Most forks</option><option value="name">Name</option>${rows().some((r) => r.delta != null) ? '<option value="delta">Star change</option>' : ''}</select>
+    <div class="tabs">${['grid', 'list'].map((k) => `<button data-act="layout" data-value="${k}" aria-label="${k} view" aria-pressed="${layout === k}">${icon(k)}</button>`).join('')}</div></div></div>
+    <div class="finder-row"><div id="topics" class="actions"></div><div id="to-finder" class="actions"></div></div><div id="grid"></div>${
+      live
+        ? `<div class="between toolbar foot"><span>Scans request public metadata only. No repository code is downloaded.</span>
+    ${btn('cache', 'Load cached search', 'ghost')}</div>`
+        : ''
+    }`;
+  $('sort').value = sort;
+  if (!$('sort').value) $('sort').value = sort = 'stars';
+  $('sort').onchange = (e) => {
+    sort = e.target.value;
+    results();
+  };
+  $('filter').oninput = (e) => {
+    filter = e.target.value;
+    results();
+  };
+  if (live) {
+    spool();
+    $('scan').onsubmit = (e) => {
+      e.preventDefault();
+      scan(false);
+    };
+  }
+  topics();
+  results();
+}
+async function browserScan(query, offline) {
+  const prev = read('search', null);
+  if (offline) {
+    if (prev?.query === query) return { ...prev, cached: true };
+    if (query === window.snapshot.query) return window.snapshot;
+    throw Error('This query is unavailable offline.');
+  }
+  const params = new URLSearchParams({
+    q: query + ' is:public archived:false fork:false',
+    sort: 'stars',
+    per_page: 50,
+  });
+  const res = await fetch('https://api.github.com/search/repositories?' + params, {
+    credentials: 'omit',
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!res.ok) throw Error('GitHub returned ' + res.status + '. Check the query or try again later.');
+  const json = await res.json();
+  const items = json.items
+    .filter(
+      (r) =>
+        r.private === false &&
+        (!r.visibility || r.visibility === 'public') &&
+        !r.fork &&
+        !r.archived &&
+        /^[\w-]+\/[\w.-]+$/.test(r.full_name),
+    )
+    .map((r) => {
+      let before = prev?.query === query ? prev.items.find((x) => x.name === r.full_name) : null;
+      return {
+        name: r.full_name,
+        description: r.description,
+        language: r.language,
+        topics: r.topics || [],
+        stars: r.stargazers_count,
+        forks: r.forks_count,
+        license: r.license?.spdx_id === 'NOASSERTION' ? null : r.license?.spdx_id,
+        pushed: r.pushed_at,
+        delta: before ? r.stargazers_count - before.stars : undefined,
+      };
+    });
+  const report = {
+    query,
+    items,
+    as_of: new Date().toISOString(),
+    partial: json.incomplete_results,
+    previous: prev?.query === query ? prev.as_of : null,
+  };
+  if (!report.partial) persist('search', report);
+  return report;
+}
+let searchSequence = 0;
+async function loadSearch(query, offline) {
+  const result = native ? await call('discover', { query, offline }) : await browserScan(query, offline);
+  if (!Array.isArray(result?.items) || result.query !== query)
+    throw Error('Invalid repository search result.');
+  return result;
+}
+async function restoreSearch() {
+  const query = read('query', window.snapshot.query);
+  if (typeof query !== 'string' || !query.trim() || query.length > 200) return;
+  try {
+    const saved = await loadSearch(query, true);
+    if (
+      searchSequence ||
+      saved.snapshot ||
+      current !== 'radar' ||
+      filter ||
+      topic ||
+      dialog.open ||
+      $('query').value !== window.snapshot.query ||
+      document.activeElement === $('query')
+    )
+      return;
+    data = saved;
+    discover();
+  } catch {
+    // The featured snapshot remains usable after clearing local storage.
+  }
+}
+async function scan(offline) {
+  const query = $('query').value.trim().replace(/\s+/g, ' '),
+    button = $('runscan');
+  if (!query || button.disabled) return;
+  const id = ++searchSequence;
+  button.disabled = true;
+  button.textContent = offline ? 'Loading…' : 'Scanning…';
+  try {
+    const result = await loadSearch(query, offline);
+    if (id !== searchSequence) return;
+    data = result;
+    if (!data.partial && !data.snapshot) {
+      persist('query', query);
+      if (!offline && data.items.some((r) => favorites[r.name])) {
+        for (const row of data.items) if (favorites[row.name]) favorites[row.name] = row;
+        persist('saved', favorites);
+      }
+    }
+    if (current !== 'radar') return;
+    filter = '';
+    topic = '';
+    sort = 'stars';
+    discover();
+  } catch (err) {
+    notice((err.message || 'Search failed').replace(/\.$/, '') + '. Displayed results are unchanged.');
+  } finally {
+    button.disabled = false;
+    button.innerHTML = icon('radar') + ' Scan GitHub';
+  }
+}
+function detail(r) {
+  if (!r || !/^[\w-]+\/[\w.-]+$/.test(r.name)) return;
+  dialog.innerHTML = `<div class="between"><div class="flex">${avatar(r.name)}<small>${esc(r.name.split('/')[0])}</small></div>
+    <button class="ghost" data-act="close" aria-label="Close">${icon('close')}</button></div>
+    <h2 id="title">${esc(r.name.split('/')[1])}</h2><p class="desc">${esc(r.description)}</p>${metrics(r)}
+    <div class="between"><span class="muted">Repository license</span><code>${esc(r.license || 'Check repository')}</code></div>
+    ${r.pushed ? `<div class="between"><span class="muted">Last push</span><span>${date(r.pushed)}</span></div>` : ''}
+    <div class="tags">${r.topics.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <section class="tree">
+    <div class="between"><h3>Adapter files</h3><div class="actions">${btn('inspect-cache', 'Cached', 'ghost', r.name)}${btn('inspect-repo', icon('search') + ' Inspect files', '', r.name)}</div></div>
+    <div id="inspection" aria-live="polite"><small>Check the default branch for RankSpool, MLX and PEFT files. Only names and metadata are read.</small></div>
+    </section>
+    <div class="line"></div><div class="actions">${btn('save', favorites[r.name] ? 'Remove from saved' : 'Save project', '', r.name)}
+    <a class="primary button" href="https://github.com/${esc(r.name)}">Open on GitHub ${icon('open')}</a></div>`;
+  dialog.showModal();
+}
+async function inspectFiles(name, offline) {
+  const area = $('inspection');
+  if (!area || area.busy) return;
+  area.busy = true;
+  area.innerHTML =
+    '<small>' +
+    (offline ? 'Looking for a saved inspection…' : 'Checking the latest commit and file list…') +
+    '</small>';
+  try {
+    const report = native
+      ? await call('inspect-repo', { name, offline })
+      : await window.inspectRepo(name, offline);
+    if (report.name !== name || !/^[a-f0-9]{40}$/.test(report.commit))
+      throw Error('Unexpected repository or commit.');
+    const url = 'https://github.com/' + name + '/tree/' + report.commit;
+    const count = report.candidates.length;
+    const items = report.candidates.map((c) => {
+      const sub = c.path === '.' ? '' : '/' + c.path.split('/').map(encodeURIComponent).join('/');
+      return `<div class="match"><span class="badge">${esc(c.format)}</span> <a href="${esc(url + sub)}">${c.path === '.' ? 'Repository root' : esc(c.path)} ${icon('open')}</a>
+      <small>${c.evidence.map(esc).join(' · ')}</small></div>`;
+    });
+    area.innerHTML = `<small>${report.cached ? 'Cached · ' : ''}${date(report.as_of)} · ${report.files.toLocaleString()} files at <a href="${esc(url)}">${report.commit.slice(0, 8)}</a></small>
+    ${report.partial ? '<strong class="warn">Partial scan · Some files may be missing. This result will not replace a saved scan.</strong>' : ''}
+    ${report.config_only ? `<small>${report.config_only} folder${report.config_only === 1 ? '' : 's'} with configuration only, excluded below.</small>` : ''}
+    ${
+      count
+        ? `<h3>${count} possible adapter folder${count === 1 ? '' : 's'}</h3><div class="matches">${items.join('')}</div>
+      <small>Filenames alone cannot verify weights, license or compatibility. Nothing was downloaded or installed from these folders.</small>`
+        : '<p>No recognized adapter weights found in these paths.</p>'
+    }`;
+  } catch (err) {
+    area.innerHTML = `<small class="warn">${esc(err.message || 'Inspection failed.')}</small>`;
+  } finally {
+    area.busy = false;
+  }
+}
+
+const preview = () => `<section class="panel"><h2>Recorded packages</h2>
+    ${[...new Set(window.recordings.map((r) => r.name))].map((name) => `<div class="row">${icon('box')}<code>${esc(name)}</code><span class="tag">Qwen3 0.6B</span></div>`).join('')}
+    <p class="foot">Open Studio.command to manage installations on this Mac.</p>
+    ${btn('nav', 'Replay comparisons ' + icon('arrow'), '', 'lab')}</section>`;
+let labTab = 'skills',
+  calendarText = 'Move the Friday workout to 6 pm. Leave Tuesday alone.',
+  calendarOutput,
+  calendarBusy = false;
+function labTabs() {
+  if (!state.checkout) return '';
+  return `<div class="toolbar"><div class="tabs">
+    <button data-act="lab-tab" data-value="skills" aria-pressed="${labTab === 'skills'}">Local skills · CPU</button>
+    <button data-act="lab-tab" data-value="calendar" aria-pressed="${labTab === 'calendar'}">Calendar JSON · 4B MLX</button>
+  </div></div>`;
+}
+function calendarResults() {
+  const output = $('calendar-output');
+  if (!output || current !== 'lab' || labTab !== 'calendar') return;
+  if (!calendarOutput) {
+    output.innerHTML = calendarBusy ? '<small>Generating locally on the 4B model…</small>' : '';
+    return;
+  }
+  const labels = {
+    base: 'Original model',
+    three_shot: 'Three examples',
+    adapter: 'Calendar JSON adapter',
+  };
+  const panels = Object.entries(labels)
+    .map(([key, label]) => {
+      const raw = calendarOutput[key];
+      if (raw == null) return '';
+      return `<section class="panel"><h3>${label}</h3><pre dir="auto">${esc(raw) || '(empty response)'}</pre>
+        ${key === 'three_shot' ? '<small class="good">Best in the recorded MLX test · 46/48</small>' : ''}</section>`;
+    })
+    .join('');
+  output.innerHTML =
+    `<div class="calendar-results">${panels}</div>` +
+    (calendarOutput.adapter == null
+      ? btn('nav', 'Train a JSON adapter in Benchmarks ' + icon('next'), '', 'bars')
+      : '');
+}
+function playground() {
+  if (!native) {
+    output = output || window.recordings[0];
+    page.innerHTML =
+      head(
+        'Playground',
+        'Replay four recorded Qwen3 comparisons. Open Studio.command to test a new prompt.',
+      ) +
+      `<section class="panel"><div class="between"><h2>Recorded prompt</h2><span class="tag">CPU · Qwen3 0.6B</span></div>
+       <div class="actions">${['Math', 'Python', 'JSON', 'Arabic'].map((t, i) => btn('prompt', t, output === window.recordings[i] ? 'primary' : '', i)).join('')}</div>
+       <pre dir="auto">${esc(output.prompt)}</pre></section><div id="answers" aria-live="polite"></div>`;
+    answers();
+    return;
+  }
+  if (labTab === 'calendar' && state.checkout) {
+    page.innerHTML =
+      head('Playground', 'Compare the same calendar request with and without examples or training.') +
+      labTabs() +
+      `<section class="panel">
+        <div class="between"><h2>Calendar request</h2><span class="badge">Qwen3 4B · 4-bit</span></div>
+        <textarea dir="auto" id="calendar-input" aria-label="Calendar request" maxlength="400">${esc(calendarText)}</textarea>
+        <div class="toolbar"><small>No calendar is connected. Requests stay on this Mac.</small>
+        <button data-act="calendar" id="generate-calendar" class="primary" ${calendarBusy ? 'disabled' : ''}>${calendarBusy ? 'Generating…' : 'Compare calendar JSON ' + icon('arrow')}</button></div>
+        <small>Uses the local 4B snapshot and the most recent completed JSON training run when available. Review the raw outputs before use.</small>
+      </section><div id="calendar-output" aria-live="polite"></div>`;
+    $('calendar-input').oninput = (e) => {
+      calendarText = e.target.value;
+      calendarOutput = null;
+      calendarResults();
+    };
+    calendarResults();
+    return;
+  }
+  const options = (state.entries || []).filter((r) => r.installed);
+  page.innerHTML =
+    head('Playground', 'Inspect a route or compare two answers to the same prompt.') +
+    labTabs() +
+    `<section class="panel">
+      <div class="between"><h2>Test a prompt</h2><select id="mode" aria-label="Adapter selection">
+        <option value="auto">Automatic skills</option>${state.history?.length ? '<option value="active">Active package</option>' : ''}
+        ${options.map((r) => `<option>${esc(r.key)}</option>`).join('')}</select></div>
+      <textarea dir="auto" aria-label="Prompt" id="prompt" maxlength="400">${esc(question)}</textarea>
+      <div class="toolbar"><div class="actions">${['Math', 'Python', 'JSON', 'Arabic'].map((t, i) => btn('prompt', t, '', i)).join('')}</div>
+      <div class="actions">${native ? btn('route', 'Inspect route') + btn('compare', 'Compare answers ' + icon('arrow'), 'primary') : ''}</div></div>
+      <small>CPU generation uses unquantized Qwen3 and final-layer adapters. Checking the route alone needs no model.</small></section>
+      <div aria-live="polite" id="answers"></div>`;
+  if (![...$('mode').options].some((o) => o.value === mode)) {
+    mode = 'auto';
+    output = null;
+  }
+  $('mode').value = mode;
+  $('mode').onchange = (e) => {
+    mode = e.target.value;
+    output = null;
+    answers();
+  };
+  $('prompt').oninput = (e) => {
+    question = e.target.value;
+    output = null;
+    answers();
+  };
+  answers();
+}
+function answers() {
+  if (current !== 'lab' || labTab !== 'skills') return;
+  if (!output) {
+    $('answers').innerHTML =
+      native && mode === 'auto' && !state.ready
+        ? btn('nav', 'Prepare skills in Packages ' + icon('next'), '', 'box')
+        : '';
+    return;
+  }
+  const r = output;
+  const result = (title, pair) => {
+    const value = String(pair[0]).trim();
+    const matches = value === String(r.exact);
+    const grade =
+      r.exact == null || pair[1]
+        ? ''
+        : matches
+          ? '<small class="good">Matches calculation</small>'
+          : /^[-+]?\d+(?:\.\d+)?$/.test(value)
+            ? '<small class="warn">Different output · Check the calculation above</small>'
+            : '';
+    return `<section class="panel"><h3>${esc(title)}</h3><pre dir="auto">${esc(pair[0]) || '(empty response)'}</pre>${pair[1] ? '<small>Token limit reached</small>' : grade}</section>`;
+  };
+  $('answers').innerHTML =
+    `<section class="panel"><div class="flex"><span class="badge">${esc(r.task === 'unknown' ? 'Base' : r.task)}</span>${esc(r.reason)}</div></section>` +
+    (r.exact != null
+      ? `<section class="panel"><div class="between"><h3>Independent calculation</h3><code class="good exact">${esc(r.exact)}</code></div><small>The arithmetic parser calculated this answer. Model outputs are shown separately.</small></section>`
+      : '') +
+    (r.base
+      ? `<div class="cols">${result('Original model', r.base) + result(r.name, r.skill)}</div>`
+      : '');
+}
+let registryCheck = '';
+function packages() {
+  const active = state.history?.at(-1);
+  const line = (e) => `<div class="row">${icon('box')}<code>${esc(e.key)}</code>
+     ${active === e.key ? '<span class="tag good">Active</span>' : ''}<div class="actions">
+     ${e.installed ? (active === e.key ? (state.cpu ? btn('try', 'Try prompt') : '<small>Selected for MLX</small>') : btn('activate', 'Activate', '', e.key) + btn('remove', 'Unregister', 'ghost', e.key)) : btn('install', 'Install', '', e.path)}</div></div>`;
+  page.innerHTML =
+    head('Packages', 'Verify each adapter against the selected model before activation.') +
+    (!native
+      ? preview()
+      : `${(state.warnings || []).map(empty).join('')}<section class="panel"><div class="between"><h2>Base model</h2>${btn('pick-model', icon('folder') + ' Choose folder')}</div>
+      <p><code>${esc(state.model)}</code></p>
+      <small>${state.id ? 'SHA-256 · ' + esc(state.id.slice(0, 24)) + '…' : 'Select an existing model directory.'}</small>
+      <div class="line"></div>
+      <div class="toolbar"><div><h3>Automatic skills</h3>
+      <small id="progress">${state.ready ? 'Prepared locally · Separate from manual selection' : !state.checkout ? 'Requires a project checkout.' : !state.cpu ? 'Choose unquantized Qwen3 for CPU comparison.' : state.can_prepare ? 'Train and validate on Qwen3 0.6B. Allow several minutes.' : 'Choose the model used to train this run, or set a fresh RANKSPOOL_TRIO.'}</small></div>
+      ${state.ready ? btn('nav', 'Open playground ' + icon('arrow'), 'primary', 'lab') : state.id && state.can_prepare && !state.training?.running ? btn('prepare', 'Prepare skills', 'primary') : ''}</div></section>
+      <section class="panel"><div class="between"><h2>Local adapters</h2><div class="actions">
+      ${active ? btn('rollback', icon('back') + ' Restore ' + esc(state.history.at(-2) || 'base')) : ''}
+      ${state.id ? btn('pick-install', icon('folder') + ' Install from folder') : ''}</div></div>
+      ${state.entries?.map(line).join('') || '<small>No matching packages. Choose a folder containing skill.json and the two adapter files.</small>'}
+      <p class="foot">Rollback changes the selection for this model only. Unregistering retains the cached files.</p></section>
+      <section class="panel"><div class="between"><h2>Signed registry</h2>
+      ${state.registry ? `<div class="actions">${btn('registry', 'Refresh')}${btn('offline', 'Cached')}</div>` : ''}</div>
+      ${
+        state.registry
+          ? feed
+              .map(
+                (e) =>
+                  `<div class="row"><code>${esc(e.key)}</code><span class="tag">${esc(e.license)}</span><div class="actions">${e.model_id === state.id ? btn('fetch', 'Verify & install', '', e.key) : 'Different model'}</div></div>`,
+              )
+              .join('') ||
+            '<small>Use Refresh to check the publisher signature and list available versions.</small>'
+          : '<small>Set RANKSPOOL_FEED and RANKSPOOL_KEY before opening Studio to connect a trusted publisher. See docs/registry.md.</small>'
+      }
+      <div class="line"></div><div class="between"><div><h3>Test the local registry</h3>
+      <small>Use a temporary key and sample package on this Mac. Your feed stays unchanged.</small></div>
+      ${btn('registry-check', 'Run check')}</div><div id="check-result" role="status">${registryCheck}</div>
+      </section>`);
+  if (state.training) showProgress(state.training);
+}
+function showProgress(job) {
+  if ($('progress')) $('progress').textContent = (job.failed ? 'Training stopped · ' : '') + job.message;
+  clearTimeout(poll);
+  if (job.running)
+    poll = setTimeout(async () => {
+      try {
+        const next = await call('progress');
+        if (next?.running) showProgress(next);
+        else {
+          state = await call('state');
+          sidebar();
+          if (current === 'box') packages();
+          notice(state.ready ? 'Automatic skills are ready.' : 'Preparation stopped. Check Packages.');
+        }
+      } catch (err) {
+        notice(err.message);
+      }
+    }, 4000);
+}
+
+// Recorded reports are distinct experiments. Keep every denominator on the chart.
+const experiments = [
+  {
+    title: 'Four languages',
+    model: 'Qwen3 0.6B · 56 skill prompts',
+    n: 56,
+    rows: [
+      ['Base, labelled', 19],
+      ['Prior, labelled', 28],
+      ['New, labelled', 34],
+      ['Automatic', 26],
+      ['With math checks', 37],
+    ],
+    note: 'The updated router picked the right task on 81 of 96 prompts across Arabic, English, French and Spanish. The 40 unrelated prompts measured fallback only. The checker corrected 11 answers.',
+  },
+  {
+    title: 'Automatic routing',
+    model: 'Qwen3 0.6B · 96 skill prompts',
+    n: 96,
+    rows: [
+      ['Base, labelled', 18],
+      ['Prior, labelled', 42],
+      ['New, labelled', 55],
+      ['Automatic', 50],
+      ['With math checks', 66],
+    ],
+    note: '120 of 128 routes were correct, including 32 control and fallback requests. The checker fixed 16 answers. Only the last bar includes its corrections.',
+  },
+  {
+    title: 'Three skills',
+    model: 'Qwen3 0.6B · 192 skill prompts',
+    n: 192,
+    rows: [
+      ['Base', 54],
+      ['All three', 151],
+      ['First blend', 146],
+      ['Checked plan', 161],
+    ],
+    note: 'The caller supplied task labels. On 24 additional controls the checked plan reproduced every base response.',
+  },
+  {
+    title: '4B comparison',
+    model: 'Qwen3 4B · 96 three-choice prompts',
+    n: 96,
+    rows: [
+      ['Base', 43],
+      ['Calendar', 59],
+      ['Support', 51],
+      ['Combined', 68],
+      ['Restored', 43],
+    ],
+    note: 'The combination fixed 34 answers and broke nine. CPU scoring used calendar and support choices. The restored scores matched the base.',
+  },
+  {
+    title: 'Transfer',
+    model: 'Granite Docling text decoder · 48 three-choice prompts',
+    n: 48,
+    rows: [
+      ['Base', 24],
+      ['Direct training', 26],
+      ['Qwen labels', 20],
+      ['With support', 18],
+      ['Restored', 24],
+    ],
+    note: 'Transferring calendar labels from Qwen underperformed both the original and direct training. Keep this candidate experimental.',
+  },
+  {
+    title: 'Transfer · New set',
+    model: 'Granite text decoder · 72 new calendar requests',
+    n: 72,
+    rows: [
+      ['Original', 28],
+      ['Direct training', 42],
+      ['Teacher labels', 35],
+      ['Expanded training', 49],
+      ['Mixed training', 51],
+      ['Restored', 28],
+    ],
+    note: 'The best run combined known labels with scores from Qwen. It gained two answers over expanded training and lost one on 24 unrelated support requests. These results are experimental.',
+  },
+  {
+    title: '4B JSON · CPU',
+    model: 'Qwen3 4B · 48 calendar requests',
+    n: 48,
+    rows: [
+      ['Base', 40],
+      ['Three examples', 46],
+      ['Intent adapter', 23],
+      ['Restored', 40],
+    ],
+    note: 'All 192 replies were valid JSON. The classification adapter turned all 16 moves into additions. Three examples corrected six mistakes. Rollback reproduced every original response.',
+  },
+  {
+    title: '4B JSON · MLX',
+    model: 'Qwen3 4B · 48 calendar requests on Metal',
+    n: 48,
+    rows: [
+      ['Base', 38],
+      ['Three examples', 46],
+      ['JSON adapter', 38],
+      ['Restored', 38],
+    ],
+    note: 'Three examples fixed eight cancellations with no new errors. The dedicated JSON adapter fixed one case and broke one. All 48 original responses returned byte for byte after rollback.',
+  },
+];
+function benchmarks() {
+  const b = experiments[benchmark];
+  page.innerHTML =
+    head('Benchmarks', 'Recorded local experiments. Compare configurations within each test set.') +
+    `<div class="toolbar"><div class="tabs">${experiments.map((x, i) => `<button data-act="bench" data-value="${i}" aria-pressed="${benchmark === i}">${x.title}</button>`).join('')}</div></div>
+    <section class="panel"><div class="between"><h2>${b.model}</h2><span class="eyebrow">Correct answers</span></div>
+    ${b.rows.map(([name, value], i) => `<div class="chartrow"><span>${name}</span><div class="bar ${i === 0 ? 'base' : ''}"><b style="width:${(100 * value) / b.n}%"></b></div><code>${value}/${b.n}</code></div>`).join('')}
+    <div class="line"></div><p class="desc">${b.note}</p></section>
+    <small>These comparisons use fictional prompts. The results do not measure general model ability.</small>
+    ${native && state.checkout ? '<section class="panel" id="local-tests"><h2>Apple silicon tests</h2><small>Checking for local packages…</small></section>' : ''}`;
+  if (native && state.checkout) updateJobs();
+}
+
+let jobPoll,
+  jobAction = false;
+const jobs = {
+  attach: [
+    'Qwen3 0.6B · Calendar',
+    'Load the CPU package in MLX, compare both tensors and restore the base.',
+    'Check attachment',
+  ],
+  composed: [
+    'Qwen3 4B · Combined skills',
+    'Verify that MLX loads the combined calendar and support package.',
+    'Check composition',
+  ],
+  calendar: [
+    'Qwen3 4B · Calendar JSON',
+    'Run a memory trial, train for 150 steps and generate 192 responses. Allow several minutes.',
+    'Train and test',
+  ],
+};
+async function updateJobs(action = 'bench-status', task) {
+  clearTimeout(jobPoll);
+  if (jobAction) return;
+  jobAction = true;
+  try {
+    const status = await call(action, { task });
+    const busy = Object.values(status.jobs).some((j) => j.running);
+    if (current !== 'bars' || !$('local-tests')) return;
+    $('local-tests').innerHTML =
+      `<div class="between"><h2>Apple silicon tests</h2><span class="badge">MLX · Local</span></div>
+    <p class="desc">Each run uses a separate store and leaves the selected model unchanged. Results stay under <code>runs/</code> if you close the window.</p>` +
+      Object.entries(jobs)
+        .map(([key, [title, description, label]]) => {
+          const job = status.jobs[key];
+          const results = job?.scores
+            ? ['Base', 'Three examples', 'Adapter', 'Restored']
+                .map((name, i) => `<span class="tag">${name} · ${job.scores[i]}/48</span>`)
+                .join('')
+            : '';
+          const control = job?.can_stop
+            ? btn('bench-stop', 'Stop')
+            : !status.available.includes(key)
+              ? '<small>CPU package needed</small>'
+              : busy
+                ? ''
+                : btn('bench-start', label, '', key);
+          return `<div class="row"><div class="test-name"><h3>${title}</h3><small>${description}</small></div><div class="actions">${control}</div>
+      ${
+        job
+          ? `<div class="job"><span class="${job.running || job.failed ? 'warn' : 'good'}">${job.running ? 'Running' : job.failed ? 'Stopped' : 'Complete'}</span> · ${esc(job.message)}
+      <div class="tags">${results}</div><small>${esc(job.folder)}</small></div>`
+          : ''
+      }</div>`;
+        })
+        .join('');
+    if (busy) jobPoll = setTimeout(() => updateJobs(), 3000);
+  } catch (err) {
+    if ($('local-tests'))
+      $('local-tests').innerHTML =
+        `<small class="warn">${esc(err.message)}</small>${btn('bench-status', 'Refresh')}`;
+  } finally {
+    jobAction = false;
+  }
+}
+const phases = [
+  ['Project foundation', '1–2 days', 2, 'Done', 'CLI, model fingerprints and a disposable offline package demo.'],
+  ['Package manager', '2–3 days', 3, 'Done', 'Versioned installation, integrity checks and rollback.'],
+  [
+    'Training & inference',
+    '3–5 days',
+    5,
+    'Done',
+    'Verified Qwen3 0.6B attachment on Metal. Trained a separate 4B calendar JSON adapter for 150 steps and verified all 24 tensors.',
+  ],
+  [
+    'Benchmarking',
+    '4–7 days',
+    7,
+    'Done',
+    'CPU and MLX each generated 192 calendar responses. Three examples produced 46/48 correct answers on both. Each rollback restored every original response.',
+  ],
+  [
+    'Composition',
+    '1–2 weeks',
+    14,
+    'Done',
+    'Combined updates were tested on both Qwen sizes. MLX loaded both tensors in the 4B combined package with zero change. The forward pass and rollback passed.',
+  ],
+  [
+    'Automatic routing',
+    '2–4 weeks',
+    28,
+    'Partial',
+    'Four languages tested on synthetic prompts. Use Routing evaluation for independent requests you have permission to test. Real-world evaluation remains open.',
+  ],
+  [
+    'Public release',
+    '4–7 days',
+    7,
+    'Candidate',
+    '0.1.0rc1 passed Linux and macOS CI. The MIT license, offline demo, portable preview and reproducible ZIP are ready. Four beginner issues are open. Public release awaits review.',
+  ],
+  [
+    'Package registry',
+    '2–4 weeks',
+    28,
+    'Local',
+    'Signed publication, caching and withdrawal work locally. A public registry has not been deployed.',
+  ],
+  [
+    'Desktop interface',
+    '2–3 weeks',
+    21,
+    'Local',
+    'Verified local inference, routing evaluation, a 50-project GitHub search and star changes. Adapter Finder checked 6,810 filenames in five projects and replayed the results offline.',
+  ],
+  [
+    'Cross-model transfer',
+    '3–12+ months',
+    90,
+    'Research',
+    'On 72 new requests, mixing Qwen scores with known labels scored 51/72 versus 49/72 with expanded direct training. One support answer was lost. The experiment stays separate from automatic routing.',
+  ],
+];
+// Seconds in results/native_calendar.json. These are measured stages, not wall time.
+const stages = [
+  ['Trial', 1.703],
+  ['Training', 68.487],
+  ['Original', 34.511],
+  ['Examples', 43.429],
+  ['Load check', 0.717],
+  ['Adapter', 33.4],
+  ['Rollback', 30.734],
+];
+function runTimeline() {
+  const total = stages.reduce((sum, [, s]) => sum + s, 0);
+  const colors = ['#b5a9ed', '#ff935d', '#8f9caf', '#6cdcb1', '#d6c0de', '#72b0fc', '#eac173'];
+  return `<section class="panel">
+    <div class="between"><h2>4B calendar run</h2><code>${Math.floor(total / 60)}m ${Math.round(total % 60)}s</code></div>
+    <div class="duration" aria-hidden="true">${stages.map(([label, sec], i) => `<span style="background:${colors[i]};width:${(100 * sec) / total}%" title="${label} · ${sec}s"></span>`).join('')}</div>
+    <div class="legend">${stages.map(([label, sec], i) => `<small><i style="background:${colors[i]}"></i>${label} <strong>${sec.toFixed(1)}s</strong></small>`).join('')}</div>
+    <div class="between"><small>Measured stages on an M2 Max · 2.65 GiB peak MLX allocation · Setup excluded</small>${btn('see-run', 'See scores ' + icon('next'), 'ghost')}</div>
+  </section>`;
+}
+function roadmap() {
+  page.innerHTML =
+    head(
+      'Roadmap',
+      'Original work estimates for all ten phases. Expand a phase to see its evidence and remaining work.',
+    ) +
+    runTimeline() +
+    `<section class="panel"><div class="between"><h2>Development timeline</h2><small>29 Dec 2026</small></div>
+    ${phases
+      .map(
+        ([name, estimate, days, status, note], i) => `<details><summary class="phase">
+    <small>${String(i + 1).padStart(2, '0')}</small><div><h3>${name}</h3><small class="${status === 'Done' ? 'good' : ''}">${status}</small></div>
+    <div class="bar ${status === 'Done' ? 'done' : ''}"><b style="width:${Math.min(days / 28, 1) * 100}%"></b></div>
+    <code>${estimate}</code></summary><p>${note}</p></details>`,
+      )
+      .join('')}</section>
+    <small>Bars indicate the high end of each initial estimate, capped at four weeks. Work can overlap. These are not completion percentages.</small>`;
+}
+async function act(button) {
+  const { act: key, value } = button.dataset;
+  if (key === 'nav') {
+    go(value);
+    return;
+  }
+  if (key === 'find-filtered') {
+    if (finder.replace(filteredRows())) go('finder');
+    return;
+  }
+  if (key.startsWith('finder-')) return finder.action(key);
+  if (key === 'see-run') {
+    benchmark = experiments.length - 1;
+    go('bars');
+    return;
+  }
+  if (key === 'layout') {
+    persist('layout', (layout = value));
+    discover();
+    return;
+  }
+  if (key === 'topic') {
+    topic = topic === value ? '' : value;
+    topics();
+    results();
+    return;
+  }
+  if (key === 'try') {
+    labTab = 'skills';
+    mode = 'active';
+    output = null;
+    go('lab');
+    return;
+  }
+  if (key === 'cache') {
+    await scan(true);
+    return;
+  }
+  if (key === 'close') {
+    dialog.close();
+    return;
+  }
+  if (key === 'detail') {
+    detail(rows().find((r) => r.name === value));
+    return;
+  }
+  if (key === 'inspect-repo' || key === 'inspect-cache')
+    return inspectFiles(value, key === 'inspect-cache');
+  if (key === 'bench-start' || key === 'bench-stop' || key === 'bench-status')
+    return updateJobs(key, value);
+  if (key === 'save') {
+    const r = rows().find((r) => r.name === value);
+    if (favorites[value]) delete favorites[value];
+    else favorites[value] = r;
+    persist('saved', favorites);
+    dialog.close();
+    sidebar();
+    topics();
+    results();
+    return;
+  }
+  if (key === 'bench') {
+    benchmark = Number(value);
+    benchmarks();
+    return;
+  }
+  if (key === 'lab-tab') {
+    labTab = value;
+    playground();
+    return;
+  }
+  if (key === 'calendar') {
+    if (calendarBusy) return;
+    const prompt = calendarText;
+    if (!prompt.trim()) return notice('Enter a calendar request first.');
+    calendarBusy = true;
+    calendarOutput = null;
+    playground();
+    try {
+      const values = await call('calendar', { prompt });
+      if (prompt === calendarText) calendarOutput = values;
+    } finally {
+      calendarBusy = false;
+      if (current === 'lab' && labTab === 'calendar') playground();
+    }
+    return;
+  }
+  if (key === 'prompt') {
+    if (!native) {
+      output = window.recordings[value];
+      playground();
+      return;
+    }
+    question = [
+      'Solve 3x + 7 = 31',
+      'Write Python solve(x) for x times 3 plus 5.',
+      'Change my order from 8 mugs to 4. Return item and qty as JSON.',
+      'احسب ٧ + ٥',
+    ][value];
+    $('prompt').value = question;
+    output = null;
+    answers();
+    return;
+  }
+  button.disabled = true;
+  const old = button.innerHTML;
+  button.textContent = key === 'compare' ? 'Generating…' : 'Working…';
+  try {
+    if (key === 'registry-check') {
+      registryCheck = '';
+      $('check-result').innerHTML = '';
+      const checked = await call(key);
+      if (checked.ok)
+        registryCheck = `<div class="tags">${checked.checks.map((name) => `<span class="tag good">✓ ${esc(name)}</span>`).join('')}</div>`;
+      if (current === 'box') $('check-result').innerHTML = registryCheck;
+      return;
+    }
+    if (key === 'route' || key === 'compare') {
+      const prompt = question,
+        selection = mode;
+      const answer = await call(key, { prompt, mode });
+      if (prompt === question && mode === selection) {
+        output = answer;
+        answers();
+      }
+      return;
+    }
+    if (key === 'pick-model' || key === 'pick-install') {
+      const path = await call('pick');
+      if (!path) return;
+      state = await call(key === 'pick-model' ? 'model' : 'install', { path });
+    } else if (key === 'prepare') {
+      state.training = await call('prepare');
+    } else if (key === 'registry' || key === 'offline') {
+      const offline = key === 'offline';
+      feed = await call('registry', { offline });
+      offlineFeed = offline;
+      notice(feed.length + ' verified releases');
+    } else {
+      state = await call(key, { key: value, path: value, offline: offlineFeed });
+    }
+    if (!['registry', 'offline', 'prepare'].includes(key)) output = null;
+    if (!state.history?.length && mode === 'active') mode = 'auto';
+    if (current === 'box') packages();
+    sidebar();
+  } finally {
+    button.disabled = false;
+    button.innerHTML = old;
+  }
+}
+document.addEventListener('click', (e) => {
+  const button = e.target.closest('button[data-act]');
+  if (button) act(button).catch((err) => notice(err.message));
+});
+const finder = window.createFinder({
+  page,
+  $,
+  esc,
+  head,
+  btn,
+  icon,
+  stamp,
+  notice,
+  active: () => current === 'finder',
+  fromRadar: () => data.items,
+  fromSaved: () => Object.values(favorites),
+  inspect: (name, offline) =>
+    native ? call('inspect-repo', { name, offline }) : window.inspectRepo(name, offline),
+});
+window.addEventListener('resize', spool);
+render();
+restoreSearch();
+if (native) {
+  call('state')
+    .then((value) => {
+      state = value;
+      sidebar();
+      if (current === 'box' || current === 'lab' || current === 'bars') render();
+    })
+    .catch((err) => notice(err.message));
+}
+</script>
+  </body>
+</html>
