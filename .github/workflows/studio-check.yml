@@ -1,0 +1,27 @@
+name: Studio browser check
+on:
+  push:
+    branches: [launch/studio-check]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build the portable preview and replay the interface in Chrome
+        env:
+          STUDIO_HTML: dist/RankSpool-Studio.html
+        run: |
+          python3 -m examples.preview
+          npm install --no-audit --no-fund --ignore-scripts --no-save playwright-core@1.56.1
+          node capture.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: studio-check
+          path: frames/
+          if-no-files-found: error
+          retention-days: 3
