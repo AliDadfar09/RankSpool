@@ -264,6 +264,8 @@ function filteredRows() {
 }
 function results() {
   const list = filteredRows();
+  const filtering = Boolean(topic || filter.trim());
+  $('clear-filters').hidden = !filtering;
   $('to-finder').innerHTML = list.length
     ? btn(
         'find-filtered',
@@ -277,8 +279,8 @@ function results() {
   $('grid').innerHTML =
     list.map(card).join('') ||
     empty(
-      filter
-        ? 'No matches. Try a different filter.'
+      filtering
+        ? 'No matches. Clear filters to see all repositories in this view.'
         : current === 'saved'
           ? 'Bookmark a project in GitHub Radar to keep it here.'
           : 'No repositories matched this search.',
@@ -309,7 +311,9 @@ function discover() {
     <div class="actions"><label class="search">${icon('search')}<input type="search" id="filter" placeholder="Filter results" aria-label="Filter results" value="${esc(filter)}"></label>
     <select id="sort" aria-label="Sort by"><option value="stars">Most stars</option><option value="forks">Most forks</option><option value="name">Name</option>${rows().some((r) => r.delta != null) ? '<option value="delta">Star change</option>' : ''}</select>
     <div class="tabs">${['grid', 'list'].map((k) => `<button data-act="layout" data-value="${k}" aria-label="${k} view" aria-pressed="${layout === k}">${icon(k)}</button>`).join('')}</div></div></div>
-    <div class="finder-row"><div id="topics" class="actions"></div><div id="to-finder" class="actions"></div></div><div id="grid"></div>${
+    <div class="finder-row"><div id="topics" class="actions"></div>
+    <button id="clear-filters" data-act="clear-filters" class="ghost" hidden>Clear filters</button>
+    <div id="to-finder" class="actions"></div></div><div id="grid"></div>${
       live
         ? `<div class="between toolbar foot"><span>Scans request public metadata only. No repository code is downloaded.</span>
     ${btn('cache', 'Load cached search', 'ghost')}</div>`
@@ -995,8 +999,15 @@ async function act(button) {
     discover();
     return;
   }
-  if (key === 'topic') {
-    topic = topic === value ? '' : value;
+  if (key === 'topic' || key === 'clear-filters') {
+    if (key === 'clear-filters') {
+      topic = '';
+      filter = '';
+      $('filter').value = '';
+      $('filter').focus();
+    } else {
+      topic = topic === value ? '' : value;
+    }
     topics();
     results();
     return;

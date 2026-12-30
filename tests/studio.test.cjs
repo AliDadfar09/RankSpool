@@ -17,8 +17,12 @@ function mount(postMessage) {
         innerHTML: '',
         textContent: '',
         value: '',
+        querySelector: (selector) => node(selector.slice(1)),
         options: [{ value: 'auto' }, { value: 'active' }],
         getContext: () => new Proxy({}, { get: () => () => {} }),
+        focus() {
+          this.focused = true;
+        },
         showModal() {
           this.open = true;
         },
@@ -52,7 +56,7 @@ function mount(postMessage) {
   ])
     evaluate(source(file));
   const click = (act, value = '') => evaluate(`act({dataset:${JSON.stringify({ act, value })}})`);
-  return { node, click, evaluate };
+  return { node, click, evaluate, local };
 }
 
 test('discovery, topic counts, sorting, bookmarking, detail and offline preview', async () => {
@@ -88,6 +92,67 @@ test('discovery, topic counts, sorting, bookmarking, detail and offline preview'
   }
   await click('nav', 'road');
   assert.equal(node('page').innerHTML.match(/<details>/g).length, 10);
+});
+
+for (const collection of ['radar', 'saved']) {
+  test(`${collection} clears both filters locally and hands the restored first five to Finder`, async () => {
+    const requests = [];
+    const { node, click, evaluate, local } = mount(async ({ action }) => {
+      requests.push(action);
+      return { result: {} };
+    });
+    await new Promise(setImmediate); // Let the initial cache and workspace checks finish.
+    requests.length = 0;
+    for (const name of evaluate('rows().slice(0, 7).map(r => r.name)')) await click('save', name);
+    await click('nav', collection);
+    await click('layout', 'list');
+    node('sort').value = 'name';
+    node('sort').onchange({ target: node('sort') });
+    const original = node('grid').innerHTML;
+    const saved = new Map(local);
+    const names = Array.from(evaluate('rows().map(r => r.name)')).sort((a, b) => a.localeCompare(b));
+    const topic = node('topics').innerHTML.match(/data-value="([^"]+)"/)[1];
+    const input = node('filter');
+    if (collection === 'radar') node('query').value = 'unsent GitHub query';
+
+    assert.match(node('page').innerHTML, /data-act="clear-filters"/);
+    assert.equal(node('clear-filters').hidden, true);
+    await click('topic', topic);
+    assert.equal(node('clear-filters').hidden, false);
+    input.value = 'no-such-repository';
+    input.oninput({ target: input });
+    assert.equal(node('count').textContent, '0 repositories');
+    assert.equal(node('to-finder').innerHTML, '');
+    assert.equal(node('clear-filters').hidden, false);
+    await click('clear-filters');
+    assert.equal(input.value, '');
+    assert.equal(input.focused, true);
+    assert.doesNotMatch(node('topics').innerHTML, /aria-pressed="true"/);
+    assert.equal(node('clear-filters').hidden, true);
+    if (collection === 'radar') assert.equal(node('query').value, 'unsent GitHub query');
+    assert.deepEqual(local, saved);
+    assert.equal(node('sort').value, 'name');
+    assert.equal(node('grid').className, 'grid list');
+    assert.equal(node('grid').innerHTML, original);
+    assert.match(node('to-finder').innerHTML, /Check first 5/);
+    await click('find-filtered');
+    const handoff = node('page').innerHTML.match(/<textarea[^>]*>([^<]*)<\/textarea>/)[1];
+    assert.deepEqual(handoff.split('\n'), names.slice(0, 5));
+    assert.deepEqual(requests, []);
+  });
+}
+
+test('clear filters follows either filter independently and disappears after reset', async () => {
+  const { node, click } = mount();
+  const topic = node('topics').innerHTML.match(/data-value="([^"]+)"/)[1];
+  await click('topic', topic);
+  assert.equal(node('clear-filters').hidden, false);
+  await click('clear-filters');
+  assert.equal(node('clear-filters').hidden, true);
+  node('filter').oninput({ target: { value: 'peft' } });
+  assert.equal(node('clear-filters').hidden, false);
+  node('filter').oninput({ target: { value: '  ' } });
+  assert.equal(node('clear-filters').hidden, true);
 });
 
 test('external descriptions and topic labels render as text', () => {
