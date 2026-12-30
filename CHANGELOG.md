@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Package list, Studio filters and offline help
+
+- Use `rankspool list --json` to read package keys and active flags in scripts. Thanks to [ziYou-cc](https://github.com/AliDadfar09/RankSpool/pull/6) for the implementation and tests.
+- Choose **Misses only** in Routing evaluation to focus on routing mistakes while keeping full-batch scores.
+- Use **Clear filters** in Radar and Saved to restore the current results without another GitHub request.
+- Use the [registry troubleshooting table](docs/registry.md#troubleshoot-an-offline-fetch) to identify missing cache entries and check a release offline.
+
 ## 0.1.0rc1 · 29 December 2026 · Public beta
 
 Open [Studio in your browser](https://alidadfar09.github.io/RankSpool/) or [download the first public beta](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1). The package format is version 1. The command line needs Python 3.11+ on macOS or Linux. The native interface needs macOS and the Swift command line tools.

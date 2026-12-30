@@ -2,7 +2,7 @@
 
 [Try Studio](https://alidadfar09.github.io/RankSpool/) · [Watch the launch film](https://alidadfar09.github.io/RankSpool/film/) · [Download the public beta](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1)
 
-The [signed-out release check](https://github.com/AliDadfar09/RankSpool/actions/runs/52462995544) passed. The starter issues are open. The outreach drafts below have not been posted. Keep private examples, local paths, credentials and model files out of public material.
+The [signed-out release check](https://github.com/AliDadfar09/RankSpool/actions/runs/52462995544) passed. The four starter fixes are in the current source checkout. The outreach drafts below have not been posted. Keep private examples, local paths, credentials and model files out of public material.
 
 ## A short demonstration
 
@@ -27,43 +27,14 @@ The calendar result covers one local MLX run on an M2 Max. The small offline dem
 
 ## Four good first issues
 
-Opened on 29 December with the `good first issue` label. Follow the issue links below for current status. All four can be tested without downloading model weights.
+Completed on 30 December 2026. The original `v0.1.0rc1` downloads are unchanged. Use the current `main` branch to try all four fixes. The two interface changes are also in [the live Studio demo](https://alidadfar09.github.io/RankSpool/).
 
-### 1. Add JSON output to the local package list
-
-[View issue #1](https://github.com/AliDadfar09/RankSpool/issues/1)
-
-Scripts currently have to parse the star marking an active package. Add an opt-in `list --json` mode in [CLI `parser` and `execute`](../rankspool/cli.py) using [`Store.installed`](../rankspool/store.py).
-
-- [ ] Return a JSON array sorted by package key, with only a string `key` and Boolean `active` per entry. An empty store returns `[]`.
-- [ ] Preserve existing text output. Use [lifecycle fixtures](../tests/test_store.py) to check the empty, activated and rolled-back states.
-
-### 2. Jump straight to routing mistakes
-
-[View issue #2](https://github.com/AliDadfar09/RankSpool/issues/2)
-
-A 96-request run makes missed decisions hard to find. Add a **Misses only** toggle to [`results` in the evaluation screen](../rankspool/ui/evaluation.js).
-
-- [ ] Filter rendered decisions in memory. Keep the original line numbers, full-batch totals and exact math scores unchanged.
-- [ ] In [the evaluation tests](../tests/evaluation.test.cjs), verify the sample shows only line 5 when filtered, restores six rows on reset and never calls the router again. Cover the zero-miss case.
-
-### 3. Clear a stale Radar filter in one click
-
-[View issue #3](https://github.com/AliDadfar09/RankSpool/issues/3)
-
-Combining a topic and a text filter can leave an empty grid. Add **Clear filters** to [`discover` and `results`](../rankspool/ui/studio.js) when a filter is active.
-
-- [ ] Reset the text input and selected topic together in both Radar and Saved. Preserve the GitHub query, bookmarks, layout and sort order.
-- [ ] Use [Studio tests](../tests/studio.test.cjs) to recover from an empty grid without a network request. Confirm **Check first 5** follows the restored list.
-
-### 4. Explain why an offline registry fetch failed
-
-[View issue #4](https://github.com/AliDadfar09/RankSpool/issues/4)
-
-Readers can have an index cached while the package itself is missing. Add a troubleshooting table to [the registry guide](registry.md). Compare [`Client._index` and `Client.fetch`](../rankspool/registry.py) with the [registry tests](../tests/test_registry.py).
-
-- [ ] Distinguish a missing index, a missing package and an unknown or withdrawn release. Quote the short messages printed by the CLI.
-- [ ] Give a recovery step for each case using a trusted feed. Show how a reader verifies the cache offline with the original pinned key. Keep all existing verification and withdrawal checks intact.
+| Issue | What to try | Verification |
+| --- | --- | --- |
+| [#1 · Package list](https://github.com/AliDadfar09/RankSpool/issues/1) | Run `python3 -m rankspool list --json` to get sorted package keys and active flags. [PR #6](https://github.com/AliDadfar09/RankSpool/pull/6) contributed the CLI change. | [Store tests](../tests/test_store.py) cover an empty store, activation, rollback and the original text format. |
+| [#2 · Routing mistakes](https://github.com/AliDadfar09/RankSpool/issues/2) | In **Routing evaluation**, choose **Misses only**. The sample isolates line 5 and keeps the score at 5/6. | [Evaluation tests](../tests/evaluation.test.cjs) cover restoring the six decisions, keeping the math totals and filtering a perfect batch without rerunning the router. |
+| [#3 · Stale filters](https://github.com/AliDadfar09/RankSpool/issues/3) | Combine a topic with a search that matches nothing. Choose **Clear filters** in Radar or Saved. | [Studio tests](../tests/studio.test.cjs) check the restored list and Finder handoff without a new search. |
+| [#4 · Offline fetch](https://github.com/AliDadfar09/RankSpool/issues/4) | Follow the [offline troubleshooting table](registry.md#troubleshoot-an-offline-fetch) using the original feed and pinned key. | [Registry tests](../tests/test_registry.py) distinguish an uncached index, missing package, unknown version and withdrawn release. |
 
 ## Outreach drafts
 

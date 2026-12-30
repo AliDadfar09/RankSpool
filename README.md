@@ -81,4 +81,4 @@ The second command checks live GitHub filenames and links each match to the comm
 
 [Studio guide](docs/studio.md) · [Roadmap](PROGRESS.md) · [Changelog](CHANGELOG.md) · [Release checks](docs/release.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-[Report a bug](https://github.com/AliDadfar09/RankSpool/issues/new) · [Report a security concern privately](SECURITY.md) · [Find a first issue](https://github.com/AliDadfar09/RankSpool/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[Report a bug](https://github.com/AliDadfar09/RankSpool/issues/new) · [Report a security concern privately](SECURITY.md) · [Browse issues](https://github.com/AliDadfar09/RankSpool/issues)

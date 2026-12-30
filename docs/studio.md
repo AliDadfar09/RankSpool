@@ -41,6 +41,8 @@ python3 -m rankspool mine --query 'topic:lora language:Python'
 
 A scan sends the query to [GitHub repository search](https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories) without credentials. It requests up to 50 public, non-archived, non-fork repositories sorted by stars. The query and latest complete result are cached locally. Repeat the same search to see changes in stars for matching repositories. The browser preview retains its last complete search separately. A partial scan never replaces the last complete result.
 
+In **GitHub Radar** or **Saved**, choose **Clear filters** to remove the text filter and selected topic together. The GitHub query, saved projects, layout and sort order stay the same. Clearing filters uses the current results without contacting GitHub.
+
 **Check first 5** takes the first five visible results from Radar or Saved into Adapter Finder. Review the list and choose **Scan projects**. **Stop after current project** preserves completed inspections. **View JSON** selects the report for copying. The CLI accepts names or HTTPS GitHub project URLs. With no names, `mine` checks the first five results for the query. Use `--offline` to read the local cache. Check the report for errors, skipped projects and partial results.
 
 The [first five public projects](../results/github-batch.json) in the 29 December test had 6,810 regular files and no matching layouts. For a positive result, choose **Examples** in Adapter Finder. These two recorded results work offline even on a fresh installation. The CLI needs a successful prior scan before it can replay that inspection with `--offline`.
@@ -220,6 +222,8 @@ python3 -m rankspool current --model "$MODEL"
 python3 -m rankspool rollback --model "$MODEL"
 python3 -m rankspool remove calendar@0.1.0
 ```
+
+For scripts, run `python3 -m rankspool list --json` from the current source checkout. It returns an array sorted by package key, for example `[{"key": "calendar@0.1.0", "active": true}]`. An empty store returns `[]`. Plain `list` still marks active packages with a star.
 
 - A package contains `skill.json`, `adapter_config.json` and `adapters.safetensors`. Only these three files are accepted. Native LoRA matrices must be paired and agree with the declared rank.
 - The model identifier covers weights, tokenizer, configuration and recognized template files. Verification reads the weights each time. Moving an unchanged model directory preserves its identifier.

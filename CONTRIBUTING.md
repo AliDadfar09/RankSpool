@@ -1,6 +1,6 @@
 # Contributing to RankSpool
 
-You can help check an adapter workflow without owning a model. Try a local replay, report a reproducible problem, improve an example or tackle a [starter task](docs/launch.md#four-good-first-issues). Check [existing issues](https://github.com/AliDadfar09/RankSpool/issues) for related work before starting.
+You can help check an adapter workflow without owning a model. Try a local replay, report a reproducible problem, improve an example or use a [completed starter task](docs/launch.md#four-good-first-issues) as an example for your first patch. Check [existing issues](https://github.com/AliDadfar09/RankSpool/issues) for related work before starting.
 
 ## Reproduce the basics
 

@@ -1,6 +1,6 @@
 # RankSpool progress
 
-**Updated 29 December 2026 · 0.1.0rc1 · Public beta**
+**Updated 30 December 2026 · 0.1.0rc1 · Public beta**
 
 [GitHub release checklist](docs/release.md) · [Quickstart](README.md#try-it-in-60-seconds) · [Changelog](CHANGELOG.md)
 
@@ -35,6 +35,7 @@ The planned window ran from 28 to 30 December 2026, Dubai time. All Day 1 and Da
 - [x] Fingerprint the local Qwen3 0.6B BF16 and Qwen3 4B 4-bit snapshots.
 - [x] Build the package manifest, validate native LoRA matrix pairs and check file digests.
 - [x] Install, list, activate, inspect, roll back and unregister local packages.
+- [x] Add machine-readable package status, show missed routes, reset repository filters and [document offline recovery](docs/registry.md#troubleshoot-an-offline-fetch).
 - [x] Generate 144 training, 18 validation and 48 test requests using disjoint templates and event/day pairs.
 - [x] Train a real adapter on CPU. Compare the original model, a three-example prompt and the installed adapter.
 - [x] Reject the 0.6B package against the 4B model. Restore the base selection and reproduce the original candidate scores.
@@ -80,7 +81,7 @@ The time estimates are rough working ranges per phase. Some work can overlap. Th
 | 4 | Benchmarking and regressions | Verified locally | 4–7 days | [CPU](results/calendar_json_cpu.json) and [MLX](results/native_calendar.json) each generated 192 replies and reproduced all 48 originals after rollback |
 | 5 | Multiple adapters | Verified locally | 1–2 weeks | Two Qwen sizes tested. [MLX loaded the 4B combined update](results/native_attachments.json) without any tensor conversion or value changes |
 | 6 | Conflict handling and routing | In progress | 2–4 weeks | [Four languages](docs/routing.md), overrides and fallback tested. [Local evaluation](docs/evaluation.md) is ready for independent users |
-| 7 | Documentation and release | Public beta shipped | 4–7 days | [MIT](LICENSE), [beta downloads](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1), [live demo](https://alidadfar09.github.io/RankSpool/), [CI](.github/workflows/ci.yml) and [launch film](docs/launch.md#a-short-demonstration) |
+| 7 | Documentation and release | Public beta shipped | 4–7 days | [MIT](LICENSE), [beta downloads](https://github.com/AliDadfar09/RankSpool/releases/tag/v0.1.0rc1), [live demo](https://alidadfar09.github.io/RankSpool/), [CI](.github/workflows/ci.yml), [launch film](docs/launch.md#a-short-demonstration) and [four completed starter issues](#four-starter-issues) |
 | 8 | Online package registry | Local implementation | 2–4 weeks | [Verified signed feed](docs/registry.md), downloads, uploads, cache and withdrawals. Loopback test passed in Studio. Public hosting pending |
 | 9 | Desktop interface | Verified locally | 2–3 weeks | [Mac app](docs/studio.md#open-rankspool-studio) opened and restored its cache. Verified live batch inspection, routing evaluation, model comparison, folder picker and timing graph |
 | 10 | Cross-model transfer | Two experiments complete | 3–12+ months | [Hard labels](docs/transfer.md) underperformed direct training. [Hybrid](docs/transfer_v2.md) gained two calendar answers over expanded direct training. General transfer is unresolved |
@@ -101,7 +102,8 @@ The Roadmap view in Studio shows these original ranges. The estimates describe t
 | 29 December · Launch film | Published | [48-second film](https://alidadfar09.github.io/RankSpool/film/) with Studio captures, cursor guidance and the recorded Qwen3 comparison |
 | 29 December · README video | Published | Play the new 24-second trailer or expand the 48-second walkthrough in the [README](README.md). [Chapters, transcript and MP4](https://alidadfar09.github.io/RankSpool/film/) are on GitHub Pages. |
 | 29 December · Picture and sound | Published | Both [README films](README.md) now play at 1080p. Rebuilt the close-ups, checked all ten transitions and matched the mouse clicks and typing to the screen. The [full film](https://alidadfar09.github.io/RankSpool/film/) also has a higher-bitrate download. |
-| After launch | Planned | Triage early reports within one working day and review the [feedback plan](docs/launch.md#responding-to-feedback) weekly |
+| 30 December · First contributions | Complete on main | [PR #6](https://github.com/AliDadfar09/RankSpool/pull/6) and [issues #1–4](docs/launch.md#four-good-first-issues). Both filters are in the [live demo](https://alidadfar09.github.io/RankSpool/). The release downloads are unchanged. |
+| After launch | Ongoing | Triage early reports within one working day and review the [feedback plan](docs/launch.md#responding-to-feedback) weekly |
 | Next desktop update | Proposed | Package a self-contained Mac app. Verify installation, offline use and rollback on a clean Mac before distributing a signed and notarized DMG |
 | Windows desktop | Proposed after Mac | Reuse Studio with a Windows host and a portable worker. Test a signed installer and uninstall on clean Windows systems |
 
@@ -342,6 +344,16 @@ The [release branch](https://github.com/AliDadfar09/RankSpool/pull/5) merged int
 [Chrome checks](https://github.com/AliDadfar09/RankSpool/actions/runs/52460189987) captured 11 Studio views. On the hosted site, Adapter Finder showed 1,128 filenames across two example projects. Benchmarks showed 38, 46, 38 and 38 correct calendar objects out of 48 for the original, three examples, adapter and rollback. These are recorded results. Local generation requires model files.
 
 The [public access check](https://github.com/AliDadfar09/RankSpool/actions/runs/52462995544) verified the exact tag, software downloads, film digest and live HTML without credentials. External user trials, social outreach and the public registry remain open. The [desktop plan](docs/release.md#desktop-installers) covers the Mac and Windows work.
+
+### Four starter issues
+
+**30 December 2026.** [PR #6](https://github.com/AliDadfar09/RankSpool/pull/6) added `rankspool list --json` for [#1](https://github.com/AliDadfar09/RankSpool/issues/1). Verified empty, activated and rolled-back stores, sorted keys and unchanged plain text.
+
+- [#2](https://github.com/AliDadfar09/RankSpool/issues/2) · **Misses only** isolates line 5 of the six examples. The score stays at 5/6. Restoring the list makes no additional router calls. Tests include the 96-request challenge and a batch with no missed routes.
+- [#3](https://github.com/AliDadfar09/RankSpool/issues/3) · **Clear filters** resets the topic and text in Radar and Saved. In the [deployed preview](https://github.com/AliDadfar09/RankSpool/actions/runs/52718325001), verified 15 restored projects, the five-project Finder handoff and four temporary bookmarks. Checked keyboard focus and navigation at 390 and 1,728 pixels. Fixed overlapping mobile navigation labels.
+- [#4](https://github.com/AliDadfar09/RankSpool/issues/4) · Reproduced three distinct CLI errors with a signed temporary feed. Verified the [offline recovery commands](docs/registry.md#troubleshoot-an-offline-fetch) with the same pinned key and checked that a refreshed withdrawal blocks a cached package.
+
+**Public source checks.** With the Qwen3 0.6B CPU model and an isolated copy of the existing adapter run, 227 Python tests passed. The sandbox prevented the loopback test from binding a port. All 32 JavaScript tests passed. Rebuilt the 170-file archive and standalone preview from a clean extraction, verified the Mac app signature and checked that the bridge returned 8 for `3x + 7 = 31`. The changes are available on `main`. The `v0.1.0rc1` tag and assets are unchanged.
 
 ## How to maintain this document
 
