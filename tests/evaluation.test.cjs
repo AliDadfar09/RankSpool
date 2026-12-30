@@ -12,17 +12,29 @@ function mount(call) {
   const window = {};
   vm.runInNewContext(source, { window });
   const nodes = new Map();
-  const page = {
-    set innerHTML(value) {
-      this.html = value;
-      nodes.clear();
-      for (const [, id] of value.matchAll(/id="(eval-[a-z]+)"/g))
-        nodes.set('#' + id, { value: '', focus() {} });
-    },
-    querySelector(selector) {
-      return nodes.get(selector);
-    },
-  };
+  function element() {
+    return {
+      value: '',
+      html: '',
+      focus() {},
+      setAttribute(name, value) {
+        this[name] = value;
+      },
+      set innerHTML(value) {
+        this.html = value;
+        if (this === page) nodes.clear();
+        for (const [, id] of value.matchAll(/id="(eval-[a-z]+)"/g))
+          nodes.set('#' + id, element());
+      },
+      get innerHTML() {
+        return this.html;
+      },
+      querySelector(selector) {
+        return nodes.get(selector);
+      },
+    };
+  }
+  const page = element();
   const render = () => window.renderEvaluation(page, call);
   const node = (id) => page.querySelector('#eval-' + id);
   const click = (id) => node(id).onclick();
@@ -31,7 +43,9 @@ function mount(call) {
     node('cases').oninput();
   };
   render();
-  return { page, render, node, click, paste, output: () => node('results').innerHTML };
+  const decisions = () => node('decisions').innerHTML;
+  const lines = () => Array.from(decisions().matchAll(/>L(\d+) · /g), (m) => Number(m[1]));
+  return { page, render, node, click, paste, decisions, lines, output: () => node('results').innerHTML };
 }
 
 // Exercise the same Python worker as the signed desktop bridge, without weights.
@@ -71,7 +85,55 @@ test('browser replay matches six current native routing decisions', async () => 
   assert.match(app.output(), /False activations · 1\/2/);
   assert.match(app.output(), /Missed routes on lines 5/);
   assert.match(app.output(), /1 matched, 0 differed, 1 unchecked/);
-  assert.ok(preview.page.html.endsWith(app.output()));
+  assert.equal(preview.output(), app.output());
+  assert.equal(preview.decisions(), app.decisions());
+});
+
+test('Misses only filters the completed batch without rerouting or changing scores', async () => {
+  let calls = 0;
+  const routes = [];
+  const app = mount(async () => routes[calls++]);
+  app.click('sample');
+  routes.push(...localRoutes(app.node('cases').value));
+  await app.click('run');
+  const summary = app.output();
+  assert.match(summary, /5\/6 · 83.3%/);
+  assert.match(summary, /False activations · 1\/2/);
+  assert.match(summary, /Exact math · 1 matched, 0 differed, 1 unchecked/);
+  for (const view of [app, mount(null)]) {
+    assert.deepEqual(view.lines(), [1, 2, 3, 4, 5, 6]);
+    view.click('misses');
+    assert.deepEqual(view.lines(), [5]);
+    assert.match(view.decisions(), /Is the JSON format useful/);
+    assert.equal(view.node('misses')['aria-pressed'], 'true');
+    assert.equal(view.node('count').textContent, 'Showing 1 of 6');
+    assert.equal(view.output(), summary);
+    view.click('misses');
+    assert.equal(view.node('misses')['aria-pressed'], 'false');
+    assert.deepEqual(view.lines(), [1, 2, 3, 4, 5, 6]);
+    view.click('misses');
+    view.render();
+    assert.deepEqual(view.lines(), [1, 2, 3, 4, 5, 6]);
+  }
+  assert.equal(calls, 6);
+});
+
+test('a wrong math answer is not a routing miss and the empty filter is reversible', async () => {
+  let calls = 0;
+  const app = mount(async () => {
+    calls++;
+    return { task: 'math', reason: 'Arithmetic', exact: '3' };
+  });
+  app.paste('\n{"task":"math","prompt":"1+1","target":"2"}');
+  await app.click('run');
+  app.click('misses');
+  assert.deepEqual(app.lines(), []);
+  assert.match(app.decisions(), /No missed routes/);
+  assert.match(app.output(), /1\/1 · 100.0%/);
+  assert.match(app.output(), /1 differed, 0 unchecked. Mismatches on lines 2/);
+  app.click('misses');
+  assert.deepEqual(app.lines(), [2]);
+  assert.equal(calls, 1);
 });
 
 test('the checked-in multilingual challenge reproduces its route scores', async () => {
@@ -89,6 +151,9 @@ test('the checked-in multilingual challenge reproduces its route scores', async 
   assert.match(result, /False activations · 2\/40/);
   for (const [lang, scores] of Object.entries(languages))
     assert.ok(result.includes(lang + ' · ' + scores.correct + '/' + scores.cases));
+  app.click('misses');
+  assert.deepEqual(app.lines(), routes.missed_rows);
+  assert.equal(app.output(), result);
 });
 
 test('validates every entry before routing, including duplicates and size limits', async () => {
@@ -183,8 +248,8 @@ test('passes only the prompt sequentially and reports math errors independently'
   );
   assert.match(app.output(), /3\/3 · 100.0%/);
   assert.match(app.output(), /1 matched, 1 differed, 0 unchecked. Mismatches on lines 1/);
-  assert.doesNotMatch(app.output(), /<script>|<img|never run/);
-  assert.match(app.output(), /&lt;img/);
+  assert.doesNotMatch(app.decisions(), /<script>|<img|never run/);
+  assert.match(app.decisions(), /&lt;img/);
   assert.match(app.output(), /No base model controls/);
 });
 

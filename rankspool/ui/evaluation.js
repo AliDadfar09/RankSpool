@@ -78,7 +78,7 @@
     return rows;
   }
 
-  function results(rows) {
+  function results(output, rows) {
     const missed = rows.filter((r) => r.task !== r.route.task);
     const controls = rows.filter((r) => r.task === 'unknown');
     const falseActivations = controls.filter((r) => r.route.task !== 'unknown');
@@ -94,7 +94,7 @@
         return `<span class="tag">${language} · ${group.filter((r) => r.task === r.route.task).length}/${group.length}</span>`;
       })
       .join('');
-    const detail = rows
+    const detail = (group) => group
       .map(({ line, task, prompt, route, target }) => {
         const ok = task === route.task;
         let check = '';
@@ -114,17 +114,37 @@
       </div>`;
       })
       .join('');
-    return `<section class="panel">
+    output.innerHTML = `<section class="panel">
       <div class="between"><h2>Route accuracy</h2><strong class="eval-score">${correct}/${rows.length} · ${((100 * correct) / rows.length).toFixed(1)}%</strong></div>
       <div class="actions">${byLanguage}
         <span class="tag ${falseActivations.length ? 'warn' : ''}">${controls.length ? 'False activations · ' + falseActivations.length + '/' + controls.length : 'No base model controls'}</span>
       </div>
       ${missed.length ? '<p class="desc warn">Missed routes on lines ' + lines(missed) + '</p>' : ''}
       ${math.length ? `<p class="desc">Exact math · ${checked.length - wrongMath.length} matched, ${wrongMath.length} differed, ${math.length - checked.length} unchecked.${wrongMath.length ? ' Mismatches on lines ' + lines(wrongMath) + '.' : ''}</p>` : ''}
-      <div class="line"></div><h3>Decisions</h3>
+      <div class="line"></div>
+      <div class="toolbar">
+        <div class="actions"><h3>Decisions</h3><small id="eval-count" role="status"></small></div>
+        <button type="button" id="eval-misses" aria-pressed="false" aria-controls="eval-decisions">Misses only</button>
+      </div>
       <p class="desc">A false activation switches on a skill when the base model was expected. Exact math checks use a separate calculator.</p>
-      ${detail}
+      <div id="eval-decisions"></div>
     </section>`;
+
+    const toggle = output.querySelector('#eval-misses');
+    const count = output.querySelector('#eval-count');
+    const decisions = output.querySelector('#eval-decisions');
+    function show(group) {
+      count.textContent = `Showing ${group.length} of ${rows.length}`;
+      decisions.innerHTML = detail(group) || '<p class="desc">No missed routes in this batch.</p>';
+    }
+    let missesOnly = false;
+    show(rows);
+    toggle.onclick = () => {
+      missesOnly = !missesOnly;
+      toggle.setAttribute('aria-pressed', String(missesOnly));
+      toggle.className = missesOnly ? 'primary' : '';
+      show(missesOnly ? missed : rows);
+    };
   }
 
   // Preserve drafts within this window. Never put evaluation data in browser storage.
@@ -142,7 +162,8 @@
       container.innerHTML =
         heading +
         '<section class="panel"><h2>Recorded example</h2><p class="desc">Six sample requests from the local router. Open Studio.command on your Mac to test your own prompts.</p></section>' +
-        results(rows);
+        '<div id="eval-results"></div>';
+      results(container.querySelector('#eval-results'), rows);
       return;
     }
 
@@ -185,7 +206,7 @@
     query.value = manual;
     task.value = expected;
     cases.value = draft;
-    output.innerHTML = completed.length ? results(completed) : '';
+    if (completed.length) results(output, completed);
     function message(text, error = false) {
       status.className = error ? 'warn' : '';
       status.textContent = text;
@@ -269,7 +290,7 @@
           row.route = route;
         }
         completed = rows;
-        output.innerHTML = results(rows);
+        results(output, rows);
         message('Finished ' + rows.length + (rows.length === 1 ? ' request.' : ' requests.'));
       } catch {
         if (active())

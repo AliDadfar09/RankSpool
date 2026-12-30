@@ -3,8 +3,9 @@
 Open [Studio.command](../Studio.command) and choose **Routing evaluation**. This checks how RankSpool selects a skill without loading model weights or generating answers. The browser preview replays six recorded decisions.
 
 1. Choose **Load sample** and **Run evaluation** to see a known mistake. Line 5 asks whether JSON is useful for tables. The router selects the JSON skill even though the user wants an explanation.
-2. Choose **Clear**. Enter your own prompt, choose the expected route and select **Add prompt**. Repeat, or paste labelled requests into the text area.
-3. Choose **Run evaluation**. RankSpool checks the whole batch before passing prompts one at a time to the local router. Review the missed line numbers and reasons.
+2. Choose **Misses only** to isolate line 5. Select it again to restore all six decisions. This filters the existing results, so the score stays at 5/6, line numbers and math totals stay intact, and the router runs only once per prompt.
+3. Choose **Clear**. Enter your own prompt, choose the expected route and select **Add prompt**. Repeat, or paste labelled requests into the text area.
+4. Choose **Run evaluation**. RankSpool checks the whole batch before passing prompts one at a time to the local router. Review the missed line numbers and reasons.
 
 Drafts and results remain in memory while you switch tabs. **Clear** removes both and stops the remaining requests. Closing the window also discards them. RankSpool sends only the prompt to its local Python worker. It leaves labels and targets in the interface and never executes reference code.
 
