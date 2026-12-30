@@ -9,13 +9,14 @@ import subprocess
 import tempfile
 import threading
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from http.client import HTTPConnection
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 from rankspool import registry
-from rankspool.cli import execute, parser
+from rankspool.cli import execute, main, parser
 from rankspool.desktop import Desktop
 from rankspool.package import pack, verify
 from rankspool.registry_check import run_check
@@ -158,6 +159,41 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(Store(self.root / "home").installed(), [(self.key, False)])
         run("withdraw", self.key, "--directory", self.directory, "--signing-key", self.signer)
         self.assertEqual(json.loads(run("list", *client)), [])
+
+    def test_cli_offline_fetch_errors_and_recovery(self):
+        home = self.root / "home"
+
+        def run(*argv, error=None):
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                code = main(["--home", str(home), "registry", *argv,
+                             "--url", str(self.directory), "--public-key", str(self.public)])
+            self.assertEqual(code, 1 if error else 0, err.getvalue())
+            self.assertEqual(err.getvalue(), f"rankspool: {error}\n" if error else "")
+            if error:
+                self.assertEqual(out.getvalue(), "")
+            return out.getvalue().strip()
+
+        def offline(*argv, error=None):
+            with patch.object(registry.Client, "_download", side_effect=AssertionError("offline read")):
+                return run(*argv, "--offline", error=error)
+
+        offline("fetch", self.key, error="No verified registry index cached")
+        listing = run("list")
+        self.assertEqual(json.loads(listing)[0]["key"], self.key)
+        offline("fetch", self.key, error="Package is not cached")
+        offline("fetch", "calendar@9.0.0", error="Unknown or withdrawn release")
+
+        path = run("fetch", self.key)
+        self.assertEqual(offline("list"), listing)
+        self.assertEqual(offline("fetch", self.key), path)
+        self.assertEqual(verify(Path(path)), self.info)
+        self.assertEqual(Store(home).installed(), [])
+
+        registry.withdraw(self.directory, self.key, self.signer)
+        self.assertEqual(offline("fetch", self.key), path)
+        self.assertEqual(json.loads(run("list")), [])
+        offline("fetch", self.key, error="Unknown or withdrawn release")
 
     def test_studio_shares_signed_feed_cache_and_store(self):
         studio = Desktop(self.root / "studio", self.model, self.root / "no-run")

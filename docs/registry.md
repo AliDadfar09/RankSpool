@@ -51,6 +51,33 @@ On a Mac, open Studio with the same feed and public key. Studio and the CLI shar
 RANKSPOOL_FEED="$URL" RANKSPOOL_KEY="$PUB" ./Studio.command
 ```
 
+## Troubleshoot an offline fetch
+
+`registry list` caches the signed index. Only `registry fetch` caches the files for a particular version. Use the same RankSpool home, feed address (`$URL`) and originally pinned public key (`$PUB`) for both commands. Switching from a directory to a server address selects a different cache, even for the same feed.
+
+| CLI message | What happened | How to recover |
+| --- | --- | --- |
+| `rankspool: No verified registry index cached` | This cache has no verified releases to look up. | Reconnect to the trusted feed and run `registry list` without `--offline` to verify and cache its index. |
+| `rankspool: Package is not cached` | The index lists this version, but its package files are missing. | Run `registry fetch` for that exact version while the feed is available. |
+| `rankspool: Unknown or withdrawn release` | The cached index has no entry for that version or the publisher withdrew it. | Refresh the trusted index and check the spelling and version. Choose a release still listed. A cached copy cannot override a known withdrawal. |
+
+With the trusted feed available, refresh the index and choose an exact key from the list. Replace the example below if needed.
+
+```sh
+python3 -m rankspool registry list --url "$URL" --public-key "$PUB"
+RELEASE=calendar@0.1.0
+python3 -m rankspool registry fetch "$RELEASE" --url "$URL" --public-key "$PUB"
+```
+
+Now verify both the cached index and the package with the original key, without contacting the feed. The fetch prints the verified path. Omitting `--model` leaves installed packages alone.
+
+```sh
+python3 -m rankspool registry list --url "$URL" --public-key "$PUB" --offline
+python3 -m rankspool registry fetch "$RELEASE" --url "$URL" --public-key "$PUB" --offline
+```
+
+Offline checks cannot detect withdrawals made after the last refresh. If signature or integrity checks fail, stop and confirm the feed and key fingerprint with the publisher.
+
 ## Upload another version or withdraw one
 
 To accept uploads, start the same server with the publisher's **public** key. The private key stays on the signing machine. The next example assumes a separate package with a new version.
